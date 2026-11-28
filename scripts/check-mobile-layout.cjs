@@ -273,7 +273,7 @@ async function run(){
    const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
    const page=await ctx.newPage();
    await page.goto(base+'/loja.html',{waitUntil:'domcontentloaded'});
-   await page.locator('#pack-interesse .pack-launch-link').click();
+   await page.locator('a#pack-interesse').click();
    await page.locator('#quick-quote-dialog[open]').waitFor({timeout:10000});
    assert.equal(await page.locator('#quote-service').inputValue(),'pack');
    assert.match(await page.locator('#quote-details').inputValue(),/Pack de edição/);
