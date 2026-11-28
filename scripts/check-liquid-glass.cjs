@@ -15,6 +15,7 @@ const server=http.createServer((req,res)=>{
  let browser;try{
  browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
  const page=await browser.newPage({viewport:{width:1440,height:900}});
+ await page.addInitScript(()=>localStorage.setItem('gustavo-performance-mode-v1','off'));
  await page.goto('http://127.0.0.1:'+server.address().port+'/',{waitUntil:'domcontentloaded'});
  await page.waitForSelector('#portfolio-grid .project-card.liquid-surface',{state:'attached'});
  await page.locator('#portfolio-grid').scrollIntoViewIfNeeded();
@@ -22,6 +23,18 @@ const server=http.createServer((req,res)=>{
  const snapshot=()=>page.locator('#portfolio-grid .project-card').first().evaluate(el=>({filter:getComputedStyle(el).backdropFilter,background:getComputedStyle(el).backgroundColor,scale:document.querySelector(el.style.getPropertyValue('--liquid-lens').match(/#([^"]+)/)?.[0]||'#no-filter')?.querySelector('feDisplacementMap')?.getAttribute('scale')}));
  const normal=await snapshot();assert.match(normal.filter,/url\(/);assert.equal(normal.background,'rgba(10, 11, 13, 0.045)');assert.ok(Number(normal.scale)>=12);
  await page.evaluate(()=>document.documentElement.classList.add('lite'));const lite=await snapshot();assert.match(lite.filter,/url\(/);assert.equal(lite.background,normal.background);
+ const toggle=page.locator('[data-performance-toggle]');
+ await toggle.click();
+ await page.waitForFunction(()=>document.documentElement.classList.contains('performance-mode')&&getComputedStyle(document.querySelector('.project-card')).backdropFilter==='none');
+ assert.equal(await toggle.getAttribute('aria-pressed'),'true');
+ assert.equal(await page.locator('.portfolio-aero-shards').evaluate(el=>getComputedStyle(el).display),'none');
+ assert.equal(await page.evaluate(()=>localStorage.getItem('gustavo-performance-mode-v1')),'on');
+ await page.reload({waitUntil:'domcontentloaded'});
+ await page.waitForFunction(()=>document.documentElement.classList.contains('performance-mode'));
+ await toggle.click();
+ await page.waitForFunction(()=>!document.documentElement.classList.contains('performance-mode')&&document.querySelector('.project-card')?.classList.contains('liquid-refract'));
+ assert.equal(await toggle.getAttribute('aria-pressed'),'false');
+ await page.locator('#portfolio-grid').scrollIntoViewIfNeeded();
  await page.waitForTimeout(1100);
  fs.mkdirSync(path.join(root,'out'),{recursive:true});await page.screenshot({path:path.join(root,'out/liquid-glass-gallery.png')});
  console.log('Liquid glass computed in normal and lite modes:',normal,lite);

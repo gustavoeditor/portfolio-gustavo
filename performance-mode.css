@@ -1,17 +1,18 @@
 /* Visible, accessible toggle; manual preference is shared by home and store. */
-.performance-toggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:8px 10px;border:1px solid #ffffff2a;border-radius:7px;background:#ffffff08;color:#d8d8da;font:600 11px/1.1 inherit;white-space:nowrap;cursor:pointer;flex:none}
+.performance-toggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:8px 10px;border:1px solid #ffffff2a;border-radius:7px;background:#ffffff08;color:#d8d8da;font-family:inherit;font-size:11px;font-weight:600;line-height:1.1;white-space:nowrap;cursor:pointer;flex:none}
 .performance-toggle svg{width:17px;height:17px;flex:none}
 .performance-toggle:hover{border-color:#ffffff70;color:white}
 .performance-toggle[aria-pressed=true]{background:#e9e9ea;color:#111;border-color:#e9e9ea}
 .performance-toggle:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .wave-home .nav-cta .status{display:none}
-@media(max-width:700px){.performance-toggle{min-height:36px;padding:7px 8px;font-size:10px;gap:4px}.performance-toggle svg{width:15px;height:15px}.wave-home .performance-toggle [data-performance-state]{font-size:0}.wave-home .performance-toggle [data-performance-state]::after{content:'Leve';font-size:10px}.wave-home .performance-toggle[aria-pressed=true] [data-performance-state]::after{content:'Ativo'}}
+@media(max-width:700px){.performance-toggle{min-height:36px;padding:7px 8px;font-size:10px;gap:4px}.performance-toggle svg{width:15px;height:15px}.wave-home .performance-toggle [data-performance-state]{font-size:0}.wave-home .performance-toggle [data-performance-state]::after{content:'Leve';font-size:10px}.wave-home .performance-toggle[aria-pressed=true] [data-performance-state]::after{content:'Leve ✓'}}
 @media(max-width:380px){.wave-home .performance-toggle{padding:5px 6px;gap:3px}.wave-home .performance-toggle svg{width:13px;height:13px}.wave-home .nav-inner{gap:5px}.wave-home .nav-cta{gap:5px}}
 @media(max-width:480px){.storefront .store-nav .nav-links{flex-wrap:wrap}.storefront .performance-toggle{margin-left:auto}}
 html.performance-mode{scroll-behavior:auto!important}
 html.performance-mode *,html.performance-mode *::before,html.performance-mode *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 html.performance-mode body .liquid-surface,html.performance-mode body .liquid-surface.liquid-refract,html.performance-mode body.wave-home #portfolio-grid .project-card.liquid-surface,html.performance-mode body.wave-home .nav-shell.liquid-surface{background:#151515!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;border-color:#ffffff20!important}
-html.performance-mode :is(.home-pattern-waves,.portfolio-aero-shards,.glass-stage,.spotlight,.ambient-field,.hero-glint,.scene::before){display:none!important}
+html.performance-mode :is(.home-pattern-waves,.portfolio-aero-shards,.glass-stage,.spotlight,.ambient-field, .hero-glint){display:none!important}
+html.performance-mode .scene::before{display:none!important}
 html.performance-mode .storefront .hero{background:#101010}
 html.performance-mode .wave-home .hero-title .line>span,html.performance-mode .wave-home .reveal,html.performance-mode .wave-home #portfolio-grid .project-card.reveal-pending,html.performance-mode .wave-home #portfolio-grid .project-card.reveal-in{opacity:1!important;transform:none!important;animation:none!important}
 html.performance-mode .wave-home :is(.hero-side,.hero-grid>div:first-child){transform:none!important;opacity:1!important}

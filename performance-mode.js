@@ -14,7 +14,7 @@
  function updateButtons(){doc.querySelectorAll('[data-performance-toggle]').forEach(btn=>{
    const on=enabled();btn.setAttribute('aria-pressed',String(on));btn.setAttribute('aria-label','Modo desempenho: '+(on?'ativado. Desativar':'desativado. Ativar'));
    btn.title=on?'Modo desempenho ativado. Clique para restaurar os efeitos.':'Ativar modo desempenho: menos efeitos, site mais leve.';
-   const state=btn.querySelector('[data-performance-state]');if(state)state.textContent=on?'Ativo':'Desempenho';
+   const state=btn.querySelector('[data-performance-state]');if(state)state.textContent=on?'Desempenho ✓':'Desempenho';
  });}
  function apply(notify=true){
    const on=enabled();root.classList.toggle('performance-mode',on);root.classList.toggle('lite',on);
