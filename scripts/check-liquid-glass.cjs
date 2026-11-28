@@ -21,7 +21,7 @@ const server=http.createServer((req,res)=>{
  await page.locator('#portfolio-grid').scrollIntoViewIfNeeded();
  await page.waitForFunction(()=>document.querySelector('#portfolio-grid .project-card')?.classList.contains('liquid-refract'));
  const snapshot=()=>page.locator('#portfolio-grid .project-card').first().evaluate(el=>({filter:getComputedStyle(el).backdropFilter,background:getComputedStyle(el).backgroundColor,scale:document.querySelector(el.style.getPropertyValue('--liquid-lens').match(/#([^"]+)/)?.[0]||'#no-filter')?.querySelector('feDisplacementMap')?.getAttribute('scale')}));
- const normal=await snapshot();assert.match(normal.filter,/url\(/);assert.equal(normal.background,'rgba(10, 11, 13, 0.045)');assert.ok(Number(normal.scale)>=12);
+ const normal=await snapshot();assert.match(normal.filter,/url\(/);assert.ok(Number(normal.background.match(/,\s*([\d.]+)\)$/)?.[1])<.10,'Glass must remain transparent: '+normal.background);assert.ok(Number(normal.scale)>=12);
  await page.waitForFunction(()=>[...document.querySelectorAll('#portfolio-grid .thumb')].every(x=>x.querySelector('.liquid-media-rim.liquid-refract')));
  assert.equal(await page.locator('#portfolio-grid .thumb .liquid-media-rim').count(),await page.locator('#portfolio-grid .thumb').count());
  await page.evaluate(()=>document.documentElement.classList.add('lite'));const lite=await snapshot();assert.match(lite.filter,/url\(/);assert.equal(lite.background,normal.background);

@@ -21,7 +21,9 @@ html:not(.performance-mode) :is(.wave-home .hero .btn-primary,.storefront .order
 ::view-transition-old(shared-title),::view-transition-old(shared-copy),::view-transition-old(shared-panel),::view-transition-old(shared-eyebrow),::view-transition-old(shared-action),::view-transition-old(shared-links),::view-transition-old(shared-switch),::view-transition-old(shared-nav-action){animation:pieceOut 420ms both ease-in-out;mix-blend-mode:normal}
 ::view-transition-new(shared-title),::view-transition-new(shared-copy),::view-transition-new(shared-panel),::view-transition-new(shared-eyebrow),::view-transition-new(shared-action),::view-transition-new(shared-links),::view-transition-new(shared-switch),::view-transition-new(shared-nav-action){animation:pieceIn 760ms both cubic-bezier(.22,1,.25,1);mix-blend-mode:normal}
 ::view-transition-old(shared-title),::view-transition-new(shared-title),::view-transition-old(shared-panel),::view-transition-new(shared-panel){height:100%;width:100%;object-fit:fill}
+::view-transition-group(root){z-index:0}
 ::view-transition-group(shared-background){z-index:-1}
+::view-transition-group(shared-title),::view-transition-group(shared-copy),::view-transition-group(shared-panel),::view-transition-group(shared-eyebrow),::view-transition-group(shared-action){z-index:2}
 ::view-transition-group(shared-nav){z-index:20}
 ::view-transition-group(shared-logo),::view-transition-group(shared-links),::view-transition-group(shared-performance),::view-transition-group(shared-switch),::view-transition-group(shared-nav-action){z-index:21}
 @keyframes pieceOut{0%{opacity:1;filter:blur(0)}100%{opacity:0;filter:blur(4px)}}

@@ -1,0 +1,47 @@
+'use strict';
+const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const {chromium}=require('playwright-core');
+const root=path.resolve(__dirname,'..');
+const types={'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.webp':'image/webp','.svg':'image/svg+xml'};
+const server=http.createServer((req,res)=>{
+ const u=new URL(req.url,'http://localhost');
+ if(u.pathname==='/api/managed-projects'){res.setHeader('Content-Type','application/json');return res.end('{"projects":[]}');}
+ const file=path.resolve(root,'.'+(u.pathname==='/'?'/index.html':u.pathname));
+ if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);return res.end();}
+ res.setHeader('Content-Type',types[path.extname(file)]||'application/octet-stream');fs.createReadStream(file).pipe(res);
+});
+(async()=>{
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ let browser;try{
+ browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox','--enable-unsafe-swiftshader']});
+ const page=await browser.newPage({viewport:{width:1440,height:900}});
+ await page.addInitScript(()=>{
+  if(localStorage.getItem('gustavo-performance-mode-v1')===null)localStorage.setItem('gustavo-performance-mode-v1','off');
+  window.__transitionSeen=false;
+  addEventListener('pagereveal',e=>{window.__transitionSeen=!!e.viewTransition;});
+ });
+ const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+ const url='http://127.0.0.1:'+server.address().port;
+ await page.goto(url+'/',{waitUntil:'domcontentloaded'});
+ await page.locator('.nav-shell').waitFor();
+ const header=()=>page.locator('.nav-shell').evaluate(el=>({width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height,radius:getComputedStyle(el).borderRadius,position:getComputedStyle(el).position}));
+ const first=await header();
+ await page.locator('.nav-pack').click();
+ await page.waitForURL('**/loja.html');
+ await page.waitForFunction(()=>window.__transitionSeen===true);
+ await page.waitForTimeout(1000);
+ const second=await header();
+ assert.equal(second.position,'fixed');assert.ok(Math.abs(first.width-second.width)<2);assert.ok(Math.abs(first.height-second.height)<3);assert.equal(first.radius,second.radius);
+ await page.waitForSelector('.glass-stage.is-rendered',{state:'attached',timeout:20000});
+ const raster=await page.locator('.glass-stage canvas').evaluate(c=>({width:c.width,height:c.height,display:c.clientWidth}));
+ assert.ok(raster.width>=raster.display*.8,'undersized tile render '+JSON.stringify(raster));
+ fs.mkdirSync(path.join(root,'out'),{recursive:true});await page.screenshot({path:path.join(root,'out/morph-store.png')});
+ await page.locator('.nav-pack').click();await page.waitForURL(url+'/');await page.waitForFunction(()=>window.__transitionSeen===true);
+ await page.waitForTimeout(1000);
+ await page.locator('[data-performance-toggle]').click();
+ await page.locator('.nav-pack').click();await page.waitForURL('**/loja.html');
+ assert.equal(await page.evaluate(()=>document.documentElement.classList.contains('performance-mode')),true);
+ assert.deepEqual(errors,[]);
+ console.log('Morph home/store bidirectional, identical header geometry, refractive shader rendered, performance preference preserved',raster);
+ }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}
+})().catch(e=>{console.error(e);process.exitCode=1;});

@@ -42,7 +42,7 @@ vec3 normalAt(vec3 p) {
 }
 
 float trace(vec3 ray) {
-  float t = (0.291 - CAMERA.y) / ray.y;
+  float t = (0.299 - CAMERA.y) / ray.y;
   float end = (-0.006 - CAMERA.y) / ray.y;
   for (int step = 0; step < 64; ++step) {
     vec3 p = CAMERA + ray * t;
