@@ -1,0 +1,38 @@
+name: Restore high-resolution portfolio covers
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/restore-hd-covers.cjs'
+      - '.github/workflows/restore-hd-covers.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: restore-hd-covers
+  cancel-in-progress: false
+jobs:
+  restore:
+    if: github.repository == 'gustavoeditor/portfolio-gustavo'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --no-audit --no-fund
+      - name: Ensure FFmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y ffmpeg; fi
+      - run: node scripts/restore-hd-covers.cjs
+      - name: Commit verified covers only
+        run: |
+          git add -- cover-hd.js
+          if test -d capas-hd; then git add -- capas-hd/; fi
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Restore high-resolution cover frames without changing selected compositions'
+          git pull --rebase origin main
+          git push origin HEAD:main
