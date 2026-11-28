@@ -1,6 +1,6 @@
 /* Portfolio-only decorative glass ribbons. No layout or input interception. */
 #trabalhos{position:relative;isolation:isolate}
 #trabalhos>.container{position:relative;z-index:1}
-#trabalhos>.portfolio-aero-shards{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:clip;opacity:.86}
+#trabalhos>.portfolio-aero-shards{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:clip;opacity:.92}
 .portfolio-aero-shards canvas{display:block;position:sticky;top:0;width:100%;height:min(100vh,100%);height:min(100svh,100%);pointer-events:none;mask-image:linear-gradient(to bottom,transparent 0%,#000 12%,#000 86%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 12%,#000 86%,transparent 100%)}
-@media(max-width:700px){#trabalhos>.portfolio-aero-shards{opacity:.66}}
+@media(max-width:700px){#trabalhos>.portfolio-aero-shards{opacity:.64}}

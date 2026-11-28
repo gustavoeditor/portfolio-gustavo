@@ -1,0 +1,86 @@
+/* Shared architectural glass surfaces: graphite tint, real backdrop blur, controlled optical edge highlights. */
+:root{
+  --gs-border:rgba(202,216,237,.24);
+  --gs-shadow:0 14px 36px -16px #000b,inset 0 1px 0 #f0f5ff21,inset 1px 0 0 #e4eaf00b,inset 0 -1px 0 #c1cde40d;
+  --gs-surface:radial-gradient(ellipse at 6% 0%,rgba(211,221,239,.085),transparent 57%),radial-gradient(ellipse at 98% 100%,rgba(107,133,172,.085),transparent 59%),linear-gradient(145deg,rgba(30,33,39,.59),rgba(15,17,21,.66) 75%);
+  --gs-panel:radial-gradient(ellipse at 10% 0%,rgba(204,216,237,.095),transparent 57%),radial-gradient(ellipse at 97% 100%,rgba(109,132,171,.09),transparent 60%),linear-gradient(145deg,rgba(30,33,39,.49),rgba(14,16,20,.58) 76%);
+}
+.wave-home .nav-shell,.wave-home .nav-shell.scrolled,.wave-home .trust-card,.wave-home .contact-inner,.wave-home .mini-form,.storefront .order,.wave-home #portfolio-grid .project-card{
+  background:var(--gs-surface);
+  border:1px solid var(--gs-border);
+  box-shadow:var(--gs-shadow);
+  -webkit-backdrop-filter:blur(11px) saturate(.88);
+  backdrop-filter:blur(11px) saturate(.88);
+}
+.wave-home .nav-shell,.wave-home .nav-shell.scrolled{
+  background:linear-gradient(110deg,rgba(32,35,40,.63),rgba(13,15,19,.60) 75%);
+  -webkit-backdrop-filter:blur(22px) saturate(.9);
+  backdrop-filter:blur(22px) saturate(.9);
+  border-radius:12px;
+}
+.wave-home .nav-shell:after{
+  background:linear-gradient(90deg,transparent,#cbd7e52b 26%,#fff2 47%,transparent 82%);
+}
+.wave-home .trust-card,.wave-home .contact-inner,.storefront .order{
+  background:var(--gs-panel);
+  border-radius:15px;
+}
+.wave-home .mini-form{
+  background:linear-gradient(145deg,#191c21a8,#111317b0);
+  border-radius:11px;
+}
+.wave-home .trust-card:hover{
+  border-color:#c8d3e15c;
+  box-shadow:var(--gs-shadow),0 10px 42px #aabbd00c;
+}
+.storefront .order{
+  background:linear-gradient(145deg,#252a34a6,#11151ea8 74%);
+  -webkit-backdrop-filter:blur(11px) brightness(1.09) saturate(.88);
+  backdrop-filter:blur(11px) brightness(1.09) saturate(.88);
+}
+.wave-home #portfolio-grid{gap:20px 18px;align-items:stretch}
+.wave-home #portfolio-grid .project-card{
+  box-sizing:border-box;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  padding:8px;
+  min-width:0;
+  border-radius:14px;
+  background:radial-gradient(ellipse at 6% 0%,#dbe5f10d,transparent 60%),linear-gradient(150deg,#1c2026a6,#101216aa 75%);
+  transition:border-color .35s,box-shadow .35s,background .35s;
+}
+.wave-home #portfolio-grid .project-card:hover,.wave-home #portfolio-grid .project-card:focus-within{
+  border-color:#c3d1e15c;
+  box-shadow:var(--gs-shadow),0 8px 30px #aabbd013;
+}
+.wave-home #portfolio-grid .project-card .thumb{
+  border-radius:8px;
+  border-color:#d7e1f024;
+  flex:none;
+}
+.wave-home #portfolio-grid .project-card .project-body{
+  padding:15px 8px 12px;
+  flex:1;
+}
+.wave-home #portfolio-grid .project-card .project-body p{color:#b4b6bb}
+.wave-home #portfolio-grid .project-card .project-body h4{color:#e9eaed}
+.wave-home #portfolio-grid .project-card .project-cat{color:#cbd0d7}
+.wave-home .feature-grid .feature{
+  border-radius:14px;
+  border-color:#d3dfef3d;
+  box-shadow:var(--gs-shadow);
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .wave-home .nav-shell,.wave-home .nav-shell.scrolled,.wave-home .trust-card,.wave-home .contact-inner,.wave-home .mini-form,.storefront .order,.wave-home #portfolio-grid .project-card{background:linear-gradient(145deg,#22252b,#121419)}
+}
+@media(max-width:700px){
+  .wave-home #portfolio-grid{gap:13px 10px}
+  .wave-home #portfolio-grid .project-card{padding:5px;border-radius:10px;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+  .wave-home #portfolio-grid .project-card .thumb{border-radius:6px}
+  .wave-home #portfolio-grid .project-card .project-body{padding:11px 5px 9px;gap:5px}
+}
+@media(prefers-reduced-transparency:reduce){
+  .wave-home .nav-shell,.wave-home .nav-shell.scrolled,.wave-home .trust-card,.wave-home .contact-inner,.wave-home .mini-form,.storefront .order,.wave-home #portfolio-grid .project-card{background:linear-gradient(145deg,#24272d,#14161a);-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+html.lite .wave-home .project-card,html.lite .wave-home .trust-card,html.lite .wave-home .contact-inner{background:linear-gradient(145deg,#202329,#131519);-webkit-backdrop-filter:none;backdrop-filter:none}
