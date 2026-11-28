@@ -15,8 +15,8 @@
 <meta property="og:url" content="https://portfolio-gustavo-chi.vercel.app/loja.html">
 <title>Creative Hub | Plugins para After Effects · GUSTAVO®</title>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Creative Hub","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","description":"Aplicativo que instala e atualiza os plugins Creative para Adobe After Effects: Creative Tools (curvas de velocidade, Bounce, menu Ctrl+B, texto e âncoras) e Creative Text (20 animações de texto).","softwareRequirements":"Adobe After Effects 2019 (16.0) ou superior com Adobe Creative Cloud","author":{"@type":"Person","name":"Gustavo"},"offers":{"@type":"Offer","price":"39.90","priceCurrency":"BRL","availability":"https://schema.org/InStock","url":"https://portfolio-gustavo-chi.vercel.app/loja.html#produto"},"url":"https://portfolio-gustavo-chi.vercel.app/loja.html"}</script>
-<link rel="stylesheet" href="/site-palette.css?v=2">
-<link rel="stylesheet" href="/loja.css?v=10">
+<link rel="stylesheet" href="/site-palette.css?v=3">
+<link rel="stylesheet" href="/loja.css?v=11">
 </head>
 <body class="wave-theme storefront">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -34,7 +34,7 @@
  </nav>
 </header>
 
-<main class="wrap" id="conteudo">
+<main id="conteudo">
  <section class="hero" id="produto" aria-labelledby="hero-title">
   <div class="product-summary">
    <p class="product-category">Plugins para Adobe After Effects</p>
@@ -55,9 +55,10 @@
     <p class="checkout-fee" id="compra-segura">O checkout acrescenta uma taxa de serviço de R$ 0,99. <a href="/informacoes-de-compra.html">Informações da compra</a>.</p>
    </section>
   </div>
+  <div class="glass-stage" aria-hidden="true"><canvas></canvas></div>
  </section>
 
- <section class="store-section" id="ferramentas" aria-labelledby="tools-title">
+ <section class="wrap store-section" id="ferramentas" aria-labelledby="tools-title">
   <header class="section-head">
    <h2 id="tools-title">O que está incluído</h2>
    <a href="/atualizacoes.html">Histórico de versões</a>
@@ -75,7 +76,7 @@
   <p class="roadmap" data-app="creative-cut"><a href="/creative-cut.html">Creative Cut</a> está em desenvolvimento para Premiere Pro e fica fora desta compra.</p>
  </section>
 
- <section class="store-section faq" id="duvidas" aria-labelledby="faq-title">
+ <section class="wrap store-section faq" id="duvidas" aria-labelledby="faq-title">
   <header class="section-head"><h2 id="faq-title">Dúvidas sobre a compra</h2></header>
   <div class="faq-list">
    <details><summary>Como recebo o acesso?</summary><p>A Cakto envia o acesso ao e-mail informado na compra após a confirmação do pagamento. Se a mensagem não chegar, verifique o spam ou <a href="/#contato">fale com o suporte</a>.</p></details>
@@ -123,4 +124,5 @@
  });
 })();
 </script>
+<script type="module" src="/creative-glass.js"></script>
 </body></html>
