@@ -24,14 +24,14 @@ const server=http.createServer((req,res)=>{
  const url='http://127.0.0.1:'+server.address().port;
  await page.goto(url+'/',{waitUntil:'domcontentloaded'});
  await page.locator('.nav-shell').waitFor();
- const header=()=>page.locator('.nav-shell').evaluate(el=>({width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height,radius:getComputedStyle(el).borderRadius,position:getComputedStyle(el).position}));
+ const header=()=>page.locator('.nav-shell').evaluate(el=>({top:el.getBoundingClientRect().top,left:el.getBoundingClientRect().left,width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height,radius:getComputedStyle(el).borderRadius,position:getComputedStyle(el).position}));
  const first=await header();
  await page.locator('.nav-pack').click();
  await page.waitForURL('**/loja.html');
  await page.waitForFunction(()=>window.__transitionSeen===true);
  await page.waitForFunction(()=>!document.documentElement.classList.contains('page-morph-active'));
  const second=await header();
- assert.equal(second.position,'fixed');assert.ok(Math.abs(first.width-second.width)<2);assert.ok(Math.abs(first.height-second.height)<3);assert.equal(first.radius,second.radius);
+ assert.equal(second.position,'fixed');assert.ok(Math.abs(first.top-second.top)<2,'Header top mismatch '+JSON.stringify({first,second}));assert.ok(Math.abs(first.left-second.left)<2,'Header horizontal mismatch');assert.ok(Math.abs(first.width-second.width)<2);assert.ok(Math.abs(first.height-second.height)<3);assert.equal(first.radius,second.radius);
  await page.waitForSelector('.glass-stage.is-rendered',{state:'attached',timeout:20000});
  const raster=await page.locator('.glass-stage canvas').evaluate(c=>({width:c.width,height:c.height,display:c.clientWidth}));
  assert.ok(raster.width>=raster.display*.55,'undersized tile render '+JSON.stringify(raster));

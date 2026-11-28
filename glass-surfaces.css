@@ -120,8 +120,7 @@ html:not(.performance-mode) body .liquid-media-rim{--rim-width:10px;z-index:4}
 html:not(.performance-mode) body .nav-shell>.liquid-optical-rim{--rim-width:9px;z-index:4}
 html:not(.performance-mode) body :is(.contact-inner,.services)>.liquid-optical-rim{--rim-width:13px;z-index:1}
 html:not(.performance-mode) body .mini-form{position:relative}
-html:not(.performance-mode) body.storefront :is(.order,.tool-card,.faq-list details,.store-header){position:relative}
-html:not(.performance-mode) body.storefront .store-header{position:sticky;top:0}
+html:not(.performance-mode) body.storefront :is(.order,.tool-card,.faq-list details){position:relative}
 html:not(.performance-mode) body.wave-home #portfolio-grid .project-card.liquid-surface{
  background:linear-gradient(145deg,#e3edff07,transparent 50%,#d8e6fa04),rgba(10,11,13,.045)!important;
 }
@@ -162,3 +161,8 @@ html:not(.performance-mode) body.wave-home .vip-controls{z-index:5}
  body .liquid-optical-rim{display:none!important}
 }
 html:not(.performance-mode) body.wave-home :is(.modal-skip,.modal-close,.vip-quality){position:relative}
+
+/* Identical floating navbar geometry on both pages, independent of glass styling. */
+body:is(.wave-home,.storefront) header.nav-shell{position:fixed!important;top:17px;left:50%;right:auto;bottom:auto;width:min(1440px,calc(100% - 68px));transform:translateX(-50%);margin:0}
+body:is(.wave-home,.storefront) header.nav-shell.scrolled{top:8px}
+@media(max-width:700px){body:is(.wave-home,.storefront) header.nav-shell{top:9px;width:calc(100% - 22px)}body:is(.wave-home,.storefront) header.nav-shell.scrolled{top:8px}}
