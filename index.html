@@ -673,8 +673,8 @@ html.lite .project-card.enter{animation:none}
 </script>
 <!-- seo-videos:end -->
 <link rel="stylesheet" href="/site-palette.css?v=3">
-<link rel="stylesheet" href="/glass-surfaces.css?v=3">
-<link rel="stylesheet" href="/performance-mode.css?v=2">
+<link rel="stylesheet" href="/glass-surfaces.css?v=4">
+<link rel="stylesheet" href="/performance-mode.css?v=3">
 </head>
 <body class="wave-theme wave-home">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -1212,6 +1212,7 @@ function openProject(index){const data=projects[index];if(!data)return;stopPrevi
  document.getElementById('modal-title').textContent=data[0];document.getElementById('modal-category').textContent=labels[data[1]];
  document.getElementById('modal-desc').textContent=data[3];document.getElementById('modal-source').href=videoSrc;
  player.poster=coverOf(data);player.dataset.fallback='0';player.src=videoSrc;
+ document.querySelector('.modal-panel').style.setProperty('--player-glass-poster','url('+JSON.stringify(player.poster)+')');
  if(window.GustavoPlayer){try{
   // Each video lists only the resolutions it really has (video-qualities.js, or the upload's renditions).
   const catalog=window.GUSTAVO_VIDEO_QUALITIES||{},slug=file.replace(/\.mp4$/i,'');
@@ -1313,6 +1314,6 @@ document.addEventListener('DOMContentLoaded',()=>{
 </script>
 <script type="module" src="/pattern-waves.js?v=2"></script>
 <script defer src="/portfolio-aero-shards.js?v=3"></script>
-<script defer src="/liquid-glass.js?v=3"></script>
+<script defer src="/liquid-glass.js?v=4"></script>
 </body>
 </html>

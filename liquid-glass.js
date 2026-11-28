@@ -10,7 +10,10 @@
   const svg=doc.createElementNS(NS,'svg');svg.setAttribute('width','0');svg.setAttribute('height','0');svg.setAttribute('aria-hidden','true');
   svg.style.cssText='position:absolute;left:0;top:0;pointer-events:none;overflow:hidden';
   const defs=doc.createElementNS(NS,'defs');svg.append(defs);doc.body.append(svg);
-  const selector='.wave-home .nav-shell,.wave-home .trust-card,.wave-home .contact-inner,.wave-home .mini-form,.wave-home .faq-item[open],.wave-home .services,.wave-home #portfolio-grid .project-card,.storefront .order,.storefront .store-header,.storefront .tool-card,.storefront .faq-list details';
+  const selector='.wave-home .nav-shell,.wave-home .trust-card,.wave-home .contact-inner,.wave-home .mini-form,.wave-home .faq-item[open],.wave-home .services,.wave-home #portfolio-grid .project-card,.storefront .order,.storefront .store-header,.storefront .tool-card,.storefront .faq-list details,.wave-home .modal-panel,.wave-home .modal-top,.wave-home .modal-foot,.wave-home .modal-skip,.wave-home .modal-close,.wave-home .vip-center,.wave-home .vip-quality,.wave-home .vip-quality-menu,.wave-home .vip-controlbar';
+  const mediaSelector='.wave-home .thumb,.wave-home .feature,.wave-home .hero-poster,.wave-home .vip-player';
+  const rimSelector=selector+','+mediaSelector;
+  const rims=new Map();
   const active=new Map();let serial=0;
   const canvas=doc.createElement('canvas'),ctx=canvas.getContext('2d',{alpha:false});if(!ctx)return;
   const make=(tag,attrs)=>{const n=doc.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));return n;};
@@ -38,17 +41,17 @@
     const rec=active.get(el);if(!rec||!el.isConnected)return;
     const w=el.offsetWidth,h=el.offsetHeight;if(w<2||h<2)return;
     const style=win.getComputedStyle(el),r=clamp(parseFloat(style.borderTopLeftRadius)||0,0,Math.min(w,h)/2);
-    const bevel=clamp(Math.min(w,h)*.12,9,28);
+    const bevel=clamp(Math.min(w,h)*.16,9,28);
     const sig=[w,h,r].join(':');if(rec.sig===sig)return;
     const href=map(w,h,r,bevel);rec.sig=sig;
     rec.image.setAttribute('width',w);rec.image.setAttribute('height',h);
     rec.image.setAttribute('href',href);rec.image.setAttributeNS(X,'xlink:href',href);
-    rec.displace.setAttribute('scale',String(clamp(Math.min(w,h)*.15,12,31)));
+    rec.displace.setAttribute('scale',String(clamp(Math.min(w,h)*.21,17,42)));
     el.style.setProperty('--liquid-lens','url("#'+rec.id+'")');el.classList.add('liquid-refract');
   }
   const resize=new win.ResizeObserver(entries=>entries.forEach(e=>refresh(e.target)));
   function add(el){
-    el.classList.add('liquid-surface');
+    if(!el.classList.contains('liquid-optical-rim'))el.classList.add('liquid-surface');
     if(doc.documentElement.classList.contains('performance-mode')||!supportsLens||active.has(el))return;
     const id='liquid-lens-'+(++serial);
     const filter=make('filter',{id,x:'0%',y:'0%',width:'100%',height:'100%',filterUnits:'objectBoundingBox',primitiveUnits:'userSpaceOnUse','color-interpolation-filters':'sRGB'});
@@ -58,14 +61,27 @@
     resize.observe(el);refresh(el);
   }
   function scan(){
-    for(const [el,r] of active)if(doc.documentElement.classList.contains('performance-mode')||!el.isConnected||!el.matches(selector)){resize.unobserve(el);r.filter.remove();el.classList.remove('liquid-refract');el.style.removeProperty('--liquid-lens');active.delete(el);}
-    doc.querySelectorAll(selector).forEach(add);
+    const off=doc.documentElement.classList.contains('performance-mode');
+    const modal=doc.getElementById('video-modal'),closed=modal?.getAttribute('aria-hidden')==='true';
+    const inClosedModal=el=>closed&&modal.contains(el);
+    for(const [host,rim] of rims)if(off||!host.isConnected||inClosedModal(host)||!host.matches(rimSelector)){rim.remove();rims.delete(host);}
+    if(!off)doc.querySelectorAll(rimSelector).forEach(host=>{
+      if(inClosedModal(host)||rims.has(host))return;
+      // Separate optical edge above the real image/video. Only the narrow rim is
+      // filtered; the center, badges, text, and pointer hit targets stay untouched.
+      const rim=doc.createElement('span');rim.className='liquid-optical-rim';rim.setAttribute('aria-hidden','true');
+      if(host.matches(mediaSelector))rim.classList.add('liquid-media-rim');
+      host.append(rim);rims.set(host,rim);
+    });
+    for(const [el,r] of active)if(off||!el.isConnected||inClosedModal(el)||!el.matches(selector+',.liquid-optical-rim')){resize.unobserve(el);r.filter.remove();el.classList.remove('liquid-refract');el.style.removeProperty('--liquid-lens');active.delete(el);}
+    doc.querySelectorAll(selector).forEach(el=>{el.classList.add('liquid-surface');if(!inClosedModal(el))add(el);});
+    if(!off)rims.forEach(rim=>add(rim));
   }
   let queued=false;
   const schedule=()=>{if(queued)return;queued=true;win.requestAnimationFrame(()=>{queued=false;scan();});};
   doc.addEventListener('gustavo:performance',scan);
   scan();
   const obs=new win.MutationObserver(schedule);
-  obs.observe(doc.body,{childList:true,subtree:true,attributes:true,attributeFilter:['open']});
+  obs.observe(doc.body,{childList:true,subtree:true,attributes:true,attributeFilter:['open','aria-hidden']});
   // Retain blur-only fallback when SVG backdrop filtering is unsupported.
 })(document,window);

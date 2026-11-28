@@ -56,7 +56,7 @@ jobs:
           name: gustavo-trio-storefront-previews
           path: |
             out/loja-*.png
-            out/liquid-glass-gallery.png
+            out/liquid-glass-*.png
           retention-days: 7
           if-no-files-found: warn
 

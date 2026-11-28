@@ -20,3 +20,6 @@ html.performance-mode .wave-home .scene{transform:none!important}
 html.performance-mode :is(.thumb,.feature):hover img{transform:none!important}
 html.performance-mode :is(.btn-primary,.nav-btn,.magnetic){transform:none!important;box-shadow:none!important}
 html.performance-mode .trust-card:after{display:none!important}
+
+html.performance-mode .liquid-optical-rim{display:none!important}
+html.performance-mode .modal-panel{padding:0!important;background:#161616!important}

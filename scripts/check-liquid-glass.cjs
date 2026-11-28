@@ -22,6 +22,8 @@ const server=http.createServer((req,res)=>{
  await page.waitForFunction(()=>document.querySelector('#portfolio-grid .project-card')?.classList.contains('liquid-refract'));
  const snapshot=()=>page.locator('#portfolio-grid .project-card').first().evaluate(el=>({filter:getComputedStyle(el).backdropFilter,background:getComputedStyle(el).backgroundColor,scale:document.querySelector(el.style.getPropertyValue('--liquid-lens').match(/#([^"]+)/)?.[0]||'#no-filter')?.querySelector('feDisplacementMap')?.getAttribute('scale')}));
  const normal=await snapshot();assert.match(normal.filter,/url\(/);assert.equal(normal.background,'rgba(10, 11, 13, 0.045)');assert.ok(Number(normal.scale)>=12);
+ await page.waitForFunction(()=>[...document.querySelectorAll('#portfolio-grid .thumb')].every(x=>x.querySelector('.liquid-media-rim.liquid-refract')));
+ assert.equal(await page.locator('#portfolio-grid .thumb .liquid-media-rim').count(),await page.locator('#portfolio-grid .thumb').count());
  await page.evaluate(()=>document.documentElement.classList.add('lite'));const lite=await snapshot();assert.match(lite.filter,/url\(/);assert.equal(lite.background,normal.background);
  const toggle=page.locator('[data-performance-toggle]');
  await toggle.click();
@@ -37,6 +39,16 @@ const server=http.createServer((req,res)=>{
  await page.locator('#portfolio-grid').scrollIntoViewIfNeeded();
  await page.waitForTimeout(1100);
  fs.mkdirSync(path.join(root,'out'),{recursive:true});await page.screenshot({path:path.join(root,'out/liquid-glass-gallery.png')});
+ await page.locator('#portfolio-grid .thumb').first().click();
+ await page.waitForFunction(()=>document.querySelector('#video-modal[aria-hidden="false"] .vip-player .liquid-media-rim.liquid-refract'));
+ for(const sel of ['.modal-panel','.modal-top','.modal-foot','.vip-controlbar']){
+  assert.match(await page.locator('#video-modal '+sel).evaluate(el=>getComputedStyle(el).backdropFilter),/url\(/);
+ }
+ await page.screenshot({path:path.join(root,'out/liquid-glass-player.png')});
+ await page.locator('#modal-close').click();
+ await page.goto('http://127.0.0.1:'+server.address().port+'/loja.html',{waitUntil:'domcontentloaded'});
+ await page.waitForFunction(()=>[...document.querySelectorAll('.order,.tool-card')].every(x=>x.classList.contains('liquid-refract')&&x.querySelector('.liquid-optical-rim')));
+ await page.screenshot({path:path.join(root,'out/liquid-glass-store.png')});
  console.log('Liquid glass computed in normal and lite modes:',normal,lite);
  }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}
 })().catch(e=>{console.error(e);process.exitCode=1;});
