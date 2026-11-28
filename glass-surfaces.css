@@ -66,9 +66,7 @@
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .wave-home :is(.nav-shell,.nav-shell.scrolled,.trust-card,.contact-inner,.mini-form,.faq-item[open],.services),.storefront :is(.order,.store-header,.tool-card,.faq-list details),.wave-home #portfolio-grid .project-card{background:rgba(20,22,26,.82)}
 }
-@media(prefers-reduced-transparency:reduce){
-  .wave-home :is(.nav-shell,.nav-shell.scrolled,.trust-card,.contact-inner,.mini-form,.faq-item[open],.services),.storefront :is(.order,.store-header,.tool-card,.faq-list details),.wave-home #portfolio-grid .project-card{background:#191b20;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-}
+
 
 /* Keep the optical surface active even when the general animation quality drops. */
 html body .liquid-surface{
@@ -86,9 +84,7 @@ html body.wave-home #portfolio-grid .project-card.liquid-surface{
   background:var(--liquid-background),rgba(10,11,13,.045)!important;
 }
 html body.wave-home .nav-shell.liquid-surface{background:var(--liquid-background),rgba(10,11,13,.12)!important}
-@media(prefers-reduced-transparency:reduce){
- html body .liquid-surface,html body .liquid-surface.liquid-refract{background:#191b20!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-}
+
 
 /* V4: polished, rounded optical bevel. No gray sheet or whole-image blur. */
 :root{
@@ -157,8 +153,9 @@ html:not(.performance-mode) body.wave-home .vip-controls{z-index:5}
  html:not(.performance-mode) body.wave-home .modal-panel.liquid-surface{padding:3px;border-radius:12px}
  html:not(.performance-mode) body.wave-home .vip-controlbar{padding:1px 3px}
 }
-@media(prefers-reduced-transparency:reduce){
- body .liquid-optical-rim{display:none!important}
-}
+
 html:not(.performance-mode) body.wave-home :is(.modal-skip,.modal-close,.vip-quality){position:relative}
 
+
+/* Transparency is controlled by the explicit shared performance preference.
+   Do not silently replace glass with an opaque surface based on OS media queries. */

@@ -16,12 +16,17 @@ const server=http.createServer((req,res)=>{
  browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
  const page=await browser.newPage({viewport:{width:1440,height:900}});
  await page.addInitScript(()=>{if(localStorage.getItem('gustavo-performance-mode-v1')===null)localStorage.setItem('gustavo-performance-mode-v1','off');});
+ // Regression: Windows/Chrome reduced-transparency must not silently override
+ // the explicit site choice. Test the actual media query, not a mocked JS result.
+ const cdp=await page.context().newCDPSession(page);
+ await cdp.send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-transparency',value:'reduce'}]});
+ assert.equal(await page.evaluate(()=>matchMedia('(prefers-reduced-transparency: reduce)').matches),true);
  await page.goto('http://127.0.0.1:'+server.address().port+'/',{waitUntil:'domcontentloaded'});
  await page.waitForSelector('#portfolio-grid .project-card.liquid-surface',{state:'attached'});
  await page.locator('#portfolio-grid').scrollIntoViewIfNeeded();
  await page.waitForFunction(()=>document.querySelector('#portfolio-grid .project-card')?.classList.contains('liquid-refract'));
  const snapshot=()=>page.locator('#portfolio-grid .project-card').first().evaluate(el=>({filter:getComputedStyle(el).backdropFilter,background:getComputedStyle(el).backgroundColor,scale:document.querySelector(el.style.getPropertyValue('--liquid-lens').match(/#([^"]+)/)?.[0]||'#no-filter')?.querySelector('feDisplacementMap')?.getAttribute('scale')}));
- const normal=await snapshot();assert.match(normal.filter,/url\(/);assert.ok(Number(normal.background.match(/,\s*([\d.]+)\)$/)?.[1])<.10,'Glass must remain transparent: '+normal.background);assert.ok(Number(normal.scale)>=12);
+ const normal=await snapshot();assert.equal(await page.locator('[data-performance-toggle]').getAttribute('aria-pressed'),'false');assert.notEqual(normal.background,'rgb(25, 27, 32)');assert.match(normal.filter,/url\(/);assert.ok(Number(normal.background.match(/,\s*([\d.]+)\)$/)?.[1])<.10,'Glass must remain transparent: '+normal.background);assert.ok(Number(normal.scale)>=12);
  await page.waitForFunction(()=>[...document.querySelectorAll('#portfolio-grid .thumb')].every(x=>x.querySelector('.liquid-media-rim.liquid-refract')));
  assert.equal(await page.locator('#portfolio-grid .thumb .liquid-media-rim').count(),await page.locator('#portfolio-grid .thumb').count());
  await page.evaluate(()=>document.documentElement.classList.add('lite'));const lite=await snapshot();assert.match(lite.filter,/url\(/);assert.equal(lite.background,normal.background);

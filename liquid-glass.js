@@ -3,7 +3,7 @@
   'use strict';
   if(!win.ResizeObserver||!win.MutationObserver)return;
   const supportsLens=win.CSS?.supports('backdrop-filter','url("#liquid-test")')&&!/Firefox\//.test(win.navigator.userAgent)&&!/Version\/.*Safari\//.test(win.navigator.userAgent);
-  if(win.matchMedia('(prefers-reduced-transparency: reduce)').matches)return;
+  // The explicit site performance preference controls whether optics are enabled.
   // SVG displacement map represents a shallow rounded lens: refraction is strongest
   // inside the bevel, zero at the outside edge and in the center.
   const NS='http://www.w3.org/2000/svg',X='http://www.w3.org/1999/xlink';
