@@ -191,7 +191,7 @@ function mountWaves(layer) {
   }
 
   function schedule() {
-    if (!document.documentElement.classList.contains('performance-mode') && !frame && visible && !document.hidden && program) frame = requestAnimationFrame(draw);
+    if (!(document.documentElement.classList.contains('performance-mode')||document.documentElement.classList.contains('page-morph-active')) && !frame && visible && !document.hidden && program) frame = requestAnimationFrame(draw);
   }
 
   function pause() {
@@ -204,7 +204,7 @@ function mountWaves(layer) {
 
   function draw(now) {
     frame = 0;
-    if (document.documentElement.classList.contains('performance-mode')) return;
+    if ((document.documentElement.classList.contains('performance-mode')||document.documentElement.classList.contains('page-morph-active'))) return;
     const width = layer.clientWidth;
     const height = layer.clientHeight;
     if (!program || !width || !height) return;
@@ -250,6 +250,7 @@ function mountWaves(layer) {
     else schedule();
   });
   document.addEventListener('gustavo:performance', () => { pause(); schedule(); });
+  document.addEventListener('gustavo:morph', () => { pause(); schedule(); });
   motion.addEventListener('change', () => {
     pause();
     schedule();
@@ -276,4 +277,4 @@ function mountWaves(layer) {
 }
 
 const layer = document.querySelector('.home-pattern-waves');
-if (layer) mountWaves(layer);
+if(layer){if(window.GustavoMorph)window.GustavoMorph.whenIdle(()=>mountWaves(layer));else mountWaves(layer);}

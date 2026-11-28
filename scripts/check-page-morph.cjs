@@ -29,12 +29,12 @@ const server=http.createServer((req,res)=>{
  await page.locator('.nav-pack').click();
  await page.waitForURL('**/loja.html');
  await page.waitForFunction(()=>window.__transitionSeen===true);
- await page.waitForTimeout(1000);
+ await page.waitForFunction(()=>!document.documentElement.classList.contains('page-morph-active'));
  const second=await header();
  assert.equal(second.position,'fixed');assert.ok(Math.abs(first.width-second.width)<2);assert.ok(Math.abs(first.height-second.height)<3);assert.equal(first.radius,second.radius);
  await page.waitForSelector('.glass-stage.is-rendered',{state:'attached',timeout:20000});
  const raster=await page.locator('.glass-stage canvas').evaluate(c=>({width:c.width,height:c.height,display:c.clientWidth}));
- assert.ok(raster.width>=raster.display*.8,'undersized tile render '+JSON.stringify(raster));
+ assert.ok(raster.width>=raster.display*.55,'undersized tile render '+JSON.stringify(raster));
  fs.mkdirSync(path.join(root,'out'),{recursive:true});await page.screenshot({path:path.join(root,'out/morph-store.png')});
  await page.locator('.nav-pack').click();await page.waitForURL(url+'/');await page.waitForFunction(()=>window.__transitionSeen===true);
  await page.waitForTimeout(1000);

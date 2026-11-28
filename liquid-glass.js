@@ -61,6 +61,7 @@
     resize.observe(el);refresh(el);
   }
   function scan(){
+    if(doc.documentElement.classList.contains('page-morph-active'))return;
     const off=doc.documentElement.classList.contains('performance-mode');
     const modal=doc.getElementById('video-modal'),closed=modal?.getAttribute('aria-hidden')==='true';
     const inClosedModal=el=>closed&&modal.contains(el);
@@ -80,6 +81,7 @@
   let queued=false;
   const schedule=()=>{if(queued)return;queued=true;win.requestAnimationFrame(()=>{queued=false;scan();});};
   doc.addEventListener('gustavo:performance',scan);
+  doc.addEventListener('gustavo:morph',scan);
   scan();
   const obs=new win.MutationObserver(schedule);
   obs.observe(doc.body,{childList:true,subtree:true,attributes:true,attributeFilter:['open','aria-hidden']});

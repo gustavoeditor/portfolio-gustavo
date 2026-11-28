@@ -675,8 +675,8 @@ html.lite .project-card.enter{animation:none}
 <link rel="stylesheet" href="/site-palette.css?v=3">
 <link rel="stylesheet" href="/glass-surfaces.css?v=4">
 <link rel="stylesheet" href="/performance-mode.css?v=3">
-<link rel="stylesheet" href="/page-morph.css?v=1">
-<script src="/page-morph.js?v=1"></script>
+<link rel="stylesheet" href="/page-morph.css?v=2">
+<script src="/page-morph.js?v=2"></script>
 </head>
 <body class="wave-theme wave-home">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -1110,7 +1110,7 @@ const heroCarousel=(()=>{
   progressEl.classList.add('is-paused');
  }
  function wake(){
-  if(timer||busy||paused.size||pool.length<2||isLite()){if(paused.size||isLite())hold();return;}
+  if(timer||busy||paused.size||pool.length<2||isLite()||window.GustavoMorph?.active()){if(paused.size||isLite())hold();return;}
   progressEl.classList.remove('is-paused');
   startedAt=performance.now();
   timer=setTimeout(()=>{timer=0;go(pos+1);},Math.max(0,DURATION-elapsed));
@@ -1130,6 +1130,7 @@ const heroCarousel=(()=>{
   side.addEventListener('pointerleave',()=>{resume('hover');side.classList.remove('is-paused');});
  }
  document.addEventListener('visibilitychange',()=>document.hidden?pause('tab'):resume('tab'));
+ document.addEventListener('gustavo:morph',e=>e.detail.active?pause('morph'):resume('morph'));
  document.addEventListener('gustavo:performance',()=>{if(isLite()){pause('performance');stage.getAnimations?.({subtree:true}).forEach(a=>{try{a.finish();}catch(_){a.cancel();}});}else resume('performance');});
  if('IntersectionObserver' in window)new IntersectionObserver(([e])=>e.isIntersecting?resume('offscreen'):pause('offscreen')).observe(stage);
  new MutationObserver(()=>document.body.classList.contains('modal-open')?pause('modal'):resume('modal')).observe(document.body,{attributes:true,attributeFilter:['class']});
@@ -1314,8 +1315,8 @@ document.addEventListener('DOMContentLoaded',()=>{
  document.getElementById('quote-floating-trigger')?.click();
 });
 </script>
-<script type="module" src="/pattern-waves.js?v=2"></script>
-<script defer src="/portfolio-aero-shards.js?v=3"></script>
-<script defer src="/liquid-glass.js?v=4"></script>
+<script type="module" src="/pattern-waves.js?v=3"></script>
+<script defer src="/portfolio-aero-shards.js?v=4"></script>
+<script defer src="/liquid-glass.js?v=5"></script>
 </body>
 </html>

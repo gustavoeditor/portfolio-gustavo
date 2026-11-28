@@ -9,24 +9,28 @@ html:not(.performance-mode) :is(.wave-home,.storefront) .nav-shell .nav-btn{view
 html:not(.performance-mode) :is(.wave-home,.storefront) #hero-title{view-transition-name:shared-title}
 html:not(.performance-mode) :is(.wave-home .hero-description,.storefront .hero-sub){view-transition-name:shared-copy}
 html:not(.performance-mode) :is(.wave-home .hero-side,.storefront .purchase){view-transition-name:shared-panel}
-html:not(.performance-mode) :is(.wave-home .home-pattern-waves,.storefront .glass-stage){view-transition-name:shared-background}
 html:not(.performance-mode) :is(.wave-home .hero-eyebrow,.storefront .product-category){view-transition-name:shared-eyebrow}
 html:not(.performance-mode) :is(.wave-home .hero .btn-primary,.storefront .order-buy){view-transition-name:shared-action}
-::view-transition-group(*){animation-duration:820ms;animation-timing-function:cubic-bezier(.22,1,.25,1)}
-::view-transition-group(root){animation-duration:700ms}
-::view-transition-old(root){animation:pageMorphOut 700ms both cubic-bezier(.4,0,.2,1)}
-::view-transition-new(root){animation:pageMorphIn 820ms both cubic-bezier(.22,1,.25,1)}
-@keyframes pageMorphOut{to{opacity:0;transform:scale(.985) translateY(-12px);filter:blur(6px)}}
-@keyframes pageMorphIn{from{opacity:0;transform:scale(1.012) translateY(16px);filter:blur(7px)}to{opacity:1;transform:none;filter:none}}
-::view-transition-old(shared-title),::view-transition-old(shared-copy),::view-transition-old(shared-panel),::view-transition-old(shared-eyebrow),::view-transition-old(shared-action),::view-transition-old(shared-links),::view-transition-old(shared-switch),::view-transition-old(shared-nav-action){animation:pieceOut 420ms both ease-in-out;mix-blend-mode:normal}
-::view-transition-new(shared-title),::view-transition-new(shared-copy),::view-transition-new(shared-panel),::view-transition-new(shared-eyebrow),::view-transition-new(shared-action),::view-transition-new(shared-links),::view-transition-new(shared-switch),::view-transition-new(shared-nav-action){animation:pieceIn 760ms both cubic-bezier(.22,1,.25,1);mix-blend-mode:normal}
+::view-transition-group(*){animation-duration:560ms;animation-timing-function:cubic-bezier(.22,1,.25,1)}
+::view-transition-group(root){animation-duration:480ms}
+::view-transition-old(root){animation:pageMorphOut 480ms both cubic-bezier(.4,0,.2,1)}
+::view-transition-new(root){animation:pageMorphIn 560ms both cubic-bezier(.22,1,.25,1)}
+@keyframes pageMorphOut{to{opacity:0;transform:translateY(-6px);}}
+@keyframes pageMorphIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+::view-transition-old(shared-title),::view-transition-old(shared-copy),::view-transition-old(shared-panel),::view-transition-old(shared-eyebrow),::view-transition-old(shared-action),::view-transition-old(shared-links),::view-transition-old(shared-switch),::view-transition-old(shared-nav-action){animation:pieceOut 280ms both ease-in-out;mix-blend-mode:normal}
+::view-transition-new(shared-title),::view-transition-new(shared-copy),::view-transition-new(shared-panel),::view-transition-new(shared-eyebrow),::view-transition-new(shared-action),::view-transition-new(shared-links),::view-transition-new(shared-switch),::view-transition-new(shared-nav-action){animation:pieceIn 530ms both cubic-bezier(.22,1,.25,1);mix-blend-mode:normal}
 ::view-transition-old(shared-title),::view-transition-new(shared-title),::view-transition-old(shared-panel),::view-transition-new(shared-panel){height:100%;width:100%;object-fit:fill}
 ::view-transition-group(root){z-index:0}
-::view-transition-group(shared-background){z-index:-1}
 ::view-transition-group(shared-title),::view-transition-group(shared-copy),::view-transition-group(shared-panel),::view-transition-group(shared-eyebrow),::view-transition-group(shared-action){z-index:2}
 ::view-transition-group(shared-nav){z-index:20}
 ::view-transition-group(shared-logo),::view-transition-group(shared-links),::view-transition-group(shared-performance),::view-transition-group(shared-switch),::view-transition-group(shared-nav-action){z-index:21}
-@keyframes pieceOut{0%{opacity:1;filter:blur(0)}100%{opacity:0;filter:blur(4px)}}
-@keyframes pieceIn{0%,15%{opacity:0;filter:blur(5px);transform:scale(.97)}100%{opacity:1;filter:none;transform:none}}
+@keyframes pieceOut{0%{opacity:1;}100%{opacity:0;}}
+@keyframes pieceIn{0%,8%{opacity:0;;transform:scale(.99)}100%{opacity:1;;transform:none}}
 html.performance-mode::view-transition-group(*),html.performance-mode::view-transition-old(*),html.performance-mode::view-transition-new(*){animation:none!important}
 @media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+/* Freeze decorative motion during compositor-only morph, without changing the saved mode. */
+html.page-morph-active :is(.hero-title .line>span,.ticker-track,.live,.hero-glint,.hero-dot i){animation-play-state:paused!important}
+html.page-morph-active .hero-title .line>span{transform:none!important;opacity:1!important}
+html.page-morph-active .hero-side{transform:none!important;opacity:1!important}
+html.page-morph-active .hero .reveal{opacity:1!important;transform:none!important;filter:none!important}

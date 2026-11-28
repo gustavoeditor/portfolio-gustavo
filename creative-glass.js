@@ -127,10 +127,10 @@ vec3 renderTile(vec2 pixelCoord) {
   return mix(vec3(0.024, 0.03, 0.04), min(color, 1.0), vignette);
 }
 void main() {
-  // Four subpixel samples, rotated grid; removes stair-stepping at curved silhouettes.
+  // Two rotated subpixel samples retain antialiasing at half the raymarch cost.
   vec2 p = gl_FragCoord.xy;
-  vec3 c = renderTile(p+vec2(-0.375,-0.125)) + renderTile(p+vec2(0.125,-0.375)) + renderTile(p+vec2(0.375,0.125)) + renderTile(p+vec2(-0.125,0.375));
-  pixel=vec4(c*0.25,1.0);
+  vec3 c = renderTile(p+vec2(-0.25,-0.25)) + renderTile(p+vec2(0.25,0.25));
+  pixel=vec4(c*0.5,1.0);
 }`;
 
 function createProgram(gl) {
@@ -149,6 +149,7 @@ function createProgram(gl) {
   return null;
 }
 
+function mountCreativeGlass(){
 const stage = document.querySelector('.glass-stage');
 const hero = stage?.closest('.hero');
 const canvas = stage?.querySelector('canvas');
@@ -158,9 +159,10 @@ if (gl && hero) {
   const pointer = { x: 0, y: 0, target: 0, strength: 0 };
   let program, sizeUniform, pointerUniform, timeUniform;
   let frame = 0, time = 0, last = 0, visible = false;
+  let budget=1000000, slow=0, fast=0;
 
   function queue() {
-    if (!document.documentElement.classList.contains('performance-mode') && program && visible && !document.hidden && !frame) frame = requestAnimationFrame(draw);
+    if (!(document.documentElement.classList.contains('performance-mode')||document.documentElement.classList.contains('page-morph-active')) && program && visible && !document.hidden && !frame) frame = requestAnimationFrame(draw);
   }
 
   function stop() {
@@ -172,17 +174,21 @@ if (gl && hero) {
 
   function draw(now) {
     frame = 0;
-    if (document.documentElement.classList.contains('performance-mode')) return;
+    if ((document.documentElement.classList.contains('performance-mode')||document.documentElement.classList.contains('page-morph-active'))) return;
     const dt = last ? (now - last) / 1000 : 0;
     if (!motion.matches && dt > 0 && dt < 0.026) {
       queue();
       return;
     }
+    // Adapt resolution only after sustained slow frames, never while changing page.
+    if(last && !motion.matches){if(dt>.052){slow++;fast=0;}else if(dt<.035){fast++;slow=Math.max(0,slow-1);}else{slow=Math.max(0,slow-1);fast=0;}
+      if(slow>=12){budget=Math.max(440000,Math.round(budget*.82));slow=0;}
+      if(fast>=180){budget=Math.min(1200000,Math.round(budget*1.10));fast=0;}}
     last = now;
     const width = stage.clientWidth;
     const height = stage.clientHeight;
     if (!width || !height) return;
-    const dpr = Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(1400000 / (width * height)));
+    const dpr = Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(budget / (width * height)));
     const drawingWidth = Math.round(width * dpr);
     const drawingHeight = Math.round(height * dpr);
     if (canvas.width !== drawingWidth || canvas.height !== drawingHeight) {
@@ -221,6 +227,7 @@ if (gl && hero) {
   new ResizeObserver(queue).observe(stage);
   document.addEventListener('visibilitychange', () => document.hidden ? stop() : queue());
   document.addEventListener('gustavo:performance', () => { stop(); queue(); });
+  document.addEventListener('gustavo:morph', () => { stop(); queue(); });
   motion.addEventListener('change', () => { stop(); queue(); });
   hero.addEventListener('pointermove', event => {
     if (event.pointerType !== 'mouse' || motion.matches) return;
@@ -239,3 +246,6 @@ if (gl && hero) {
   canvas.addEventListener('webglcontextrestored', prepare);
   prepare();
 }
+
+}
+if(window.GustavoMorph)window.GustavoMorph.whenIdle(mountCreativeGlass);else mountCreativeGlass();
