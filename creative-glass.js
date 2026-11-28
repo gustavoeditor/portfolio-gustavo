@@ -13,8 +13,8 @@ uniform float uTime;
 out vec4 pixel;
 
 const vec3 CAMERA = vec3(4.8, 5.0, 6.3);
-const vec3 TILE_HALF = vec3(0.388, 0.083, 0.388);
-const float RADIUS = 0.061;
+const vec3 TILE_HALF = vec3(0.374, 0.078, 0.374);
+const float RADIUS = 0.075;
 const float TILE_CENTER = 0.145;
 const vec3 COBALT = vec3(0.10, 0.25, 0.63);
 const vec3 ICE = vec3(0.79, 0.90, 1.0);
@@ -44,11 +44,11 @@ vec3 normalAt(vec3 p) {
 float trace(vec3 ray) {
   float t = (0.291 - CAMERA.y) / ray.y;
   float end = (-0.006 - CAMERA.y) / ray.y;
-  for (int step = 0; step < 35; ++step) {
+  for (int step = 0; step < 64; ++step) {
     vec3 p = CAMERA + ray * t;
     float d = distanceToTile(p);
-    if (d < 0.0016) return t;
-    t += max(d * 0.88, 0.0017);
+    if (d < 0.00055) return t;
+    t += max(d * 0.78, 0.0006);
     if (t >= end) break;
   }
   return -1.0;
@@ -78,8 +78,8 @@ vec3 shadeLight(vec3 p, vec3 n, vec3 view, vec2 light, float strength, float bev
        + ICE * (specular * core * 0.30 + hotEdge * 1.55);
 }
 
-void main() {
-  vec2 uv = gl_FragCoord.xy / uSize;
+vec3 renderTile(vec2 pixelCoord) {
+  vec2 uv = pixelCoord / uSize;
   float aspect = uSize.x / uSize.y;
   vec2 point = (uv - 0.5) * vec2(aspect, 1.0);
   vec3 ray = rayFor(point);
@@ -109,11 +109,28 @@ void main() {
     color += shadeLight(p, n, -ray, middle, 1.03, rounded);
     color += shadeLight(p, n, -ray, right, 1.2, rounded);
     color += shadeLight(p, n, -ray, cursor, uPointer.z * 0.85, rounded);
+    // Snell-law transmission: bend incoming rays through the glass into the illuminated substrate.
+    vec3 bent = refract(ray,n,1.0/1.46);
+    float travel = max(0.0, (p.y + 0.027) / max(0.14,-bent.y));
+    vec3 through = p + bent * travel;
+    vec2 cell = abs(fract(through.xz)-0.5);
+    float seam = smoothstep(0.39,0.48,max(cell.x,cell.y));
+    float lit = falloff(through.xz,left,2.1)*0.89 + falloff(through.xz,middle,2.1)*1.03 + falloff(through.xz,right,2.1)*1.2 + falloff(through.xz,cursor,2.1)*uPointer.z;
+    float fresnel = 0.045 + 0.955 * pow(1.0-clamp(dot(n,-ray),0.0,1.0),5.0);
+    vec3 transmission = (vec3(0.018,0.028,0.052)+COBALT*lit*0.42)*(1.0-seam*0.65);
+    color = mix(color, transmission + color*0.48, (1.0-fresnel)*0.62);
+    color += ICE * fresnel * rounded * (0.035+lit*0.18);
   }
   color += COBALT * pow(floorGlow, 2.2) * 0.063;
   vec2 frame = abs(uv - 0.5) * 2.0;
   float vignette = 1.0 - smoothstep(0.62, 1.39, length(frame * vec2(0.8, 0.77)));
-  pixel = vec4(mix(vec3(0.024, 0.03, 0.04), min(color, 1.0), vignette), 1.0);
+  return mix(vec3(0.024, 0.03, 0.04), min(color, 1.0), vignette);
+}
+void main() {
+  // Four subpixel samples, rotated grid; removes stair-stepping at curved silhouettes.
+  vec2 p = gl_FragCoord.xy;
+  vec3 c = renderTile(p+vec2(-0.375,-0.125)) + renderTile(p+vec2(0.125,-0.375)) + renderTile(p+vec2(0.375,0.125)) + renderTile(p+vec2(-0.125,0.375));
+  pixel=vec4(c*0.25,1.0);
 }`;
 
 function createProgram(gl) {
@@ -122,6 +139,7 @@ function createProgram(gl) {
     const shader = gl.createShader(type);
     gl.shaderSource(shader, source);
     gl.compileShader(shader);
+    if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS)){console.warn('Creative glass shader:',gl.getShaderInfoLog(shader));gl.deleteShader(shader);gl.deleteProgram(program);return null;}
     gl.attachShader(program, shader);
     gl.deleteShader(shader);
   }
@@ -164,7 +182,7 @@ if (gl && hero) {
     const width = stage.clientWidth;
     const height = stage.clientHeight;
     if (!width || !height) return;
-    const dpr = Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(520000 / (width * height)));
+    const dpr = Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(1400000 / (width * height)));
     const drawingWidth = Math.round(width * dpr);
     const drawingHeight = Math.round(height * dpr);
     if (canvas.width !== drawingWidth || canvas.height !== drawingHeight) {

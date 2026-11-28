@@ -17,25 +17,28 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Creative Hub","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","description":"Aplicativo que instala e atualiza os plugins Creative para Adobe After Effects: Creative Tools (curvas de velocidade, Bounce, menu Ctrl+B, texto e âncoras) e Creative Text (20 animações de texto).","softwareRequirements":"Adobe After Effects 2019 (16.0) ou superior com Adobe Creative Cloud","author":{"@type":"Person","name":"Gustavo"},"offers":{"@type":"Offer","price":"39.90","priceCurrency":"BRL","availability":"https://schema.org/InStock","url":"https://portfolio-gustavo-chi.vercel.app/loja.html#produto"},"url":"https://portfolio-gustavo-chi.vercel.app/loja.html"}</script>
 <script src="/performance-mode.js?v=2"></script>
 <link rel="stylesheet" href="/site-palette.css?v=3">
-<link rel="stylesheet" href="/loja.css?v=14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/loja.css?v=15">
 <link rel="stylesheet" href="/glass-surfaces.css?v=4">
 <link rel="stylesheet" href="/performance-mode.css?v=3">
+<link rel="stylesheet" href="/page-morph.css?v=1">
+<script src="/page-morph.js?v=1"></script>
 </head>
 <body class="wave-theme storefront">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<header class="store-header">
- <nav class="wrap store-nav" aria-label="Navegação da loja">
-  <a class="brand" href="/">
-   <img src="/logo-mark.svg" width="25" height="21" alt="">
-   <span>Voltar ao portfólio</span>
+<header class="nav-shell store-header" id="nav-shell">
+ <div class="nav-inner">
+  <a class="logo" href="/" aria-label="Voltar ao portfólio">
+   <svg aria-hidden="true" viewBox="260 300 470 390"><path d="M330 652 L707 435 L482 435 L562 457 L389 558 L363 420 L361 396 L706 396 L607 339 L358 382 L348 330 L343 385 L276 396 L344 397Z"/></svg>
+   <span class="logo-text">GUSTAVO<small>VISUAL STUDIO®</small></span>
   </a>
-  <div class="nav-links">
-   <a href="#ferramentas">Ferramentas</a>
-   <a href="#duvidas">Dúvidas</a>
-   <a href="#produto">Comprar</a>
-   <button type="button" class="performance-toggle" data-performance-toggle aria-pressed="false" aria-label="Ativar modo desempenho" title="Ativar modo desempenho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16a8 8 0 1 1 16 0"/><path d="m12 13 4-5M7 16h.01M17 16h.01"/><circle cx="12" cy="13" r="1"/></svg><span data-performance-state>Desempenho</span></button>
-  </div>
- </nav>
+  <nav class="nav-links" id="nav-links" aria-label="Menu principal">
+   <a href="#ferramentas">Ferramentas</a><a href="#duvidas">Dúvidas</a><a href="#produto" aria-current="true">Comprar</a>
+  </nav>
+  <div class="nav-cta"><button type="button" class="performance-toggle" data-performance-toggle aria-pressed="false" aria-label="Ativar modo desempenho" title="Ativar modo desempenho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16a8 8 0 1 1 16 0"/><path d="m12 13 4-5M7 16h.01M17 16h.01"/><circle cx="12" cy="13" r="1"/></svg><span data-performance-state>Desempenho</span></button><span class="status"><span class="live"></span> PORTFÓLIO / 2026</span><a class="nav-pack" href="/" aria-label="Voltar ao portfólio">Voltar ao portfólio <span class="pack-icon" aria-hidden="true">↖</span></a><a class="nav-btn" href="#produto">Comprar agora <span aria-hidden="true">↗</span></a><button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menu">☰</button></div>
+ </div>
 </header>
 
 <main id="conteudo">
@@ -128,7 +131,7 @@
  });
 })();
 </script>
-<script type="module" src="/creative-glass.js?v=2"></script>
+<script type="module" src="/creative-glass.js?v=3"></script>
 <script defer src="/liquid-glass.js?v=4"></script>
 <script defer src="/store-faq.js?v=1"></script>
 </body></html>
