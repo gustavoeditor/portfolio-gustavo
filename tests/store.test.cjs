@@ -17,7 +17,7 @@ test('transparência não inventa certificações e explica pagamento, entrega e
  const info=fs.readFileSync(path.join(__dirname,'../informacoes-de-compra.html'),'utf8');
  assert.match(html,/id="compra-segura"/);
  assert.match(html,/href="\/informacoes-de-compra.html"/);
- assert.match(html,/Nenhum selo de certificação independente é exibido sem autorização do emissor/);
+ assert.match(html,/A Cakto envia o acesso ao e-mail informado na compra após a confirmação do pagamento/);
  assert.match(info,/pay\.cakto\.com\.br/);
  assert.match(info,/R\$ 39,90/);
  assert.match(info,/7 dias/);
@@ -38,5 +38,5 @@ test('Pack em pré-lançamento convida para contato, sem checkout fictício',()=
 
  assert.match(home,/value="pack"/);
  assert.match(sales,/isPack=service==='pack'/);
- assert.match(html,/Ainda não existe checkout, entrega ou data oficial/);
+ assert.match(html,/<a id="pack-interesse" href="\/\?interesse=pack">Lista de interesse no Pack<\/a>/);
 });

@@ -37,8 +37,8 @@ async function check(){
     return {
      scrollWidth:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth,
      css:getComputedStyle(document.querySelector('.hero')).display,
-     h1:b('#hero-title'),art:b('.icon-hero'),purchase:b('.purchase'),order:b('.order'),faq:b('.faq-list'),
-     cards:document.querySelectorAll('.tool-card .icon3d').length,styles:document.styleSheets.length,
+     h1:b('#hero-title'),purchase:b('.purchase'),order:b('.order'),checkout:b('#checkout'),faq:b('.faq-list'),
+     cards:document.querySelectorAll('#ferramentas .tool-card').length,styles:document.styleSheets.length,
      checkoutHref:document.getElementById('checkout').getAttribute('href'),checkoutOff:document.getElementById('checkout').getAttribute('aria-disabled'),price:document.getElementById('price').textContent,
      badge:document.getElementById('sale-badge').textContent
     };
@@ -46,11 +46,13 @@ async function check(){
    assert.ok(x.styles>=1,'loja.css not loaded '+width+'px');
    assert.equal(x.css,'grid','hero CSS not applied '+width+'px');
    assert.ok(x.scrollWidth<=width+2,'horizontal overflow '+width+'px '+JSON.stringify(x));
-   for(const k of ['h1','art','purchase','order','faq']){
+   for(const k of ['h1','purchase','order','checkout','faq']){
     const a=x[k];assert.ok(a&&a.width>0&&a.height>0,'missing '+k+' '+width+'px');
     assert.ok(a.left>=-7&&a.right<=width+7,k+' outside viewport '+width+'px '+JSON.stringify(a));
    }
-   assert.equal(x.cards,3);
+   assert.equal(x.cards,2);
+   assert.ok(x.checkout.height>=44,'checkout target too small '+width+'px');
+   assert.ok(await page.locator('#checkout').evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight),'checkout below first screen '+width+'px');
    assert.equal(x.checkoutHref,'https://pay.cakto.com.br/g6gcpgr_1217766','purchase must point to the official Cakto checkout');
    assert.notEqual(x.checkoutOff,'true');
    assert.match(x.price,/39,90/);
@@ -63,7 +65,7 @@ async function check(){
     await page.locator('.faq summary').first().click();
     await page.screenshot({path:path.join(out,'loja-'+width+'.png'),fullPage:true});
    }
-   console.log('Storefront: '+width+'px responsive, 3 tools, Cakto checkout live, FAQ OK');
+   console.log('Storefront: '+width+'px responsive, 2 included tools, Cakto checkout live, FAQ OK');
    await context.close();
   }
  }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
