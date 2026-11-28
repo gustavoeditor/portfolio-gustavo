@@ -1,10 +1,10 @@
 /* Liquid glass: transparent optical surface; the content is never filtered. */
 :root{
   --liquid-tint:rgba(9,10,12,.06);
-  --liquid-edge:rgba(235,242,255,.17);
-  --liquid-specular:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(201,218,239,.07),0 9px 28px -20px #000c;
-  --liquid-background:linear-gradient(135deg,rgba(237,244,255,.035),transparent 34%,transparent 75%,rgba(219,233,255,.025));
-  --liquid-blur:8px;
+  --liquid-edge:rgba(235,242,255,.24);
+  --liquid-specular:inset 0 2px 5px rgba(240,247,255,.28),inset 2px 0 5px rgba(221,236,255,.12),inset 0 -3px 8px rgba(221,235,255,.20),inset -2px 0 6px rgba(220,234,255,.10),0 9px 28px -20px #000c;
+  --liquid-background:linear-gradient(145deg,rgba(237,244,255,.075),transparent 32%,transparent 70%,rgba(219,233,255,.05));
+  --liquid-blur:14px;
 }
 .wave-home :is(.nav-shell,.nav-shell.scrolled,.trust-card,.contact-inner,.mini-form,.faq-item[open],.services),
 .storefront :is(.order,.store-header,.tool-card,.faq-list details),
@@ -16,11 +16,11 @@
   backdrop-filter:blur(var(--liquid-blur)) saturate(1.06);
 }
 .liquid-refract{
-  -webkit-backdrop-filter:blur(var(--liquid-blur)) saturate(1.06) var(--liquid-lens)!important;
-  backdrop-filter:blur(var(--liquid-blur)) saturate(1.06) var(--liquid-lens)!important;
+  -webkit-backdrop-filter:var(--liquid-lens) blur(var(--liquid-blur)) saturate(1.06)!important;
+  backdrop-filter:var(--liquid-lens) blur(var(--liquid-blur)) saturate(1.06)!important;
 }
 .wave-home .nav-shell,.wave-home .nav-shell.scrolled{
-  --liquid-blur:11px;
+  --liquid-blur:18px;
   --liquid-tint:rgba(10,11,14,.12);
   border-radius:12px;
 }
@@ -29,13 +29,13 @@
 .wave-home .contact-inner{--liquid-tint:rgba(16,18,22,.045)}
 .wave-home .mini-form{--liquid-tint:rgba(9,10,12,.10);border-radius:11px}
 .wave-home .trust-card:hover{border-color:#e3edff50;box-shadow:var(--liquid-specular),0 10px 30px #c8ddff0a}
-.storefront .order{--liquid-tint:rgba(8,11,17,.055);--liquid-blur:8px}
+.storefront .order{--liquid-tint:rgba(8,11,17,.075);--liquid-blur:20px}
 .storefront .store-header{--liquid-tint:rgba(10,11,14,.12)}
 .wave-home #portfolio-grid{gap:20px 18px;align-items:stretch}
 .wave-home #portfolio-grid .project-card{
   position:relative;box-sizing:border-box;display:flex;flex-direction:column;min-width:0;
   padding:8px;border:1px solid var(--liquid-edge);border-radius:14px;
-  --liquid-tint:rgba(12,14,17,.055);--liquid-blur:8px;
+  --liquid-tint:rgba(12,14,17,.055);--liquid-blur:14px;
   transition:border-color .35s,box-shadow .35s;
 }
 .wave-home #portfolio-grid .project-card:hover,.wave-home #portfolio-grid .project-card:focus-within{
@@ -77,8 +77,8 @@ html body .liquid-surface{
   backdrop-filter:blur(var(--liquid-blur)) saturate(1.08)!important;
 }
 html body .liquid-surface.liquid-refract{
-  -webkit-backdrop-filter:blur(var(--liquid-blur)) saturate(1.08) var(--liquid-lens)!important;
-  backdrop-filter:blur(var(--liquid-blur)) saturate(1.08) var(--liquid-lens)!important;
+  -webkit-backdrop-filter:var(--liquid-lens) blur(var(--liquid-blur)) saturate(1.08)!important;
+  backdrop-filter:var(--liquid-lens) blur(var(--liquid-blur)) saturate(1.08)!important;
 }
 html body.wave-home #portfolio-grid .project-card.liquid-surface{
   background:var(--liquid-background),rgba(10,11,13,.045)!important;
@@ -93,16 +93,17 @@ html:not(.performance-mode) body .liquid-surface{
  box-shadow:var(--liquid-specular)!important;
 }
 html:not(.performance-mode) body :is(.nav-shell,.store-header).liquid-surface{
- --liquid-blur:12px;--liquid-tint:rgba(10,11,14,.22);
+ --liquid-blur:18px;--liquid-tint:rgba(10,11,14,.22);
  background:var(--liquid-background),var(--liquid-tint)!important;
 }
 html:not(.performance-mode) body.wave-home .nav-shell:after{content:none}
 html:not(.performance-mode) body.wave-home #portfolio-grid .project-card.liquid-surface{
- --liquid-blur:8px;
+ --liquid-blur:14px;
  background:var(--liquid-background),rgba(10,11,13,.045)!important;
 }
 html:not(.performance-mode) body .liquid-media-surface{
- --liquid-blur:8px;
+ --liquid-blur:14px;
+ --liquid-specular:inset 0 1px 2px rgba(240,247,255,.17),0 9px 28px -20px #000c;
  border-color:rgba(235,242,255,.15)!important;
  box-shadow:var(--liquid-specular)!important;
 }
@@ -114,22 +115,22 @@ html:not(.performance-mode) body.wave-home .modal{
  background:rgba(3,4,6,.62);backdrop-filter:none;-webkit-backdrop-filter:none
 }
 html:not(.performance-mode) body.wave-home .modal-panel.liquid-surface{
- --liquid-tint:rgba(8,9,11,.15);--liquid-blur:10px;
+ --liquid-tint:rgba(8,9,11,.15);--liquid-blur:16px;
  padding:6px;border-radius:17px;
 }
 html:not(.performance-mode) body.wave-home .modal-panel :is(.modal-top,.modal-foot){
- --liquid-tint:rgba(7,9,12,.14);--liquid-blur:9px;
- border-radius:10px;box-shadow:none!important;
+ --liquid-tint:rgba(7,9,12,.14);--liquid-blur:14px;
+ border-radius:10px;box-shadow:var(--liquid-specular)!important;
 }
 html:not(.performance-mode) body.wave-home .modal-panel .vip-player{
  border-radius:10px;background:#080808!important;
 }
 html:not(.performance-mode) body.wave-home .vip-controlbar{
  position:relative;border:1px solid #ffffff12;border-radius:11px;padding:3px 7px;
- --liquid-tint:rgba(10,11,14,.14);--liquid-blur:9px;
+ --liquid-tint:rgba(10,11,14,.14);--liquid-blur:14px;
 }
 html:not(.performance-mode) body.wave-home :is(.modal-skip,.modal-close,.vip-center,.vip-quality,.vip-quality-menu){
- --liquid-tint:rgba(13,15,18,.20);--liquid-blur:8px;
+ --liquid-tint:rgba(13,15,18,.20);--liquid-blur:14px;
 }
 html:not(.performance-mode) body.wave-home .vip-quality-menu{--liquid-tint:rgba(8,10,13,.48)}
 html:not(.performance-mode) body.wave-home .vip-controls{z-index:5}
