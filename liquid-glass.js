@@ -10,10 +10,9 @@
   const svg=doc.createElementNS(NS,'svg');svg.setAttribute('width','0');svg.setAttribute('height','0');svg.setAttribute('aria-hidden','true');
   svg.style.cssText='position:absolute;left:0;top:0;pointer-events:none;overflow:hidden';
   const defs=doc.createElementNS(NS,'defs');svg.append(defs);doc.body.append(svg);
-  const selector='.wave-home .nav-shell,.wave-home .trust-card,.wave-home .contact-inner,.wave-home .mini-form,.wave-home .faq-item[open],.wave-home .services,.wave-home #portfolio-grid .project-card,.storefront .order,.storefront .store-header,.storefront .tool-card,.storefront .faq-list details,.wave-home .modal-panel,.wave-home .modal-top,.wave-home .modal-foot,.wave-home .modal-skip,.wave-home .modal-close,.wave-home .vip-center,.wave-home .vip-quality,.wave-home .vip-quality-menu,.wave-home .vip-controlbar';
+  const surfaceSelector='.wave-home .nav-shell,.wave-home .trust-card,.wave-home .contact-inner,.wave-home .mini-form,.wave-home .faq-item,.wave-home .services,.wave-home #portfolio-grid .project-card,.storefront .order,.storefront .store-header,.storefront .tool-card,.storefront .faq-list details,.wave-home .modal-panel,.wave-home .modal-top,.wave-home .modal-foot,.wave-home .modal-skip,.wave-home .modal-close,.wave-home .vip-center,.wave-home .vip-quality,.wave-home .vip-quality-menu,.wave-home .vip-controlbar';
   const mediaSelector='.wave-home .thumb,.wave-home .feature,.wave-home .hero-poster,.wave-home .vip-player';
-  const rimSelector=selector+','+mediaSelector;
-  const rims=new Map();
+  const selector=surfaceSelector+','+mediaSelector;
   const active=new Map();let serial=0;
   const canvas=doc.createElement('canvas'),ctx=canvas.getContext('2d',{alpha:false});if(!ctx)return;
   const make=(tag,attrs)=>{const n=doc.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));return n;};
@@ -31,7 +30,7 @@
       let nx=0,ny=0;
       if(len>.0001){nx=ox/len*Math.sign(px);ny=oy/len*Math.sign(py);}
       else if(qx>qy)nx=Math.sign(px);else ny=Math.sign(py);
-      const strength=d<0&&d>-bevel?Math.sin(Math.PI*f)*.83:0;
+      const strength=d<0&&d>-bevel?Math.sin(Math.PI*f)**2*.70:0;
       const i=(y*cw+x)*4;
       a[i]=Math.round(128-127*nx*strength);a[i+1]=Math.round(128-127*ny*strength);a[i+2]=128;a[i+3]=255;
     }
@@ -41,17 +40,18 @@
     const rec=active.get(el);if(!rec||!el.isConnected)return;
     const w=el.offsetWidth,h=el.offsetHeight;if(w<2||h<2)return;
     const style=win.getComputedStyle(el),r=clamp(parseFloat(style.borderTopLeftRadius)||0,0,Math.min(w,h)/2);
-    const bevel=clamp(Math.min(w,h)*.16,9,28);
+    const bevel=clamp(Math.min(w,h)*.25,12,40);
     const sig=[w,h,r].join(':');if(rec.sig===sig)return;
     const href=map(w,h,r,bevel);rec.sig=sig;
     rec.image.setAttribute('width',w);rec.image.setAttribute('height',h);
     rec.image.setAttribute('href',href);rec.image.setAttributeNS(X,'xlink:href',href);
-    rec.displace.setAttribute('scale',String(clamp(Math.min(w,h)*.21,17,42)));
+    rec.displace.setAttribute('scale',String(clamp(Math.min(w,h)*.16,12,30)));
     el.style.setProperty('--liquid-lens','url("#'+rec.id+'")');el.classList.add('liquid-refract');
   }
   const resize=new win.ResizeObserver(entries=>entries.forEach(e=>refresh(e.target)));
   function add(el){
-    if(!el.classList.contains('liquid-optical-rim'))el.classList.add('liquid-surface');
+    el.classList.add('liquid-surface');
+    if(el.matches(mediaSelector))el.classList.add('liquid-media-surface');
     if(doc.documentElement.classList.contains('performance-mode')||!supportsLens||active.has(el))return;
     const id='liquid-lens-'+(++serial);
     const filter=make('filter',{id,x:'0%',y:'0%',width:'100%',height:'100%',filterUnits:'objectBoundingBox',primitiveUnits:'userSpaceOnUse','color-interpolation-filters':'sRGB'});
@@ -65,18 +65,12 @@
     const off=doc.documentElement.classList.contains('performance-mode');
     const modal=doc.getElementById('video-modal'),closed=modal?.getAttribute('aria-hidden')==='true';
     const inClosedModal=el=>closed&&modal.contains(el);
-    for(const [host,rim] of rims)if(off||!host.isConnected||inClosedModal(host)||!host.matches(rimSelector)){rim.remove();rims.delete(host);}
-    if(!off)doc.querySelectorAll(rimSelector).forEach(host=>{
-      if(inClosedModal(host)||rims.has(host))return;
-      // Separate optical edge above the real image/video. Only the narrow rim is
-      // filtered; the center, badges, text, and pointer hit targets stay untouched.
-      const rim=doc.createElement('span');rim.className='liquid-optical-rim';rim.setAttribute('aria-hidden','true');
-      if(host.matches(mediaSelector))rim.classList.add('liquid-media-rim');
-      host.append(rim);rims.set(host,rim);
+    for(const [el,r] of active)if(off||!el.isConnected||inClosedModal(el)||!el.matches(selector)){resize.unobserve(el);r.filter.remove();el.classList.remove('liquid-refract');el.style.removeProperty('--liquid-lens');active.delete(el);}
+    doc.querySelectorAll(selector).forEach(el=>{
+      el.classList.add('liquid-surface');
+      if(el.matches(mediaSelector))el.classList.add('liquid-media-surface');
+      if(!inClosedModal(el))add(el);
     });
-    for(const [el,r] of active)if(off||!el.isConnected||inClosedModal(el)||!el.matches(selector+',.liquid-optical-rim')){resize.unobserve(el);r.filter.remove();el.classList.remove('liquid-refract');el.style.removeProperty('--liquid-lens');active.delete(el);}
-    doc.querySelectorAll(selector).forEach(el=>{el.classList.add('liquid-surface');if(!inClosedModal(el))add(el);});
-    if(!off)rims.forEach(rim=>add(rim));
   }
   let queued=false;
   const schedule=()=>{if(queued)return;queued=true;win.requestAnimationFrame(()=>{queued=false;scan();});};
