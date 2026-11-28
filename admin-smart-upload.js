@@ -202,7 +202,7 @@
       }
       metaWidth = element.videoWidth; metaHeight = element.videoHeight; metaDuration = element.duration;
       const canvas = document.createElement('canvas');
-      const scale=Math.min(560/element.videoWidth,560/element.videoHeight,1);
+      const scale=Math.min(560/element.videoWidth,560/element.videoHeight,1); // Only for AI analysis frames.
       canvas.width = Math.max(1,Math.round(element.videoWidth*scale));
       canvas.height = Math.max(1,Math.round(element.videoHeight*scale));
       const ctx = canvas.getContext('2d',{alpha:false});
@@ -220,10 +220,12 @@
           ctx.drawImage(element,0,0,canvas.width,canvas.height);
           out.push(canvas.toDataURL('image/jpeg',.54));
           if (!thumbnail) {
-            thumbnail = await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',.78));
-            if (!thumbnail || thumbnail.type !== 'image/webp') {
-              thumbnail = await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.8));
-            }
+            const cover=document.createElement('canvas');
+            const coverScale=Math.min(1,2560/element.videoWidth,1440/element.videoHeight);
+            cover.width=Math.max(1,Math.round(element.videoWidth*coverScale));cover.height=Math.max(1,Math.round(element.videoHeight*coverScale));
+            const coverCtx=cover.getContext('2d',{alpha:false});coverCtx.drawImage(element,0,0,cover.width,cover.height);
+            thumbnail=await new Promise(resolve=>cover.toBlob(resolve,'image/webp',.96));
+            if(!thumbnail||thumbnail.type!=='image/webp')thumbnail=await new Promise(resolve=>cover.toBlob(resolve,'image/jpeg',.96));
           }
         } catch (_) {
           // Keep other frames available to the visual model.
@@ -340,16 +342,16 @@
     try {
       const w = coverVideo.videoWidth, h = coverVideo.videoHeight;
       if (!w || !h) throw new Error('Frame não disponível.');
-      const scale = Math.min(1280 / w, 720 / h, 1);
+      const scale = Math.min(2560 / w, 1440 / h, 1);
       const canvas = document.createElement('canvas');
       canvas.width = Math.max(1,Math.round(w * scale));
       canvas.height = Math.max(1,Math.round(h * scale));
       const ctx = canvas.getContext('2d',{alpha:false});
       if (!ctx) throw new Error('Canvas indisponível.');
       ctx.drawImage(coverVideo,0,0,canvas.width,canvas.height);
-      let blob = await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',.88));
+      let blob = await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',.96));
       if (!blob || blob.type !== 'image/webp') {
-        blob = await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.86));
+        blob = await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.96));
       }
       if (!blob || blob.size > 8*1024*1024) throw new Error('A thumbnail excede 8 MB.');
       // Closing or replacing a video during encoding must not modify its thumbnail.

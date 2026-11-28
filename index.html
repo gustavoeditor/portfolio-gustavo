@@ -686,7 +686,7 @@ html.lite .project-card.enter{animation:none}
 </script>
 <!-- seo-videos:end -->
 <link rel="stylesheet" href="/site-palette.css?v=3">
-<link rel="stylesheet" href="/glass-surfaces.css?v=1">
+<link rel="stylesheet" href="/glass-surfaces.css?v=2">
 </head>
 <body class="wave-theme wave-home">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -828,6 +828,7 @@ html.lite .project-card.enter{animation:none}
 <script src="/quality-control.js?v=1"></script>
 <script src="/portfolio-quality.js?v=1"></script>
 <script src="/portfolio-order.js?v=2"></script>
+<script src="/cover-hd.js"></script>
 <script>
 (()=>{'use strict';
 const ROOT=location.origin+'/';
@@ -886,6 +887,8 @@ function initializeCovers(root=document){
   const match=(img.getAttribute('src')||'').match(/\/capas\/([^/?#]+)\.webp/);
   const slug=img.dataset.coverId||(match&&match[1]);
   if(!slug)return;img.dataset.coverSource=slug;img.dataset.coverStage='0';
+  const original=img.getAttribute('src')||'';const hd=window.GustavoHDCovers?.[original]||(!img.dataset.managedPoster&&window.GustavoHDCovers?.[slug]);
+  if(hd&&original!==hd)img.src=hd;
   const container=img.closest('.thumb,.feature,.hero-poster,.tile');
   if(container&&!container.querySelector(':scope > .offline-art')){
    const art=document.createElement('span');art.className='offline-art';art.setAttribute('aria-hidden','true');
@@ -895,6 +898,7 @@ function initializeCovers(root=document){
   img.addEventListener('load',()=>{if(img.naturalWidth>0){img.classList.add('cover-ready');img.classList.remove('cover-failed');}});
   img.addEventListener('error',()=>{
    const next=Number(img.dataset.coverStage)+1;
+   if(img.getAttribute('src')?.startsWith('/capas-hd/')&&!img.dataset.hdFallback){img.dataset.hdFallback='1';const key=Object.keys(window.GustavoHDCovers||{}).find(k=>window.GustavoHDCovers[k]===img.getAttribute('src')&&k.startsWith('https://'));img.src=key||ROOT+'capas/'+slug+'.webp';return;}
    if(!img.dataset.managedPoster && next<COVER_SOURCES.length){img.dataset.coverStage=String(next);img.src=COVER_SOURCES[next]+'capas/'+slug+'.webp';}
    else{img.dataset.coverStage='3';img.classList.add('cover-failed');container?.classList.add('cover-unavailable');}
   });
@@ -942,7 +946,7 @@ function applyRanking(){
 }
 applyRanking();
 const splitTitle=t=>{const [a,...b]=String(t).split(/\s*\|\s*/);return [a,b.join(' ')];};
-const coverOf=data=>data[5]||ROOT+'capas/'+data[2]+'.webp';
+const coverOf=data=>window.GustavoHDCovers?.[data[5]||data[2]]||data[5]||ROOT+'capas/'+data[2]+'.webp';
 const featureButtons=[...document.querySelectorAll('.feature-grid .feature')];
 function paintFeatured(){
  featureButtons.forEach((btn,i)=>{
@@ -964,9 +968,29 @@ function paintFeatured(){
  });
 }
 const grid=document.getElementById('portfolio-grid'),more=document.getElementById('load-more'),filters=[...document.querySelectorAll('[data-filter]')];let filter='all',limit=6,paintedKey='',paintedCount=0,restoreFocus=null,previewTimer=null,previewTarget=null;
+const revealedProjects=new Set();
+const cardMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const cardObserver='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+  let order=0;
+  for(const e of entries){if(!e.isIntersecting||!e.target.isConnected)continue;
+    const el=e.target;revealedProjects.add(el.dataset.revealKey);
+    el.style.setProperty('--reveal-order',String(order++%3));
+    el.classList.remove('reveal-pending');el.classList.add('reveal-in');
+    el.addEventListener('animationend',()=>el.classList.remove('reveal-in'),{once:true});
+    cardObserver.unobserve(el);
+  }
+},{threshold:.12,rootMargin:'0px 0px -24px 0px'}):null;
+function observeProjectCards(){
+  cardObserver?.disconnect();
+  for(const el of grid.querySelectorAll('.project-card')){
+    if(!cardObserver||cardMotion.matches||revealedProjects.has(el.dataset.revealKey))continue;
+    el.classList.add('reveal-pending');cardObserver.observe(el);
+    el.addEventListener('focusin',()=>{revealedProjects.add(el.dataset.revealKey);el.classList.remove('reveal-pending');cardObserver.unobserve(el);},{once:true});
+  }
+}
 function filtered(){return projects.map((data,index)=>({data,index})).filter(({data})=>filter==='all'||data[1]===filter)}
 function stopPreview(){clearTimeout(previewTimer);if(!previewTarget)return;const vid=previewTarget.querySelector('video');if(vid){vid.pause();vid.removeAttribute('src');vid.load();vid.remove()}previewTarget=null}
-function paint(){stopPreview();const catalogTotal=document.getElementById('catalog-total');if(catalogTotal)catalogTotal.textContent=String(projects.length);document.querySelector('[data-filter="all"] span').textContent='('+projects.length+')';const matches=filtered();const shown=matches.slice(0,limit);const fresh=paintedKey!==filter+'|'+projects.length?0:paintedCount;paintedKey=filter+'|'+projects.length;paintedCount=shown.length;grid.innerHTML=shown.map(({data,index},n)=>{const [title,category,slug,desc]=data;const q=qualityOf.get(data),tier=q&&Q.tier(q.overall);return `<article class="project-card${n>=fresh?' enter':''}" style="--i:${Math.max(0,n-fresh)}"><button type="button" class="thumb" data-open="${index}" data-preview="${index}" style="--card-accent:${colors[category]}" aria-label="Assistir ${escapeHTML(title)}"><div class="pattern" aria-hidden="true">G / ${String(index+1).padStart(2,'0')}</div><img loading="lazy" src="${escapeHTML(data[5]||ROOT+'capas/'+slug+'.webp')}" data-cover-id="${escapeHTML(slug)}" ${data[5]?'data-managed-poster="1"':''} alt="Capa do projeto ${escapeHTML(title)}"><span class="preview-label">#${String(index+1).padStart(2,'0')} / ${escapeHTML(labels[category])}</span>${tier?`<span class="qc-chip" data-tier="${tier.id}" title="Controle de qualidade: ${tier.label}"><b>${q.overall}</b><small>${tier.label}</small></span>`:''}<span class="play-disc" aria-hidden="true">▶</span></button><div class="project-body"><div><span class="project-cat">${escapeHTML(labels[category])}</span><h4>${escapeHTML(title)}</h4><p>${escapeHTML(desc)}</p>${q?`<span class="score-line" style="--s:${q.overall}" title="Nota ${q.overall}/100"></span>`:''}</div><span class="right-arrow" aria-hidden="true">↗</span></div></article>`}).join('');if(!matches.length){grid.innerHTML='<p class="empty-state">Nenhum projeto nesta categoria.</p>'}more.hidden=shown.length>=matches.length;document.getElementById('results-count').textContent=`${shown.length} de ${matches.length} projetos`;initializeCovers(grid);}
+function paint(){stopPreview();const catalogTotal=document.getElementById('catalog-total');if(catalogTotal)catalogTotal.textContent=String(projects.length);document.querySelector('[data-filter="all"] span').textContent='('+projects.length+')';const matches=filtered();const shown=matches.slice(0,limit);const fresh=paintedKey!==filter+'|'+projects.length?0:paintedCount;paintedKey=filter+'|'+projects.length;paintedCount=shown.length;grid.innerHTML=shown.map(({data,index},n)=>{const [title,category,slug,desc]=data;const q=qualityOf.get(data),tier=q&&Q.tier(q.overall);return `<article class="project-card" data-reveal-key="${escapeHTML(projectVideo(data))}"><button type="button" class="thumb" data-open="${index}" data-preview="${index}" style="--card-accent:${colors[category]}" aria-label="Assistir ${escapeHTML(title)}"><div class="pattern" aria-hidden="true">G / ${String(index+1).padStart(2,'0')}</div><img loading="lazy" src="${escapeHTML(coverOf(data))}" data-cover-id="${escapeHTML(slug)}" ${data[5]?'data-managed-poster="1"':''} alt="Capa do projeto ${escapeHTML(title)}"><span class="preview-label">#${String(index+1).padStart(2,'0')} / ${escapeHTML(labels[category])}</span>${tier?`<span class="qc-chip" data-tier="${tier.id}" title="Controle de qualidade: ${tier.label}"><b>${q.overall}</b><small>${tier.label}</small></span>`:''}<span class="play-disc" aria-hidden="true">▶</span></button><div class="project-body"><div><span class="project-cat">${escapeHTML(labels[category])}</span><h4>${escapeHTML(title)}</h4><p>${escapeHTML(desc)}</p>${q?`<span class="score-line" style="--s:${q.overall}" title="Nota ${q.overall}/100"></span>`:''}</div><span class="right-arrow" aria-hidden="true">↗</span></div></article>`}).join('');if(!matches.length){grid.innerHTML='<p class="empty-state">Nenhum projeto nesta categoria.</p>'}more.hidden=shown.length>=matches.length;document.getElementById('results-count').textContent=`${shown.length} de ${matches.length} projetos`;initializeCovers(grid);observeProjectCards();}
 // Only use public project metadata returned by our own endpoint. Never expose admin state or credentials.
 (async()=>{try{const response=await fetch('/api/managed-projects',{cache:'no-store'});if(!response.ok)return;
  const result=await response.json();if(!Array.isArray(result.projects))return;
@@ -1193,7 +1217,7 @@ function openProject(index){const data=projects[index];if(!data)return;stopPrevi
  const videoSrc=projectVideo(data),local=videoSrc.startsWith(ROOT+'videos/')&&videoSrc.endsWith('.mp4'),file=local?videoSrc.slice((ROOT+'videos/').length):'';
  document.getElementById('modal-title').textContent=data[0];document.getElementById('modal-category').textContent=labels[data[1]];
  document.getElementById('modal-desc').textContent=data[3];document.getElementById('modal-source').href=videoSrc;
- player.poster=data[5]||artURI(data[2]);player.dataset.fallback='0';player.src=videoSrc;
+ player.poster=coverOf(data);player.dataset.fallback='0';player.src=videoSrc;
  if(window.GustavoPlayer){try{
   // Each video lists only the resolutions it really has (video-qualities.js, or the upload's renditions).
   const catalog=window.GUSTAVO_VIDEO_QUALITIES||{},slug=file.replace(/\.mp4$/i,'');
@@ -1295,5 +1319,6 @@ document.addEventListener('DOMContentLoaded',()=>{
 </script>
 <script type="module" src="/pattern-waves.js"></script>
 <script defer src="/portfolio-aero-shards.js?v=2"></script>
+<script defer src="/liquid-glass.js?v=1"></script>
 </body>
 </html>
