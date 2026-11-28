@@ -53,18 +53,21 @@ test('cada versão publicada aponta para um instalador íntegro',()=>{
 
 test('página de vendas mostra as ferramentas que o Hub oferece, na versão atual',()=>{
  const html=fs.readFileSync(path.join(root,'loja.html'),'utf8');
- assert.match(html,/<title>Creative Hub \|/);assert.match(html,/icon3d icon-hub icon-hero/);assert.doesNotMatch(html,/ct-demo|id="experiencia"|class="bento"/);assert.match(html,/id="ferramentas"/);
- for(const app of catalog.apps.filter(a=>!a.hidden)){
-  const card=html.split('<article class="tool-card').find(x=>x.includes('data-app="'+app.id+'"'));
-  assert.ok(card,'loja sem cartão de '+app.id);
+ assert.match(html,/<title>Creative Hub \|/);assert.doesNotMatch(html,/icon3d|ct-demo|id="experiencia"/);assert.match(html,/id="ferramentas"/);
+ const cards=[...html.matchAll(/<article class="tool-card" data-app="([^"]+)">([\s\S]*?)<\/article>/g)];
+ const included=catalog.apps.filter(app=>!app.hidden&&app.status==='available');
+ assert.deepEqual(cards.map(([,id])=>id),included.map(app=>app.id),'ferramentas anunciadas na compra');
+ for(const app of included){
+  const card=cards.find(([,id])=>id===app.id)[2];
+  const feed=read(feedPath(app));
   assert.ok(card.includes('<h3>'+app.name+'</h3>'),app.id+': nome');
-  assert.ok(card.includes(app.tagline),app.id+': tagline diverge do catálogo');
-  if(app.feed){
-   const feed=read(feedPath(app));
-   assert.ok(card.includes('<b data-version>v'+feed.latest+'</b>'),app.id+': versão da loja diferente do feed ('+feed.latest+')');
-   assert.ok(card.includes('class="icon3d '),app.id+': sem ícone 3D');
-  }else assert.match(card,/EM DESENVOLVIMENTO/);
+  assert.match(card,/<p>[^<]+<\/p>/,app.id+': descrição ausente');
+  assert.ok(card.includes('<b data-version>v'+feed.latest+'</b>'),app.id+': versão da loja diferente do feed ('+feed.latest+')');
  }
+ for(const app of catalog.apps.filter(app=>!app.hidden&&app.status==='in-development')){
+  assert.ok(html.includes('data-app="'+app.id+'"'),app.id+': status ausente');
+ }
+ assert.match(html,/Creative Cut<\/a> está em desenvolvimento[^<]+fora desta compra/);
 });
 
 test('central de atualizações lê o catálogo e os feeds do Hub',()=>{
