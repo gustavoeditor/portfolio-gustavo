@@ -207,3 +207,8 @@ h1, h2, h3 { color: var(--mono-white); }
     background: linear-gradient(180deg, #090909cf, #0909099c 33%, #09090933 59%, var(--mono-black));
   }
 }
+
+@media (max-width: 380px) {
+  .store-nav { flex-wrap: wrap; padding-block: .5rem; }
+  .nav-links { flex-basis: 100%; justify-content: space-between; }
+}
