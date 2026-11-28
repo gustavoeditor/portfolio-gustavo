@@ -1,6 +1,22 @@
 {
   "rewrites": [
     {
+      "source": "/downloads/creative-hub/Creative_Hub_Setup_0.1.8.exe",
+      "destination": "/api/managed-projects?creative_release=0"
+    },
+    {
+      "source": "/downloads/creative-tools/Creative_Tools_Setup_1.8.16.exe",
+      "destination": "/api/managed-projects?creative_release=1"
+    },
+    {
+      "source": "/downloads/creative-text/Creative_Text_Setup_1.0.1.exe",
+      "destination": "/api/managed-projects?creative_release=2"
+    },
+    {
+      "source": "/downloads/creative-beat/Creative_Beat_Setup_0.1.1.exe",
+      "destination": "/api/managed-projects?creative_release=3"
+    },
+    {
       "source": "/sitemap.xml",
       "destination": "/api/managed-projects?seo=sitemap"
     },
@@ -42,6 +58,24 @@
     }
   ],
   "headers": [
+    {
+      "source": "/updates/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/creative-hub/catalog.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0, must-revalidate"
+        }
+      ]
+    },
     {
       "source": "/(.*)",
       "headers": [

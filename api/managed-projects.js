@@ -1,10 +1,12 @@
 const storeCheckout = require('../lib/store-checkout');
 const creativeToolsUpdate = require('../lib/creative-tools-update');
 const creativeHubDownload = require('../lib/creative-hub-download');
+const creativeReleaseDownload = require('../lib/creative-release-download');
 const storeDelivery = require('../lib/store-delivery');
 const { hasStore, readSnapshot } = require('../lib/managed-projects');
 const seoSitemap = require('../lib/seo-sitemap');
 module.exports = async function handler(req, res) {
+  if (req.query && req.query.creative_release !== undefined) return creativeReleaseDownload(req,res);
   const originalPath = String(req.url || '').split('?')[0];
   if ((req.query && req.query.ct_update === 'download') || originalPath === '/api/creative-tools-update') return creativeToolsUpdate(req, res);
   if ((req.query && req.query.hub === 'download') || originalPath === '/api/creative-hub/download') return creativeHubDownload(req, res);

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "product": "creative-beat",
+  "channel": "beta",
+  "releases": [
+    {
+      "version": "0.1.1",
+      "date": "2026-11-28",
+      "status": "published",
+      "changes": [
+        "Identidade visual grafite e prata."
+      ],
+      "downloadUrl": "/downloads/creative-beat/Creative_Beat_Setup_0.1.1.exe",
+      "sha256": "61e66b23afdc0aee05070f7bb93c9f17ed292ea9cad2382f285e2de117fd8cb2",
+      "size": 2587136,
+      "rangeChunkSize": 3145728,
+      "fileName": "Creative_Beat_Setup_0.1.1.exe",
+      "requiresAdmin": false,
+      "minHubVersion": "0.1.3",
+      "detectVersion": "0.1.1",
+      "installer": {
+        "args": [],
+        "uninstallArgs": [
+          "--uninstall"
+        ],
+        "interactive": false,
+        "silentArgs": [
+          "--hub-silent",
+          "install"
+        ],
+        "silentUninstallArgs": [
+          "--hub-silent",
+          "uninstall"
+        ],
+        "statusArg": "--hub-status"
+      }
+    }
+  ],
+  "latest": "0.1.1",
+  "updatedAt": "2026-11-28",
+  "message": "Download oficial verificado pelo Creative Hub."
+}

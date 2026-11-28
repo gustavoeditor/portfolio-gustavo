@@ -1,6 +1,6 @@
 {
   "schema": "creative-hub.catalog/1",
-  "updatedAt": "2026-11-09",
+  "updatedAt": "2026-11-28",
   "apps": [
     {
       "id": "creative-tools",
@@ -118,6 +118,35 @@
       "hostProcesses": [
         "Adobe Premiere Pro.exe"
       ]
+    },
+    {
+      "id": "creative-beat",
+      "name": "Creative Beat",
+      "tagline": "Análise de batidas e marcação de música.",
+      "description": "Identificação de batidas e marcações de áudio para After Effects e Premiere Pro.",
+      "category": "Plugin · After Effects / Premiere Pro",
+      "host": "Adobe After Effects ou Premiere Pro",
+      "status": "available",
+      "icon": "creative-beat",
+      "accent": "#cdd3dc",
+      "access": "public",
+      "storeIncluded": false,
+      "feed": "https://portfolio-gustavo-chi.vercel.app/updates/creative-beat/hub-manifest.json",
+      "website": "https://portfolio-gustavo-chi.vercel.app/atualizacoes.html",
+      "hostProcesses": [
+        "AfterFX.exe",
+        "Adobe Premiere Pro.exe"
+      ],
+      "detector": {
+        "type": "cep-extension",
+        "bundleId": "com.gustavo.creativebeat",
+        "bundleName": "Creative Beat"
+      },
+      "features": [],
+      "requirements": [
+        "Windows 10 ou 11 (64 bits)"
+      ],
+      "screenshots": []
     },
     {
       "id": "creative-hub",

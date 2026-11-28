@@ -2,10 +2,47 @@
   "schemaVersion": 1,
   "product": "creative-text",
   "channel": "beta",
-  "latest": "1.0.0",
-  "message": "Creative Text: download direto pelo Creative Hub.",
-  "updatedAt": "2026-11-02",
+  "latest": "1.0.1",
+  "message": "Download oficial verificado pelo Creative Hub.",
+  "updatedAt": "2026-11-28",
   "releases": [
+    {
+      "version": "1.0.1",
+      "date": "2026-11-28",
+      "status": "published",
+      "changes": [
+        "Identidade visual grafite e prata."
+      ],
+      "downloadUrl": "/downloads/creative-text/Creative_Text_Setup_1.0.1.exe",
+      "sha256": "1270fdde14404ff8df634878ef243566e303dee25e44982c450f99b0d063f9ef",
+      "size": 2681344,
+      "rangeChunkSize": 3145728,
+      "fileName": "Creative_Text_Setup_1.0.1.exe",
+      "requiresAdmin": false,
+      "minHubVersion": "0.1.3",
+      "detectVersion": "1.0.1",
+      "installer": {
+        "args": [],
+        "uninstallArgs": [
+          "--uninstall"
+        ],
+        "interactive": false,
+        "silentArgs": [
+          "--hub-silent",
+          "install"
+        ],
+        "silentUninstallArgs": [
+          "--hub-silent",
+          "uninstall"
+        ],
+        "statusArg": "--hub-status"
+      },
+      "compatibility": {
+        "windows": "10",
+        "host": "AEFT",
+        "hostMin": "16.0"
+      }
+    },
     {
       "version": "1.0.0",
       "date": "2026-11-02",
