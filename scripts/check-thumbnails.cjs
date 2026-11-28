@@ -85,7 +85,7 @@ async function run(){
   }
   // All cover origins down: placeholders should keep cards visually complete.
   const page=await browser.newPage({viewport:{width:390,height:820}});
-  await page.route(/\/capas\/.*\.webp/,route=>route.fulfill({status:503,contentType:'text/plain',body:'Simulated source outage'}));
+  await page.route(/\/capas(?:-hd)?\/.*\.webp/,route=>route.fulfill({status:503,contentType:'text/plain',body:'Simulated source outage'}));
   await page.goto(base,{waitUntil:'domcontentloaded'});
   const first=page.locator('#portfolio-grid .project-card').first();
   await first.scrollIntoViewIfNeeded();

@@ -630,7 +630,7 @@ body{
 .progress{width:100%;transform:scaleX(0);transform-origin:0 50%;will-change:transform}
 .is-offscreen *,.is-offscreen *::before,.is-offscreen *::after,.is-offscreen::before,.is-offscreen::after{animation-play-state:paused!important}
 /* MODO LEVE (celular / toque / sem GPU): sem vidro desfocado, sem filtros e sem camadas decorativas grandes. */
-html.lite *:not(.liquid-surface),html.lite *::before,html.lite *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;filter:none!important}
+html.lite *:not(.liquid-surface):not(.liquid-optical-rim),html.lite *::before,html.lite *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;filter:none!important}
 html.lite .spotlight{display:none}
 html.lite .modal{background:rgba(7,7,7,.96)}
 html.lite .ticker{-webkit-mask-image:none;mask-image:none}

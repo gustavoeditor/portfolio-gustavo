@@ -117,7 +117,7 @@ html:not(.performance-mode) body .liquid-optical-rim.liquid-refract{
  -webkit-backdrop-filter:blur(2px) saturate(1.12) var(--liquid-lens)!important;
 }
 html:not(.performance-mode) body .liquid-media-rim{--rim-width:10px;z-index:4}
-html:not(.performance-mode) body .nav-shell>.liquid-optical-rim{--rim-width:9px;z-index:-1}
+html:not(.performance-mode) body .nav-shell>.liquid-optical-rim{--rim-width:9px;z-index:4}
 html:not(.performance-mode) body :is(.contact-inner,.services)>.liquid-optical-rim{--rim-width:13px;z-index:1}
 html:not(.performance-mode) body .mini-form{position:relative}
 html:not(.performance-mode) body.storefront :is(.order,.tool-card,.faq-list details,.store-header){position:relative}
