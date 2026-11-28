@@ -45,12 +45,16 @@ jobs:
         run: node scripts/check-storefront-layout.cjs
       - name: Test automatic titles and frame picker in Chrome
         run: node scripts/check-admin-cover.cjs
+      - name: Verify liquid glass and lightweight mode in Chrome
+        run: node scripts/check-liquid-glass.cjs
       - name: Save storefront visual reference
         uses: actions/upload-artifact@v4
         if: always()
         with:
           name: gustavo-trio-storefront-previews
-          path: out/loja-*.png
+          path: |
+            out/loja-*.png
+            out/liquid-glass-gallery.png
           retention-days: 7
           if-no-files-found: warn
 

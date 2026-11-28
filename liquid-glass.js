@@ -1,7 +1,8 @@
 /* Native rounded glass refraction using SVG backdrop displacement. */
 (function liquidGlass(doc,win){
   'use strict';
-  if(!win.CSS?.supports('backdrop-filter','url("#liquid-test")')||!win.ResizeObserver||!win.MutationObserver)return;
+  if(!win.ResizeObserver||!win.MutationObserver)return;
+  const supportsLens=win.CSS?.supports('backdrop-filter','url("#liquid-test")')&&!/Firefox\//.test(win.navigator.userAgent)&&!/Version\/.*Safari\//.test(win.navigator.userAgent);
   if(win.matchMedia('(prefers-reduced-transparency: reduce)').matches)return;
   // SVG displacement map represents a shallow rounded lens: refraction is strongest
   // inside the bevel, zero at the outside edge and in the center.
@@ -37,17 +38,18 @@
     const rec=active.get(el);if(!rec||!el.isConnected)return;
     const w=el.offsetWidth,h=el.offsetHeight;if(w<2||h<2)return;
     const style=win.getComputedStyle(el),r=clamp(parseFloat(style.borderTopLeftRadius)||0,0,Math.min(w,h)/2);
-    const bevel=clamp(Math.min(w,h)*.085,7,19);
+    const bevel=clamp(Math.min(w,h)*.12,9,28);
     const sig=[w,h,r].join(':');if(rec.sig===sig)return;
     const href=map(w,h,r,bevel);rec.sig=sig;
     rec.image.setAttribute('width',w);rec.image.setAttribute('height',h);
     rec.image.setAttribute('href',href);rec.image.setAttributeNS(X,'xlink:href',href);
-    rec.displace.setAttribute('scale',String(clamp(Math.min(w,h)*.068,5,14)));
+    rec.displace.setAttribute('scale',String(clamp(Math.min(w,h)*.15,12,31)));
     el.style.setProperty('--liquid-lens','url("#'+rec.id+'")');el.classList.add('liquid-refract');
   }
   const resize=new win.ResizeObserver(entries=>entries.forEach(e=>refresh(e.target)));
   function add(el){
-    if(active.has(el))return;
+    el.classList.add('liquid-surface');
+    if(!supportsLens||active.has(el))return;
     const id='liquid-lens-'+(++serial);
     const filter=make('filter',{id,x:'0%',y:'0%',width:'100%',height:'100%',filterUnits:'objectBoundingBox',primitiveUnits:'userSpaceOnUse','color-interpolation-filters':'sRGB'});
     const image=make('feImage',{x:0,y:0,width:1,height:1,preserveAspectRatio:'none',result:'lens'});

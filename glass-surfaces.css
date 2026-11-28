@@ -1,15 +1,15 @@
 /* Liquid glass: transparent optical surface; the content is never filtered. */
 :root{
-  --liquid-tint:rgba(12,14,17,.19);
-  --liquid-edge:rgba(233,240,252,.19);
+  --liquid-tint:rgba(9,10,12,.06);
+  --liquid-edge:rgba(235,242,255,.24);
   --liquid-specular:inset 0 1px 0 rgba(255,255,255,.24),inset 1px 0 0 rgba(255,255,255,.09),inset 0 -1px 0 rgba(201,218,239,.12),0 9px 28px -20px #000c;
-  --liquid-background:linear-gradient(140deg,rgba(240,245,255,.065),transparent 38%,rgba(180,204,238,.035) 83%,rgba(219,233,255,.055)),var(--liquid-tint);
-  --liquid-blur:5px;
+  --liquid-background:linear-gradient(135deg,rgba(237,244,255,.035),transparent 34%,transparent 75%,rgba(219,233,255,.025));
+  --liquid-blur:3px;
 }
 .wave-home :is(.nav-shell,.nav-shell.scrolled,.trust-card,.contact-inner,.mini-form,.faq-item[open],.services),
 .storefront :is(.order,.store-header,.tool-card,.faq-list details),
 .wave-home #portfolio-grid .project-card{
-  background:var(--liquid-background);
+  background:var(--liquid-background),var(--liquid-tint);
   border-color:var(--liquid-edge);
   box-shadow:var(--liquid-specular);
   -webkit-backdrop-filter:blur(var(--liquid-blur)) saturate(1.06);
@@ -20,22 +20,22 @@
   backdrop-filter:blur(var(--liquid-blur)) saturate(1.06) var(--liquid-lens)!important;
 }
 .wave-home .nav-shell,.wave-home .nav-shell.scrolled{
-  --liquid-blur:7px;
-  --liquid-tint:rgba(10,11,14,.31);
+  --liquid-blur:4px;
+  --liquid-tint:rgba(10,11,14,.12);
   border-radius:12px;
 }
 .wave-home .nav-shell:after{background:linear-gradient(90deg,transparent,#e3eaff36 28%,#fff3 50%,transparent 82%)}
 .wave-home .trust-card,.wave-home .contact-inner,.storefront .order{border-radius:14px}
-.wave-home .contact-inner{--liquid-tint:rgba(16,18,22,.13)}
-.wave-home .mini-form{--liquid-tint:rgba(9,10,12,.25);border-radius:11px}
+.wave-home .contact-inner{--liquid-tint:rgba(16,18,22,.045)}
+.wave-home .mini-form{--liquid-tint:rgba(9,10,12,.10);border-radius:11px}
 .wave-home .trust-card:hover{border-color:#e3edff50;box-shadow:var(--liquid-specular),0 10px 30px #c8ddff0a}
-.storefront .order{--liquid-tint:rgba(8,11,17,.16);--liquid-blur:6px}
-.storefront .store-header{--liquid-tint:rgba(10,11,14,.29)}
+.storefront .order{--liquid-tint:rgba(8,11,17,.055);--liquid-blur:3px}
+.storefront .store-header{--liquid-tint:rgba(10,11,14,.12)}
 .wave-home #portfolio-grid{gap:20px 18px;align-items:stretch}
 .wave-home #portfolio-grid .project-card{
   position:relative;box-sizing:border-box;display:flex;flex-direction:column;min-width:0;
   padding:8px;border:1px solid var(--liquid-edge);border-radius:14px;
-  --liquid-tint:rgba(12,14,17,.20);--liquid-blur:5px;
+  --liquid-tint:rgba(12,14,17,.055);--liquid-blur:3px;
   transition:border-color .35s,box-shadow .35s;
 }
 .wave-home #portfolio-grid .project-card:hover,.wave-home #portfolio-grid .project-card:focus-within{
@@ -68,4 +68,24 @@
 }
 @media(prefers-reduced-transparency:reduce){
   .wave-home :is(.nav-shell,.nav-shell.scrolled,.trust-card,.contact-inner,.mini-form,.faq-item[open],.services),.storefront :is(.order,.store-header,.tool-card,.faq-list details),.wave-home #portfolio-grid .project-card{background:#191b20;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}
+
+/* Keep the optical surface active even when the general animation quality drops. */
+html body .liquid-surface{
+  background:var(--liquid-background),var(--liquid-tint)!important;
+  border-color:var(--liquid-edge)!important;
+  box-shadow:inset 0 1px 1px #f4f8ff47,inset 1px 0 1px #e9f0fa22,inset -1px -1px 1px #a6b6d21e,inset 0 0 8px #e6eff90b,0 8px 28px -18px #000c;
+  -webkit-backdrop-filter:blur(var(--liquid-blur)) saturate(1.08)!important;
+  backdrop-filter:blur(var(--liquid-blur)) saturate(1.08)!important;
+}
+html body .liquid-surface.liquid-refract{
+  -webkit-backdrop-filter:blur(var(--liquid-blur)) saturate(1.08) var(--liquid-lens)!important;
+  backdrop-filter:blur(var(--liquid-blur)) saturate(1.08) var(--liquid-lens)!important;
+}
+html body .wave-home #portfolio-grid .project-card.liquid-surface{
+  background:var(--liquid-background),rgba(10,11,13,.045)!important;
+}
+html body .wave-home .nav-shell.liquid-surface{background:var(--liquid-background),rgba(10,11,13,.12)!important}
+@media(prefers-reduced-transparency:reduce){
+ html body .liquid-surface,html body .liquid-surface.liquid-refract{background:#191b20!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 }
