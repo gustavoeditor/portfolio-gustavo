@@ -15,7 +15,7 @@ const server=http.createServer((req,res)=>{
  let browser;try{
  browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
  const page=await browser.newPage({viewport:{width:1440,height:900}});
- await page.addInitScript(()=>localStorage.setItem('gustavo-performance-mode-v1','off'));
+ await page.addInitScript(()=>{if(localStorage.getItem('gustavo-performance-mode-v1')===null)localStorage.setItem('gustavo-performance-mode-v1','off');});
  await page.goto('http://127.0.0.1:'+server.address().port+'/',{waitUntil:'domcontentloaded'});
  await page.waitForSelector('#portfolio-grid .project-card.liquid-surface',{state:'attached'});
  await page.locator('#portfolio-grid').scrollIntoViewIfNeeded();
