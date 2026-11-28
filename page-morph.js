@@ -15,6 +15,13 @@
  try{const mark=JSON.parse(win.sessionStorage.getItem(key)||'null');win.sessionStorage.removeItem(key);
   if(mark&&Date.now()-mark.at<10000&&kind(mark.to)===kind(win.location.href)&&!disabled()){root.classList.add('morph-arrived');hold(1800);}
  }catch(_){}
+ // ready rejects on intentionally skipped transitions. Observe it in both documents
+ // before calling skipTransition, without suppressing unrelated failures.
+ function observeTransition(vt){
+  if(!vt)return;
+  vt.ready.catch(error=>{if(error?.name!=='AbortError')console.error('Page transition could not start:',error);});
+  vt.finished.catch(error=>{if(error?.name!=='AbortError')console.error('Page transition could not finish:',error);});
+ }
  function mark(to){try{win.sessionStorage.setItem(key,JSON.stringify({to,at:Date.now()}));}catch(_){}}
  doc.addEventListener('click',e=>{
   if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||disabled())return;
@@ -24,12 +31,14 @@
  },{capture:true});
  win.addEventListener('pageswap',e=>{
   if(!e.viewTransition)return;
+  observeTransition(e.viewTransition);
   const to=e.activation?.entry?.url;
   if(disabled()||(to&&!pair(win.location.href,to))){e.viewTransition.skipTransition();release();return;}
   if(to)mark(to);hold(1800);
  });
  win.addEventListener('pagereveal',e=>{
   if(!e.viewTransition){release();return;}
+  observeTransition(e.viewTransition);
   const from=win.navigation?.activation?.from?.url;
   if(disabled()||(from&&!pair(from,win.location.href))){e.viewTransition.skipTransition();release();return;}
   root.classList.add('morph-arrived');hold(1800);
