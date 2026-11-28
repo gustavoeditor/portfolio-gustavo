@@ -45,6 +45,8 @@ jobs:
         run: node scripts/check-storefront-layout.cjs
       - name: Test automatic titles and frame picker in Chrome
         run: node scripts/check-admin-cover.cjs
+      - name: Verify performance preference logic
+        run: node scripts/check-performance-mode.cjs
       - name: Verify liquid glass and lightweight mode in Chrome
         run: node scripts/check-liquid-glass.cjs
       - name: Save storefront visual reference

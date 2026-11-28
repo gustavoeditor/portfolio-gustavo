@@ -191,7 +191,7 @@ function mountWaves(layer) {
   }
 
   function schedule() {
-    if (!frame && visible && !document.hidden && program) frame = requestAnimationFrame(draw);
+    if (!document.documentElement.classList.contains('performance-mode') && !frame && visible && !document.hidden && program) frame = requestAnimationFrame(draw);
   }
 
   function pause() {
@@ -204,6 +204,7 @@ function mountWaves(layer) {
 
   function draw(now) {
     frame = 0;
+    if (document.documentElement.classList.contains('performance-mode')) return;
     const width = layer.clientWidth;
     const height = layer.clientHeight;
     if (!program || !width || !height) return;
@@ -248,6 +249,7 @@ function mountWaves(layer) {
     if (document.hidden) pause();
     else schedule();
   });
+  document.addEventListener('gustavo:performance', () => { pause(); schedule(); });
   motion.addEventListener('change', () => {
     pause();
     schedule();

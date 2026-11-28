@@ -55,7 +55,7 @@
   gc.putImageData(noise,0,0);
   let w=0,h=0,dpr=1,raf=0,visible=false,clock=0,last=0,start=-1,inside=false,press=null,rings=[],targetX=0,targetY=0,mx=0,my=0,scroll=0;
   const modal=doc.getElementById('video-modal');
-  const active=()=>visible&&!doc.hidden&&modal?.getAttribute('aria-hidden')!=='false';
+  const active=()=>visible&&!doc.hidden&&!doc.documentElement.classList.contains('performance-mode')&&modal?.getAttribute('aria-hidden')!=='false';
   function resize(){
     const box=canvas.getBoundingClientRect();
     if(!box.width||!box.height)return false;
@@ -138,6 +138,7 @@
   win.addEventListener('pointerup',release,{passive:true});win.addEventListener('pointercancel',()=>{press=null;},{passive:true});
   win.addEventListener('blur',()=>{press=null;inside=false;targetX=targetY=0;});
   doc.addEventListener('visibilitychange',sync);
+  doc.addEventListener('gustavo:performance',sync);
   reduced.addEventListener('change',sync);compact.addEventListener('change',sync);
   win.addEventListener('resize',sync,{passive:true});
   if(modal&&win.MutationObserver)new win.MutationObserver(sync).observe(modal,{attributes:true,attributeFilter:['aria-hidden']});

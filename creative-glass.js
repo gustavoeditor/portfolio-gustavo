@@ -142,7 +142,7 @@ if (gl && hero) {
   let frame = 0, time = 0, last = 0, visible = false;
 
   function queue() {
-    if (program && visible && !document.hidden && !frame) frame = requestAnimationFrame(draw);
+    if (!document.documentElement.classList.contains('performance-mode') && program && visible && !document.hidden && !frame) frame = requestAnimationFrame(draw);
   }
 
   function stop() {
@@ -154,6 +154,7 @@ if (gl && hero) {
 
   function draw(now) {
     frame = 0;
+    if (document.documentElement.classList.contains('performance-mode')) return;
     const dt = last ? (now - last) / 1000 : 0;
     if (!motion.matches && dt > 0 && dt < 0.026) {
       queue();
@@ -201,6 +202,7 @@ if (gl && hero) {
   }).observe(stage);
   new ResizeObserver(queue).observe(stage);
   document.addEventListener('visibilitychange', () => document.hidden ? stop() : queue());
+  document.addEventListener('gustavo:performance', () => { stop(); queue(); });
   motion.addEventListener('change', () => { stop(); queue(); });
   hero.addEventListener('pointermove', event => {
     if (event.pointerType !== 'mouse' || motion.matches) return;

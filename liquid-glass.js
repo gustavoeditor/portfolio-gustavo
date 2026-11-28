@@ -49,7 +49,7 @@
   const resize=new win.ResizeObserver(entries=>entries.forEach(e=>refresh(e.target)));
   function add(el){
     el.classList.add('liquid-surface');
-    if(!supportsLens||active.has(el))return;
+    if(doc.documentElement.classList.contains('performance-mode')||!supportsLens||active.has(el))return;
     const id='liquid-lens-'+(++serial);
     const filter=make('filter',{id,x:'0%',y:'0%',width:'100%',height:'100%',filterUnits:'objectBoundingBox',primitiveUnits:'userSpaceOnUse','color-interpolation-filters':'sRGB'});
     const image=make('feImage',{x:0,y:0,width:1,height:1,preserveAspectRatio:'none',result:'lens'});
@@ -58,11 +58,12 @@
     resize.observe(el);refresh(el);
   }
   function scan(){
-    for(const [el,r] of active)if(!el.isConnected||!el.matches(selector)){resize.unobserve(el);r.filter.remove();el.classList.remove('liquid-refract');el.style.removeProperty('--liquid-lens');active.delete(el);}
+    for(const [el,r] of active)if(doc.documentElement.classList.contains('performance-mode')||!el.isConnected||!el.matches(selector)){resize.unobserve(el);r.filter.remove();el.classList.remove('liquid-refract');el.style.removeProperty('--liquid-lens');active.delete(el);}
     doc.querySelectorAll(selector).forEach(add);
   }
   let queued=false;
   const schedule=()=>{if(queued)return;queued=true;win.requestAnimationFrame(()=>{queued=false;scan();});};
+  doc.addEventListener('gustavo:performance',scan);
   scan();
   const obs=new win.MutationObserver(schedule);
   obs.observe(doc.body,{childList:true,subtree:true,attributes:true,attributeFilter:['open']});
