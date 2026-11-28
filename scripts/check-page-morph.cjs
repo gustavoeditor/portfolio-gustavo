@@ -34,10 +34,13 @@ const server=http.createServer((req,res)=>{
  assert.equal(second.position,'fixed');assert.ok(Math.abs(first.top-second.top)<2,'Header top mismatch '+JSON.stringify({first,second}));assert.ok(Math.abs(first.left-second.left)<2,'Header horizontal mismatch');assert.ok(Math.abs(first.width-second.width)<2);assert.ok(Math.abs(first.height-second.height)<3);assert.equal(first.radius,second.radius);
  await page.waitForSelector('.glass-stage.is-rendered',{state:'attached',timeout:20000});
  const raster=await page.locator('.glass-stage canvas').evaluate(c=>({width:c.width,height:c.height,display:c.clientWidth}));
+ const fade=await page.locator('.glass-stage canvas').evaluate(c=>({property:getComputedStyle(c).transitionProperty,duration:parseFloat(getComputedStyle(c).transitionDuration),visibility:getComputedStyle(c).visibility}));
+ assert.equal(fade.property,'opacity');assert.ok(fade.duration>=.8);assert.equal(fade.visibility,'visible');
  assert.ok(raster.width>=raster.display*.55,'undersized tile render '+JSON.stringify(raster));
  fs.mkdirSync(path.join(root,'out'),{recursive:true});await page.screenshot({path:path.join(root,'out/morph-store.png')});
  await page.locator('.nav-pack').click();await page.waitForURL(url+'/');await page.waitForFunction(()=>window.__transitionSeen===true);
- await page.waitForTimeout(1000);
+ await page.waitForFunction(()=>!document.documentElement.classList.contains('page-morph-active'));
+ assert.equal(await page.locator('.hero-title .line>span').first().evaluate(e=>getComputedStyle(e).animationName),'none');
  await page.locator('[data-performance-toggle]').click();
  await page.locator('.nav-pack').click();await page.waitForURL('**/loja.html');
  assert.equal(await page.evaluate(()=>document.documentElement.classList.contains('performance-mode')),true);

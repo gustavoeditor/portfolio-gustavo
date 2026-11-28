@@ -170,7 +170,7 @@ function createProgram(gl) {
 function mountWaves(layer) {
   const hero = layer.closest('section');
   const canvas = layer.querySelector('canvas');
-  const gl = canvas.getContext('webgl2', { alpha: true, antialias: false, depth: false });
+  const gl = canvas.getContext('webgl2', { alpha: true, antialias: false, depth: false, preserveDrawingBuffer: true });
   if (!gl || !hero) return;
 
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -231,7 +231,7 @@ function mountWaves(layer) {
     gl.uniform1i(uniforms.Columns, columns);
     gl.uniform1f(uniforms.Ratio, ratio);
     gl.uniform1f(uniforms.Time, motion.matches ? 0 : elapsed * 0.35);
-    gl.uniform1f(uniforms.Intro, motion.matches ? 1 : Math.min(1, elapsed / 2));
+    gl.uniform1f(uniforms.Intro, motion.matches || document.documentElement.classList.contains('morph-arrived') ? 1 : Math.min(1, elapsed / 2));
     gl.uniform3f(uniforms.Pointer, pointer.x, pointer.y, motion.matches ? 0 : pointer.strength);
     gl.drawArrays(gl.POINTS, 0, columns * rows);
     layer.classList.add('is-rendered');

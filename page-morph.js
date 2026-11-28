@@ -13,7 +13,7 @@
  function hold(ms=1800){signal(true);clearTimeout(timer);timer=setTimeout(release,ms);}
  // On arrival, block heavyweight canvas work before the very first paint.
  try{const mark=JSON.parse(win.sessionStorage.getItem(key)||'null');win.sessionStorage.removeItem(key);
-  if(mark&&Date.now()-mark.at<10000&&kind(mark.to)===kind(win.location.href)&&!disabled())hold(1800);
+  if(mark&&Date.now()-mark.at<10000&&kind(mark.to)===kind(win.location.href)&&!disabled()){root.classList.add('morph-arrived');hold(1800);}
  }catch(_){}
  function mark(to){try{win.sessionStorage.setItem(key,JSON.stringify({to,at:Date.now()}));}catch(_){}}
  doc.addEventListener('click',e=>{
@@ -32,7 +32,7 @@
   if(!e.viewTransition){release();return;}
   const from=win.navigation?.activation?.from?.url;
   if(disabled()||(from&&!pair(from,win.location.href))){e.viewTransition.skipTransition();release();return;}
-  hold(1800);
+  root.classList.add('morph-arrived');hold(1800);
   e.viewTransition.finished.then(release,release);
  });
  win.addEventListener('pageshow',e=>{if(e.persisted&&!root.classList.contains('page-morph-active'))release();});
@@ -40,7 +40,7 @@
  // Run expensive initialization only after compositor snapshots have finished.
  win.GustavoMorph={active:()=>root.classList.contains('page-morph-active'),whenIdle(fn){
   if(!this.active()){fn();return;}
-  const listener=e=>{if(!e.detail.active){doc.removeEventListener('gustavo:morph',listener);fn();}};
+  const listener=e=>{if(!e.detail.active){doc.removeEventListener('gustavo:morph',listener);win.requestAnimationFrame(()=>win.requestAnimationFrame(()=>{if(this.active())this.whenIdle(fn);else fn();}));}};
   doc.addEventListener('gustavo:morph',listener);
  }};
  doc.addEventListener('DOMContentLoaded',()=>{

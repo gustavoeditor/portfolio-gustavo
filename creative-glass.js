@@ -153,7 +153,7 @@ function mountCreativeGlass(){
 const stage = document.querySelector('.glass-stage');
 const hero = stage?.closest('.hero');
 const canvas = stage?.querySelector('canvas');
-const gl = canvas?.getContext('webgl2', { alpha: false, antialias: false, depth: false });
+const gl = canvas?.getContext('webgl2', { alpha: false, antialias: false, depth: false, preserveDrawingBuffer: true });
 if (gl && hero) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const pointer = { x: 0, y: 0, target: 0, strength: 0 };

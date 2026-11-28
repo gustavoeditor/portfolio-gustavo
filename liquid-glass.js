@@ -81,7 +81,7 @@
   let queued=false;
   const schedule=()=>{if(queued)return;queued=true;win.requestAnimationFrame(()=>{queued=false;scan();});};
   doc.addEventListener('gustavo:performance',scan);
-  doc.addEventListener('gustavo:morph',scan);
+  doc.addEventListener('gustavo:morph',e=>{if(!e.detail.active){if(window.requestIdleCallback)window.requestIdleCallback(scan,{timeout:900});else setTimeout(scan,120);}});
   scan();
   const obs=new win.MutationObserver(schedule);
   obs.observe(doc.body,{childList:true,subtree:true,attributes:true,attributeFilter:['open','aria-hidden']});
