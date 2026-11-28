@@ -1,0 +1,99 @@
+:root {
+  color-scheme: dark;
+  --silk-bg: #120f17;
+  --silk-surface: #191520;
+  --silk-raised: #211b2a;
+  --silk-text: #f7f3fa;
+  --silk-muted: #bcb3c7;
+  --silk-line: #aaa0ba3b;
+  --silk-accent: #c9b4eb;
+  --silk-glow: #9982bd1a;
+}
+
+html { background: var(--silk-bg); }
+body.wave-theme {
+  color: var(--silk-text);
+  background: radial-gradient(ellipse at 82% 0%, var(--silk-glow), transparent 40rem), var(--silk-bg);
+}
+.wave-theme :focus-visible { outline: 2px solid var(--silk-accent); outline-offset: 4px; }
+.wave-theme ::selection { color: var(--silk-bg); background: var(--silk-accent); }
+
+body.wave-home {
+  --bg: var(--silk-bg);
+  --surface: var(--silk-surface);
+  --surface2: var(--silk-raised);
+  --white: var(--silk-text);
+  --muted: var(--silk-muted);
+  --line: var(--silk-line);
+  --purple: var(--silk-accent);
+  --violet: #9e84cb;
+}
+.wave-home .hero {
+  position: relative;
+  isolation: isolate;
+  background: var(--silk-bg);
+}
+.wave-home .hero::before,
+.wave-home .hero .hero-grid > div:first-child::before { display: none; }
+.wave-home .hero::after {
+  z-index: 1;
+  background: linear-gradient(180deg, transparent, var(--silk-bg));
+}
+.wave-home .hero-description { color: var(--silk-muted); }
+.wave-home .hero-title .purple-text {
+  background-image: linear-gradient(100deg, #faf5ff, #c9b4eb 40%, #9e84cb 75%, #faf5ff);
+}
+.wave-home .ambient-field {
+  background: radial-gradient(ellipse 700px 560px at 90% 24%, var(--silk-glow), transparent 80%);
+}
+.wave-home .ambient-field::before,
+.wave-home .ambient-field::after { display: none; }
+
+.home-pattern-waves {
+  position: absolute;
+  inset: clamp(5.5rem, 10vw, 8.5rem) 0 auto;
+  height: 600px;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, #0004 0%, #0005 23%, #000b 44%, #000 68%),
+    linear-gradient(180deg, transparent, #000 10%, #000 87%, transparent);
+  mask-composite: intersect;
+}
+.home-pattern-waves::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, #fff8 0 1px, transparent 2px) 0 0 / 9px 9px;
+  mask-image:
+    radial-gradient(ellipse at 62% 50%, #000 0%, transparent 73%),
+    repeating-linear-gradient(125deg, transparent 0 11%, #000 18%, transparent 33%);
+  mask-composite: intersect;
+}
+.home-pattern-waves canvas { display: block; width: 100%; height: 100%; }
+.home-pattern-waves.is-rendered::before { display: none; }
+
+.wave-store .nav-glass,
+.wave-store .trust-item,
+.wave-store .faq details { background-color: var(--silk-surface); }
+.wave-store .statement,
+.wave-store .product-shell,
+.wave-store .order,
+.wave-store .pack-launch {
+  border-color: var(--silk-line);
+  background: linear-gradient(145deg, var(--silk-raised), var(--silk-surface));
+}
+.wave-updates .panel,
+.wave-purchase section,
+.wave-delivery main,
+.wave-cut .timeline {
+  border-color: var(--silk-line);
+  background-color: var(--silk-surface);
+}
+
+@media (max-width: 700px) {
+  .home-pattern-waves {
+    inset-block-start: 6rem;
+    mask-image: linear-gradient(180deg, transparent, #0006 14%, #0008 62%, transparent);
+  }
+}
