@@ -18,7 +18,7 @@ const feed={schemaVersion:1,product:'creative-tools',latest:'1.8.0',releases:[{v
 const blob=()=>async()=>({statusCode:200,stream:Readable.from([body])});
 function response(){
  const headers={};
- return {headers,setHeader(k,v){headers[k]=v},status(code){this.code=code;return this},json(v){this.value=v;return this},send(v){this.value=v;return this}};
+ return {headers,setHeader(k,v){headers[k]=v},status(code){this.code=code;return this},json(v){this.value=v;return this},send(v){this.value=v;return this},end(){return this}};
 }
 const req=(headers,query={product:'creative-tools',version:'1.8.0'})=>({method:'GET',query,headers});
 test.beforeEach(()=>reset());
