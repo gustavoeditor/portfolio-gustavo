@@ -673,10 +673,16 @@ html.lite .project-card.enter{animation:none}
 </script>
 <!-- seo-videos:end -->
 <link rel="stylesheet" href="/site-palette.css?v=3">
-<link rel="stylesheet" href="/glass-surfaces.css?v=5">
+<link rel="stylesheet" href="/glass-surfaces.css?v=6">
 <link rel="stylesheet" href="/performance-mode.css?v=3">
 <link rel="stylesheet" href="/page-morph.css?v=2">
 <script src="/page-morph.js?v=2"></script>
+<style id="shared-navbar-position">
+/* Identical viewport offsets; independent of surface and transition styles. */
+html body #nav-shell.nav-shell{position:fixed!important;inset:17px auto auto 50%!important;transform:translateX(-50%)!important;width:min(1440px,calc(100% - 68px))!important;margin:0!important}
+html body #nav-shell.nav-shell.scrolled{top:8px!important}
+@media(max-width:700px){html body #nav-shell.nav-shell{top:9px!important;width:calc(100% - 22px)!important}html body #nav-shell.nav-shell.scrolled{top:8px!important}}
+</style>
 </head>
 <body class="wave-theme wave-home">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>

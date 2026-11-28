@@ -162,7 +162,3 @@ html:not(.performance-mode) body.wave-home .vip-controls{z-index:5}
 }
 html:not(.performance-mode) body.wave-home :is(.modal-skip,.modal-close,.vip-quality){position:relative}
 
-/* Identical floating navbar geometry on both pages, independent of glass styling. */
-body:is(.wave-home,.storefront) header.nav-shell{position:fixed!important;top:17px;left:50%;right:auto;bottom:auto;width:min(1440px,calc(100% - 68px));transform:translateX(-50%);margin:0}
-body:is(.wave-home,.storefront) header.nav-shell.scrolled{top:8px}
-@media(max-width:700px){body:is(.wave-home,.storefront) header.nav-shell{top:9px;width:calc(100% - 22px)}body:is(.wave-home,.storefront) header.nav-shell.scrolled{top:8px}}
