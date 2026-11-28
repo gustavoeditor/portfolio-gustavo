@@ -8,14 +8,19 @@
   --mono-white: #fff;
   --mono-text: #ededed;
   --mono-muted: #bcbcbc;
-  --mono-glow: 0 0 24px #ffffff30;
-  --mono-glow-hover: 0 0 32px #ffffff55;
+  --mono-glow: 0 0 10px #ffffff17, 0 0 27px #7097cf33;
+  --mono-glow-hover: 0 0 14px #ffffff39, 0 0 32px #93b7f255;
+  --glass-line: #b3c3df36;
+  --glass-header: linear-gradient(115deg, #202125, #111217 74%);
+  --glass-surface: linear-gradient(152deg, #23262c, #16181d 70%, #141923);
+  --glass-inset: inset 0 1px #deebff16, 0 12px 30px #0003;
 }
 
 html { background: var(--mono-black); }
 body.wave-theme {
   color: var(--mono-text);
-  background: var(--mono-black);
+  background: radial-gradient(ellipse 44rem 26rem at 79% 0%, #24355328, transparent 80%),
+    var(--mono-black);
 }
 .wave-theme :focus-visible { outline: 2px solid var(--mono-white); outline-offset: 4px; }
 .wave-theme ::selection { color: var(--mono-black); background: var(--mono-white); }
@@ -48,11 +53,11 @@ body.wave-home {
 .wave-home .hero-title .purple-text {
   background: none;
   color: var(--mono-white);
-  text-shadow: 0 0 28px #ffffff3b;
+  text-shadow: 0 0 27px #b4d0ff4f;
 }
 .wave-home .hero-title .stroke { -webkit-text-stroke-color: #ffffffc2; }
 .wave-home .ambient-field {
-  background: radial-gradient(ellipse 700px 580px at 92% 24%, #ffffff07, transparent 80%);
+  background: radial-gradient(ellipse 700px 580px at 92% 24%, #7797d415, transparent 80%);
 }
 
 .home-pattern-waves {
@@ -81,47 +86,27 @@ body.wave-home {
 
 /* Black frames the content. Gray defines surfaces. White marks emphasis and action. */
 .wave-home .ticker,
-.wave-home .nav-shell,
-.wave-store .nav-glass {
-  background: #161616f2;
-  border-color: var(--mono-line);
+.wave-home .nav-shell {
+  background: var(--glass-header);
+  border-color: var(--glass-line);
 }
 .wave-home .services {
-  background: linear-gradient(155deg, var(--mono-gray), var(--mono-charcoal));
-  border-color: var(--mono-line);
+  background: linear-gradient(150deg, #202229, var(--mono-charcoal) 75%);
+  border-color: var(--glass-line);
 }
 .wave-home .trust-card,
 .wave-home .contact-inner,
-.wave-home .faq-item[open] {
-  background: linear-gradient(145deg, var(--mono-gray), var(--mono-charcoal));
-  border-color: var(--mono-line);
-}
-.wave-home .faq-item[open] { padding-inline: 1rem; }
-
-.wave-store .trust-item,
-.wave-store .faq details {
-  background: var(--mono-charcoal);
-}
-.wave-store .statement,
-.wave-store .tool-card,
-.wave-store .product-shell,
-.wave-store .order,
-.wave-store .pack-launch {
-  border-color: var(--mono-line);
-  background: linear-gradient(145deg, var(--mono-raised), var(--mono-charcoal));
-}
-.wave-store .nav-glass { box-shadow: 0 16px 44px #0009; }
-.wave-store .nav-glass::before,
-.wave-store .tool-card::before,
-.wave-store .order::before { opacity: .28; }
-
+.wave-home .faq-item[open],
 .wave-updates .panel,
 .wave-purchase section,
 .wave-delivery main,
 .wave-cut .timeline {
-  border-color: var(--mono-line);
-  background: linear-gradient(145deg, var(--mono-gray), var(--mono-charcoal));
+  background: var(--glass-surface);
+  border-color: var(--glass-line);
+  box-shadow: var(--glass-inset);
 }
+.wave-home .faq-item[open] { padding-inline: 1rem; }
+.wave-privacy main > a { color: #dce8fb; }
 
 .wave-theme :is(.btn-primary, .nav-btn, #quote-floating-trigger, .quote-submit,
   .nav-buy, .button-primary, .order-buy, .btn.primary):not([aria-disabled="true"]):not(:disabled) {
