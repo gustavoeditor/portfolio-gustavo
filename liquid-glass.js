@@ -30,7 +30,7 @@
       let nx=0,ny=0;
       if(len>.0001){nx=ox/len*Math.sign(px);ny=oy/len*Math.sign(py);}
       else if(qx>qy)nx=Math.sign(px);else ny=Math.sign(py);
-      const strength=d<0&&d>-bevel?Math.sin(Math.PI*f)**2*.70:0;
+      const strength=d<0&&d>-bevel?Math.sin(Math.PI*f)**2*.85:0;
       const i=(y*cw+x)*4;
       a[i]=Math.round(128-127*nx*strength);a[i+1]=Math.round(128-127*ny*strength);a[i+2]=128;a[i+3]=255;
     }
@@ -40,12 +40,12 @@
     const rec=active.get(el);if(!rec||!el.isConnected)return;
     const w=el.offsetWidth,h=el.offsetHeight;if(w<2||h<2)return;
     const style=win.getComputedStyle(el),r=clamp(parseFloat(style.borderTopLeftRadius)||0,0,Math.min(w,h)/2);
-    const bevel=clamp(Math.min(w,h)*.25,12,40);
+    const bevel=clamp(Math.min(w,h)*.28,12,44);
     const sig=[w,h,r].join(':');if(rec.sig===sig)return;
     const href=map(w,h,r,bevel);rec.sig=sig;
     rec.image.setAttribute('width',w);rec.image.setAttribute('height',h);
     rec.image.setAttribute('href',href);rec.image.setAttributeNS(X,'xlink:href',href);
-    rec.displace.setAttribute('scale',String(clamp(Math.min(w,h)*.16,12,30)));
+    rec.displace.setAttribute('scale',String(clamp(Math.min(w,h)*.18,14,36)));
     el.style.setProperty('--liquid-lens','url("#'+rec.id+'")');el.classList.add('liquid-refract');
   }
   const resize=new win.ResizeObserver(entries=>entries.forEach(e=>refresh(e.target)));
