@@ -1,0 +1,57 @@
+/* The stage stays beneath the video grid while its camera moves with scroll. */
+.portfolio-aero {
+  position: relative;
+  isolation: isolate;
+  display: flow-root;
+}
+.portfolio-aero-background {
+  position: absolute;
+  inset: 0 calc((100% - 100vw) / 2 + 10px) -24px;
+  overflow: clip;
+  pointer-events: none;
+  mask-image: linear-gradient(180deg, transparent, #000 9%, #000 86%, transparent);
+}
+.portfolio-aero-stage {
+  position: sticky;
+  top: 0;
+  height: min(88vh, 720px);
+  min-height: 360px;
+  overflow: hidden;
+  opacity: .89;
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+.portfolio-aero-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 47% 40%, #ffffff12, transparent 67%);
+}
+.portfolio-aero-stage canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.portfolio-aero-content {
+  position: relative;
+  padding-block: clamp(58px, 7vw, 112px) clamp(16px, 4vw, 48px);
+}
+.portfolio-aero .work-index { margin-top: 0; }
+.portfolio-aero .portfolio-grid {
+  column-gap: clamp(18px, 2.4vw, 34px);
+  row-gap: clamp(32px, 4vw, 64px);
+}
+.portfolio-aero .project-body {
+  padding-inline: 8px;
+  border-radius: 0 0 6px 6px;
+  background: #090909e0;
+}
+@media (max-width: 700px) {
+  .portfolio-aero-background { inset-inline: -14px; }
+  .portfolio-aero-stage { height: 74vh; opacity: .7; }
+  .portfolio-aero .portfolio-grid { column-gap: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-aero-stage { position: relative; top: auto; }
+}
