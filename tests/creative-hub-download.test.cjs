@@ -93,11 +93,20 @@ test('feed publicado bate com o arquivo publico e com o contrato do Hub',()=>{
  assert.equal(f.product,'creative-tools');
  assert.equal(rel.status,'published');assert.equal(rel.auth,undefined);
  assert.match(rel.downloadUrl,/^\/downloads\/creative-tools\/[A-Za-z0-9._-]+\.exe$/);
- const file=fs.readFileSync(path.join(__dirname,'..',rel.downloadUrl));
- assert.equal(file.subarray(0,2).toString(),'MZ');
- assert.equal(file.length,rel.size);assert.equal(hash(file),rel.sha256);
+ const entry=require('../lib/creative-release-registry.json').find(x=>x.product==='creative-tools'&&x.version===rel.version);
+ if(entry){assert.equal(entry.size,rel.size);assert.equal(entry.sha256,rel.sha256);assert.equal(entry.fileName,rel.fileName);assert.equal(entry.path,'creative-releases/creative-tools/'+rel.version+'/'+rel.fileName);}
+ else{const file=fs.readFileSync(path.join(__dirname,'..',rel.downloadUrl));assert.equal(file.subarray(0,2).toString(),'MZ');assert.equal(file.length,rel.size);assert.equal(hash(file),rel.sha256);}
  const c=require('../creative-hub/catalog.json');
  const ct=c.apps.find(a=>a.id==='creative-tools');
  assert.equal(ct.access,'public');
  assert.equal(ct.feed,'https://portfolio-gustavo-chi.vercel.app/updates/creative-tools/hub-manifest.json');
+});
+
+test('official release delivery rejects arbitrary paths and corrupt payload',async()=>{
+ const release=require('../lib/creative-release-download');
+ let called=false;
+ const deps={token:'test-only',get:async()=>{called=true;return {statusCode:200,stream:(async function*(){yield Buffer.from('MZinvalid')})()};}};
+ for(const creative_release of ['../../private','-1','999']){const res=response();await release({method:'GET',query:{creative_release},headers:{}},res,deps);assert.equal(res.code,404);}
+ assert.equal(called,false);
+ const res=response();await release({method:'GET',query:{creative_release:'0'},headers:{}},res,deps);assert.equal(called,true);assert.equal(res.code,503);
 });
