@@ -159,6 +159,7 @@ if (gl && hero) {
   const pointer = { x: 0, y: 0, target: 0, strength: 0 };
   let program, sizeUniform, pointerUniform, timeUniform;
   let frame = 0, time = 0, last = 0, visible = false;
+  let firstFrameAt=null;
   let budget=1000000, slow=0, fast=0;
 
   function queue() {
@@ -196,7 +197,8 @@ if (gl && hero) {
       canvas.height = drawingHeight;
     }
 
-    if (!motion.matches) {
+    if(firstFrameAt===null)firstFrameAt=now;
+    if (!motion.matches && now-firstFrameAt>=900) {
       time += Math.min(dt, 0.05);
       pointer.strength += (pointer.target - pointer.strength) * Math.min(1, dt * 6);
     }

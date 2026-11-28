@@ -1,0 +1,36 @@
+name: Render complete navigation backgrounds
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/render-navigation-backgrounds.cjs'
+      - 'creative-glass.js'
+      - 'pattern-waves.js'
+      - '.github/workflows/render-navigation-backgrounds.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: render-navigation-backgrounds
+  cancel-in-progress: true
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --no-audit --no-fund
+      - run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+      - run: node scripts/render-navigation-backgrounds.cjs
+      - name: Commit rendered frames
+        run: |
+          git add -- backgrounds/
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Publish complete shader frames for opacity-only transitions'
+          git pull --rebase origin main
+          git push origin HEAD:main

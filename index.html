@@ -675,7 +675,13 @@ html.lite .project-card.enter{animation:none}
 <link rel="stylesheet" href="/site-palette.css?v=3">
 <link rel="stylesheet" href="/glass-surfaces.css?v=6">
 <link rel="stylesheet" href="/performance-mode.css?v=3">
-<link rel="stylesheet" href="/page-morph.css?v=3">
+<link rel="preload" as="image" href="/backgrounds/portfolio-ready-wide.webp" media="(min-width:1301px)">
+<link rel="preload" as="image" href="/backgrounds/portfolio-ready-medium.webp" media="(min-width:741px) and (max-width:1300px)">
+<link rel="preload" as="image" href="/backgrounds/portfolio-ready-mobile.webp" media="(max-width:740px)">
+<link rel="preload" as="image" href="/backgrounds/store-ready-wide.webp" media="(min-width:1301px)">
+<link rel="preload" as="image" href="/backgrounds/store-ready-medium.webp" media="(min-width:741px) and (max-width:1300px)">
+<link rel="preload" as="image" href="/backgrounds/store-ready-mobile.webp" media="(max-width:740px)">
+<link rel="stylesheet" href="/page-morph.css?v=4">
 <script src="/page-morph.js?v=3"></script>
 <style id="shared-navbar-position">
 /* Identical viewport offsets; independent of surface and transition styles. */
@@ -1321,7 +1327,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  document.getElementById('quote-floating-trigger')?.click();
 });
 </script>
-<script type="module" src="/pattern-waves.js?v=4"></script>
+<script type="module" src="/pattern-waves.js?v=5"></script>
 <script defer src="/portfolio-aero-shards.js?v=4"></script>
 <script defer src="/liquid-glass.js?v=6"></script>
 </body>

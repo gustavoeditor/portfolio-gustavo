@@ -177,6 +177,7 @@ function mountWaves(layer) {
   const pointer = { x: 0, y: 0, active: false, strength: 0 };
   let program, uniforms;
   let frame = 0, last = 0, elapsed = 0, visible = false;
+  let firstFrameAt=null;
 
   function prepare() {
     program = createProgram(gl);
@@ -211,7 +212,8 @@ function mountWaves(layer) {
 
     const dt = last ? Math.min((now - last) / 1000, 0.05) : 0;
     last = now;
-    if (!motion.matches) elapsed += dt;
+    if(firstFrameAt===null)firstFrameAt=now;
+    if (!motion.matches && now-firstFrameAt>=900) elapsed += dt;
     const ratio = Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(2400000 / (width * height)));
     const pixelWidth = Math.round(width * ratio);
     const pixelHeight = Math.round(height * ratio);
@@ -231,7 +233,7 @@ function mountWaves(layer) {
     gl.uniform1i(uniforms.Columns, columns);
     gl.uniform1f(uniforms.Ratio, ratio);
     gl.uniform1f(uniforms.Time, motion.matches ? 0 : elapsed * 0.35);
-    gl.uniform1f(uniforms.Intro, motion.matches || document.documentElement.classList.contains('morph-arrived') ? 1 : Math.min(1, elapsed / 2));
+    gl.uniform1f(uniforms.Intro, 1);
     gl.uniform3f(uniforms.Pointer, pointer.x, pointer.y, motion.matches ? 0 : pointer.strength);
     gl.drawArrays(gl.POINTS, 0, columns * rows);
     layer.classList.add('is-rendered');

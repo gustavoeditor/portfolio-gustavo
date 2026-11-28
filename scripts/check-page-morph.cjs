@@ -36,6 +36,8 @@ const server=http.createServer((req,res)=>{
  const raster=await page.locator('.glass-stage canvas').evaluate(c=>({width:c.width,height:c.height,display:c.clientWidth}));
  const fade=await page.locator('.glass-stage canvas').evaluate(c=>({property:getComputedStyle(c).transitionProperty,duration:parseFloat(getComputedStyle(c).transitionDuration),visibility:getComputedStyle(c).visibility}));
  assert.equal(fade.property,'opacity');assert.ok(fade.duration>=.8);assert.equal(fade.visibility,'visible');
+ const bg=await page.locator('.glass-stage').evaluate(el=>({image:getComputedStyle(el).backgroundImage,placeholder:getComputedStyle(el,'::before').display}));
+ assert.match(bg.image,/store-ready-wide\.webp/);assert.equal(bg.placeholder,'none');
  assert.ok(raster.width>=raster.display*.55,'undersized tile render '+JSON.stringify(raster));
  fs.mkdirSync(path.join(root,'out'),{recursive:true});await page.screenshot({path:path.join(root,'out/morph-store.png')});
  await page.locator('.nav-pack').click();await page.waitForURL(url+'/');await page.waitForFunction(()=>window.__transitionSeen===true);

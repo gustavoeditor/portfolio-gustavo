@@ -20,13 +20,14 @@ html:not(.performance-mode) :is(.wave-home .hero .btn-primary,.storefront .order
 @keyframes pageMorphIn{from{opacity:0;transform:none}to{opacity:1;transform:none}}
 ::view-transition-old(shared-title),::view-transition-old(shared-copy),::view-transition-old(shared-panel),::view-transition-old(shared-eyebrow),::view-transition-old(shared-action),::view-transition-old(shared-links),::view-transition-old(shared-switch),::view-transition-old(shared-nav-action){animation:pieceOut 620ms both ease-in-out;mix-blend-mode:normal}
 ::view-transition-new(shared-title),::view-transition-new(shared-copy),::view-transition-new(shared-panel),::view-transition-new(shared-eyebrow),::view-transition-new(shared-action),::view-transition-new(shared-links),::view-transition-new(shared-switch),::view-transition-new(shared-nav-action){animation:pieceIn 620ms both ease-in-out;mix-blend-mode:normal}
-::view-transition-old(shared-title),::view-transition-new(shared-title),::view-transition-old(shared-panel),::view-transition-new(shared-panel){height:100%;width:100%;object-fit:fill}
+::view-transition-old(shared-title),::view-transition-new(shared-title){height:100%;width:100%;object-fit:contain;object-position:left center}
+::view-transition-old(shared-panel),::view-transition-new(shared-panel){height:100%;width:100%;object-fit:contain}
 ::view-transition-group(root){z-index:0}
 ::view-transition-group(shared-title),::view-transition-group(shared-copy),::view-transition-group(shared-panel),::view-transition-group(shared-eyebrow),::view-transition-group(shared-action){z-index:2}
 ::view-transition-group(shared-nav){z-index:20}
 ::view-transition-group(shared-logo),::view-transition-group(shared-links),::view-transition-group(shared-performance),::view-transition-group(shared-switch),::view-transition-group(shared-nav-action){z-index:21}
-@keyframes pieceOut{0%{opacity:1;}100%{opacity:0;}}
-@keyframes pieceIn{from{opacity:0}to{opacity:1}}
+@keyframes pieceOut{0%{opacity:1}46%,100%{opacity:0}}
+@keyframes pieceIn{0%,42%{opacity:0}100%{opacity:1}}
 html.performance-mode::view-transition-group(*),html.performance-mode::view-transition-old(*),html.performance-mode::view-transition-new(*){animation:none!important}
 @media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 
@@ -36,17 +37,28 @@ html.page-morph-active .hero-title .line>span{transform:none!important;opacity:1
 html.page-morph-active .hero-side{transform:none!important;opacity:1!important}
 html.page-morph-active .hero .reveal{opacity:1!important;transform:none!important;filter:none!important}
 
-/* Crossfade the actual rendered canvas over its fallback; never toggle visibility
-   or display when the first GPU frame arrives. A preserved first frame stays visible. */
+/* The initial background is a completed frame of the actual renderer.
+   No provisional wireframe, procedural loading grid or staged construction. */
+html body .home-pattern-waves{
+ background-image:url('/backgrounds/portfolio-ready-wide.webp');
+ background-position:center;background-repeat:no-repeat;background-size:100% 100%;
+}
+html body .glass-stage{
+ background:#0b101b url('/backgrounds/store-ready-wide.webp') center/100% 100% no-repeat;
+}
+html body :is(.home-pattern-waves,.glass-stage)::before{content:none!important;display:none!important}
+@media(max-width:1300px){
+ html body .home-pattern-waves{background-image:url('/backgrounds/portfolio-ready-medium.webp')}
+ html body .glass-stage{background-image:url('/backgrounds/store-ready-medium.webp')}
+}
+@media(max-width:740px){
+ html body .home-pattern-waves{background-image:url('/backgrounds/portfolio-ready-mobile.webp')}
+ html body .glass-stage{background-image:url('/backgrounds/store-ready-mobile.webp')}
+}
 html body :is(.home-pattern-waves,.glass-stage) canvas{
- visibility:visible;opacity:0;transition:opacity .85s cubic-bezier(.25,.46,.45,.94);will-change:opacity;
+ visibility:visible;opacity:0;transition:opacity .85s ease-in-out;will-change:opacity;
 }
 html body :is(.home-pattern-waves,.glass-stage).is-rendered canvas{opacity:1}
-html body :is(.home-pattern-waves,.glass-stage)::before{
- display:block!important;opacity:1;transition:opacity .85s cubic-bezier(.25,.46,.45,.94);
-}
-html body :is(.home-pattern-waves,.glass-stage).is-rendered::before{opacity:0}
-html body .glass-stage::before{z-index:1;pointer-events:none}
 html body .glass-stage canvas{position:relative;z-index:2}
 html.morph-arrived .wave-home .hero-title .line>span{
  animation:none!important;opacity:1!important;transform:none!important;
