@@ -1,0 +1,11 @@
+{
+  "product": "creative-beat",
+  "version": "0.2.0",
+  "runId": 46223580259,
+  "artifactId": 15295150667,
+  "sha256": "593683c80f5b0479c2a122b9adca93f31d35c6d4999b8e0a49017ef7377a74d2",
+  "changes": [
+    "Novo modo de picos reais com resolução temporal de aproximadamente 1 ms.",
+    "Ajuste fino dos marcadores pelo sinal de áudio, sem depender de IA ou grade BPM."
+  ]
+}

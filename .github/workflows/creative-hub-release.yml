@@ -1,0 +1,46 @@
+name: Publish Creative Hub release
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['releases/creative-hub-request.json']
+permissions:
+  contents: write
+concurrency:
+  group: creative-hub-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Download successful build from private repository
+        env:
+          GH_TOKEN: ${{ secrets.CREATIVE_RELEASE_GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -n "$GH_TOKEN" || { echo "::error::Configure CREATIVE_RELEASE_GITHUB_TOKEN (read Actions in product repositories)."; exit 1; }
+          node scripts/publish-creative-release.mjs download
+      - name: Upload and verify private installer; update catalog
+        env:
+          CREATIVE_RELEASE_BLOB_TOKEN: ${{ secrets.CREATIVE_RELEASE_BLOB_TOKEN }}
+        run: node scripts/publish-creative-release.mjs publish
+      - name: Validate catalog
+        run: node --test tests/creative-hub-catalog.test.cjs
+      - name: Publish official feeds
+        run: |
+          git config user.name 'Creative Hub Release'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add updates/ lib/creative-release-registry.json vercel.json loja.html
+          if ! git diff --cached --quiet; then
+            git commit -m 'Publish verified Creative Hub release'
+            git push origin HEAD:main
+          fi
+      - name: Verify live distribution
+        run: node scripts/publish-creative-release.mjs verify
