@@ -160,7 +160,8 @@ if (gl && hero) {
   let program, sizeUniform, pointerUniform, timeUniform;
   let frame = 0, time = 0, last = 0, visible = false;
   let firstFrameAt=null;
-  let budget=1000000, slow=0, fast=0;
+  const compact=matchMedia('(max-width: 700px), (pointer: coarse)');
+  let budget=compact.matches?520000:1000000, slow=0, fast=0;
 
   function queue() {
     if (!(document.documentElement.classList.contains('performance-mode')||document.documentElement.classList.contains('page-morph-active')) && program && visible && !document.hidden && !frame) frame = requestAnimationFrame(draw);
@@ -189,7 +190,7 @@ if (gl && hero) {
     const width = stage.clientWidth;
     const height = stage.clientHeight;
     if (!width || !height) return;
-    const dpr = Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(budget / (width * height)));
+    const dpr = Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(Math.min(budget,compact.matches?650000:1200000) / (width * height)));
     const drawingWidth = Math.round(width * dpr);
     const drawingHeight = Math.round(height * dpr);
     if (canvas.width !== drawingWidth || canvas.height !== drawingHeight) {

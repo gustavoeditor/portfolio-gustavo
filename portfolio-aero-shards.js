@@ -22,7 +22,7 @@
   const colors={base:[103,111,125],accent:[162,173,190],edge:[221,227,237]};
   const rgba=(c,a)=>'rgba('+c.join(',')+','+a+')';
   // Cache glass facets and optical blur once, not per animation frame.
-  const sprites=depths.map((d,level)=>Array.from({length:12},(_,variant)=>{
+  const buildSprites=()=>depths.map((d,level)=>Array.from({length:12},(_,variant)=>{
     const s=doc.createElement('canvas');s.width=s.height=96;
     const g=s.getContext('2d'), raw=doc.createElement('canvas');raw.width=raw.height=96;
     const r=raw.getContext('2d');r.translate(48,48);
@@ -42,6 +42,7 @@
     g.drawImage(raw,0,0);g.filter='none';
     return s;
   }));
+  let sprites;
   const shares=[.22,.22,.27,.19,.10], particles=[];
   for(let l=0;l<depths.length;l++){
     for(let i=0;i<Math.round(cfg.count*shares[l]);i++){
@@ -68,6 +69,7 @@
   }
   function render(now){
     if(!resize())return;
+    if(!sprites)sprites=buildSprites();
     const dt=last?Math.min((now-last)/1000,.08):.016;last=now;
     if(start<0)start=now;
     if(!reduced.matches)clock+=dt*cfg.speed;
@@ -128,7 +130,7 @@
     gl.addColorStop(0,rgba(colors.accent,.24));gl.addColorStop(1,rgba(colors.base,0));ctx.fillStyle=gl;ctx.fillRect(0,0,w,h);
     ctx.globalAlpha=cfg.grain;ctx.fillStyle=ctx.createPattern(grain,'repeat');ctx.fillRect(0,0,w,h);ctx.globalAlpha=1;
   }
-  function tick(now){raf=0;if(!active()){last=0;return;}render(now);if(!reduced.matches)raf=win.requestAnimationFrame(tick);}
+  function tick(now){raf=0;if(!active()){last=0;return;}if(reduced.matches||!last||now-last>=(compact.matches?32:16)-0.5)render(now);if(!reduced.matches)raf=win.requestAnimationFrame(tick);}
   function sync(){if(!active()){if(raf)win.cancelAnimationFrame(raf);raf=0;last=0;return;}if(!raf)raf=win.requestAnimationFrame(tick);}
   function point(e){const r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top,inside:e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom};}
   win.addEventListener('pointermove',e=>{if(!active()||reduced.matches||e.pointerType==='touch')return;const p=point(e);inside=p.inside&&section.contains(e.target);targetX=inside?p.x/Math.max(w,1)-.5:0;targetY=inside?p.y/Math.max(h,1)-.5:0;},{passive:true});

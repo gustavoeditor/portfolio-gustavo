@@ -173,6 +173,7 @@ function mountWaves(layer) {
   const gl = canvas.getContext('webgl2', { alpha: true, antialias: false, depth: false, preserveDrawingBuffer: true });
   if (!gl || !hero) return;
 
+  const compact=matchMedia('(max-width: 700px), (pointer: coarse)');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const pointer = { x: 0, y: 0, active: false, strength: 0 };
   let program, uniforms;
@@ -206,6 +207,10 @@ function mountWaves(layer) {
   function draw(now) {
     frame = 0;
     if ((document.documentElement.classList.contains('performance-mode')||document.documentElement.classList.contains('page-morph-active'))) return;
+    if(!motion.matches && last && now-last < (compact.matches ? 32 : 16)-0.5){
+      schedule();
+      return;
+    }
     const width = layer.clientWidth;
     const height = layer.clientHeight;
     if (!program || !width || !height) return;
@@ -214,7 +219,7 @@ function mountWaves(layer) {
     last = now;
     if(firstFrameAt===null)firstFrameAt=now;
     if (!motion.matches && now-firstFrameAt>=900) elapsed += dt;
-    const ratio = Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(2400000 / (width * height)));
+    const ratio = Math.min(devicePixelRatio || 1, 1.5, Math.sqrt((compact.matches ? 520000 : 1800000) / (width * height)));
     const pixelWidth = Math.round(width * ratio);
     const pixelHeight = Math.round(height * ratio);
     if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {

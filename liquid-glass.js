@@ -17,11 +17,22 @@
   const canvas=doc.createElement('canvas'),ctx=canvas.getContext('2d',{alpha:false});if(!ctx)return;
   const make=(tag,attrs)=>{const n=doc.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));return n;};
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const mapCache=new Map();
   function map(w,h,r,bevel){
     const ratio=Math.min(1,640/Math.max(w,h)),cw=Math.max(2,Math.ceil(w*ratio)),ch=Math.max(2,Math.ceil(h*ratio));
     canvas.width=cw;canvas.height=ch;
     const im=ctx.createImageData(cw,ch),a=im.data;
+    // The interior of the lens is neutral. Only its rim needs optical calculations.
+    const pixels=new Uint32Array(a.buffer);
+    const neutral=new Uint8Array([128,128,128,255]);
+    pixels.fill(new Uint32Array(neutral.buffer)[0]);
+    const rim=r+bevel;
+    const xInset=Math.ceil(rim*cw/w),yInset=Math.ceil(rim*ch/h);
     for(let y=0;y<ch;y++)for(let x=0;x<cw;x++){
+      if(y>=yInset&&y<ch-yInset&&x>=xInset&&x<cw-xInset){
+        x=cw-xInset-1;
+        continue;
+      }
       const px=(x+.5)/cw*w-w/2,py=(y+.5)/ch*h-h/2;
       const qx=Math.abs(px)-(w/2-r),qy=Math.abs(py)-(h/2-r);
       const ox=Math.max(qx,0),oy=Math.max(qy,0),len=Math.hypot(ox,oy);
@@ -42,13 +53,27 @@
     const style=win.getComputedStyle(el),r=clamp(parseFloat(style.borderTopLeftRadius)||0,0,Math.min(w,h)/2);
     const bevel=clamp(Math.min(w,h)*.25,12,40);
     const sig=[w,h,r].join(':');if(rec.sig===sig)return;
-    const href=map(w,h,r,bevel);rec.sig=sig;
+    let href=mapCache.get(sig);
+    if(!href){
+      href=map(w,h,r,bevel);
+      if(mapCache.size>=32)mapCache.delete(mapCache.keys().next().value);
+      mapCache.set(sig,href);
+    }
+    rec.sig=sig;
     rec.image.setAttribute('width',w);rec.image.setAttribute('height',h);
     rec.image.setAttribute('href',href);rec.image.setAttributeNS(X,'xlink:href',href);
     rec.displace.setAttribute('scale',String(clamp(Math.min(w,h)*.16,12,30)));
     el.style.setProperty('--liquid-lens','url("#'+rec.id+'")');el.classList.add('liquid-refract');
   }
   const resize=new win.ResizeObserver(entries=>entries.forEach(e=>refresh(e.target)));
+  const nearby=win.IntersectionObserver?new win.IntersectionObserver(entries=>{
+    for(const entry of entries){
+      const el=entry.target,rec=active.get(el);
+      if(!rec)continue;
+      if(entry.isIntersecting){resize.observe(el);refresh(el);}
+      else resize.unobserve(el);
+    }
+  },{rootMargin:'180px'}):null;
   function add(el){
     el.classList.add('liquid-surface');
     if(el.matches(mediaSelector))el.classList.add('liquid-media-surface');
@@ -58,14 +83,15 @@
     const image=make('feImage',{x:0,y:0,width:1,height:1,preserveAspectRatio:'none',result:'lens'});
     const displace=make('feDisplacementMap',{in:'SourceGraphic',in2:'lens',scale:8,xChannelSelector:'R',yChannelSelector:'G'});
     filter.append(image,displace);defs.append(filter);active.set(el,{id,filter,image,displace,sig:''});
-    resize.observe(el);refresh(el);
+    if(nearby)nearby.observe(el);
+    else {resize.observe(el);refresh(el);}
   }
   function scan(){
     if(doc.documentElement.classList.contains('page-morph-active'))return;
     const off=doc.documentElement.classList.contains('performance-mode');
     const modal=doc.getElementById('video-modal'),closed=modal?.getAttribute('aria-hidden')==='true';
     const inClosedModal=el=>closed&&modal.contains(el);
-    for(const [el,r] of active)if(off||!el.isConnected||inClosedModal(el)||!el.matches(selector)){resize.unobserve(el);r.filter.remove();el.classList.remove('liquid-refract');el.style.removeProperty('--liquid-lens');active.delete(el);}
+    for(const [el,r] of active)if(off||!el.isConnected||inClosedModal(el)||!el.matches(selector)){nearby?.unobserve(el);resize.unobserve(el);r.filter.remove();el.classList.remove('liquid-refract');el.style.removeProperty('--liquid-lens');active.delete(el);}
     doc.querySelectorAll(selector).forEach(el=>{
       el.classList.add('liquid-surface');
       if(el.matches(mediaSelector))el.classList.add('liquid-media-surface');
