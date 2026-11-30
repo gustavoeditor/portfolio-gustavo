@@ -689,6 +689,14 @@ html body #nav-shell.nav-shell{position:fixed!important;inset:17px auto auto 50%
 html body #nav-shell.nav-shell.scrolled{top:8px!important}
 @media(max-width:700px){html body #nav-shell.nav-shell{top:9px!important;width:calc(100% - 22px)!important}html body #nav-shell.nav-shell.scrolled{top:8px!important}}
 </style>
+<style>
+/* The card provides the glass for the whole tile, including its opaque poster. */
+.wave-home #portfolio-grid :is(.thumb,.preview-label,.qc-chip){
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+.wave-home #portfolio-grid .preview-label{background:rgba(18,19,22,.82)}
+</style>
 </head>
 <body class="wave-theme wave-home">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -1222,6 +1230,13 @@ const heroCarousel=(()=>{
 })();
 const modal=document.getElementById('video-modal'),player=document.getElementById('modal-player'),close=document.getElementById('modal-close'),previousProject=document.getElementById('modal-prev'),nextProject=document.getElementById('modal-next');let playerUI=null,activeProjectIndex=-1;
 function projectVideo(data){return data[4]||ROOT+'videos/'+data[2]+'.mp4'}
+function previewSource(data){
+ const source=projectVideo(data), localPrefix=ROOT+'videos/';
+ const key=source.startsWith(localPrefix)?source.slice(localPrefix.length).replace(/\.mp4$/i,''):source;
+ const variants=window.GUSTAVO_VIDEO_QUALITIES?.[key]||data[6]||[];
+ const choices=variants.filter(v=>v.url&&v.height>0&&v.height<=480);
+ return choices.find(v=>v.height===360)?.url||choices.sort((a,b)=>b.height-a.height)[0]?.url;
+}
 function openProject(index){const data=projects[index];if(!data)return;stopPreview();activeProjectIndex=index;restoreFocus=document.activeElement;
  const videoSrc=projectVideo(data),local=videoSrc.startsWith(ROOT+'videos/')&&videoSrc.endsWith('.mp4'),file=local?videoSrc.slice((ROOT+'videos/').length):'';
  document.getElementById('modal-title').textContent=data[0];document.getElementById('modal-category').textContent=labels[data[1]];
@@ -1281,7 +1296,7 @@ document.addEventListener('click',e=>{const button=e.target.closest('[data-open]
  else if(!e.shiftKey&&(document.activeElement===last||!modal.contains(document.activeElement))){e.preventDefault();first.focus()}
 }});
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'),canPreview=matchMedia('(hover:hover) and (pointer:fine)');const dataSaver=Boolean(navigator.connection?.saveData);
-if(canPreview.matches&&!dataSaver&&!reduced.matches){grid.addEventListener('pointerover',e=>{const btn=e.target.closest('[data-preview]');if(isLite()||!btn||btn===previewTarget)return;stopPreview();previewTarget=btn;previewTimer=setTimeout(()=>{if(isLite()||previewTarget!==btn||!btn.isConnected)return;const idx=Number(btn.dataset.preview),vid=document.createElement('video');vid.muted=true;vid.loop=true;vid.playsInline=true;vid.autoplay=true;vid.preload='none';vid.setAttribute('aria-hidden','true');vid.src=projectVideo(projects[idx]);btn.insertBefore(vid,btn.querySelector('.preview-label'));vid.play().catch(()=>{vid.remove()})},650)});grid.addEventListener('pointerout',e=>{if(!previewTarget)return;const next=e.relatedTarget;if(next&&previewTarget.contains(next))return;if(e.target===previewTarget||previewTarget.contains(e.target))stopPreview()});grid.addEventListener('focusin',()=>stopPreview())}
+if(canPreview.matches&&!dataSaver&&!reduced.matches){grid.addEventListener('pointerover',e=>{const btn=e.target.closest('[data-preview]');if(isLite()||!btn||btn===previewTarget)return;stopPreview();previewTarget=btn;previewTimer=setTimeout(()=>{if(isLite()||previewTarget!==btn||!btn.isConnected)return;const idx=Number(btn.dataset.preview),vid=document.createElement('video');vid.muted=true;vid.loop=true;vid.playsInline=true;vid.autoplay=true;vid.preload='none';vid.setAttribute('aria-hidden','true');const preview=previewSource(projects[idx]);if(!preview)return;vid.src=preview;btn.insertBefore(vid,btn.querySelector('.preview-label'));vid.play().catch(()=>{vid.remove()})},650)});grid.addEventListener('pointerout',e=>{if(!previewTarget)return;const next=e.relatedTarget;if(next&&previewTarget.contains(next))return;if(e.target===previewTarget||previewTarget.contains(e.target))stopPreview()});grid.addEventListener('focusin',()=>stopPreview())}
 const menu=document.getElementById('menu-btn'),nav=document.getElementById('nav-links');menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');menu.textContent=open?'×':'☰'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Abrir menu');menu.textContent='☰'}));
 const progress=document.getElementById('progress'),shell=document.getElementById('nav-shell');let ticking=false;function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.transform='scaleX('+(max>0?scrollY/max:0)+')';shell.classList.toggle('scrolled',scrollY>30);ticking=false})}document.addEventListener('scroll',onScroll,{passive:true});onScroll();
 if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.08,rootMargin:'0px 0px -25px 0px'});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el))}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'))}
@@ -1328,7 +1343,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 </script>
 <script type="module" src="/pattern-waves.js?v=6"></script>
-<script defer src="/portfolio-aero-shards.js?v=5"></script>
-<script defer src="/liquid-glass.js?v=9"></script>
+<script defer src="/portfolio-aero-shards.js?v=6"></script>
+<script defer src="/liquid-glass.js?v=10"></script>
 </body>
 </html>

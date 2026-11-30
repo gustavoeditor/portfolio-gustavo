@@ -11,7 +11,7 @@
   svg.style.cssText='position:absolute;left:0;top:0;pointer-events:none;overflow:hidden';
   const defs=doc.createElementNS(NS,'defs');svg.append(defs);doc.body.append(svg);
   const surfaceSelector='.wave-home .nav-shell,.wave-home .trust-card,.wave-home .contact-inner,.wave-home .mini-form,.wave-home .faq-item,.wave-home .services,.wave-home #portfolio-grid .project-card,.storefront .order,.storefront .store-header,.storefront .tool-card,.storefront .faq-list details,.wave-home .modal-panel,.wave-home .modal-top,.wave-home .modal-foot,.wave-home .modal-skip,.wave-home .modal-close,.wave-home .vip-center,.wave-home .vip-quality,.wave-home .vip-quality-menu,.wave-home .vip-controlbar';
-  const mediaSelector='.wave-home .thumb,.wave-home .feature,.wave-home .hero-poster,.wave-home .vip-player';
+  const mediaSelector='.wave-home .thumb:not(#portfolio-grid .thumb),.wave-home .feature,.wave-home .hero-poster,.wave-home .vip-player';
   const selector=surfaceSelector+','+mediaSelector;
   const active=new Map();let serial=0;
   const canvas=doc.createElement('canvas'),ctx=canvas.getContext('2d',{alpha:false});if(!ctx)return;

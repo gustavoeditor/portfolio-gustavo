@@ -73,7 +73,7 @@
     const dt=last?Math.min((now-last)/1000,.08):.016;last=now;
     if(start<0)start=now;
     if(!reduced.matches)clock+=dt*cfg.speed;
-    const t=clock,fade=reduced.matches?1:clamp((now-start)/2200,0,1);
+    const t=clock,fade=(reduced.matches||gridVisible)?1:clamp((now-start)/2200,0,1);
     const ease=1-Math.exp(-dt*3.2);
     mx+=(targetX-mx)*ease;my+=(targetY-my)*ease;
     const rect=section.getBoundingClientRect(),progress=clamp(-rect.top/Math.max(1,rect.height-h),0,1);
@@ -130,7 +130,8 @@
     gl.addColorStop(0,rgba(colors.accent,.24));gl.addColorStop(1,rgba(colors.base,0));ctx.fillStyle=gl;ctx.fillRect(0,0,w,h);
     ctx.globalAlpha=cfg.grain;ctx.fillStyle=ctx.createPattern(grain,'repeat');ctx.fillRect(0,0,w,h);ctx.globalAlpha=1;
   }
-  function tick(now){raf=0;if(!active()){last=0;return;}if(reduced.matches||!last||now-last>=(compact.matches?32:16)-0.5)render(now);if(!reduced.matches)raf=win.requestAnimationFrame(tick);}
+  let gridVisible=false;
+  function tick(now){raf=0;if(!active()){last=0;return;}if(reduced.matches||!last||now-last>=(compact.matches?32:16)-0.5)render(now);if(!reduced.matches&&!gridVisible)raf=win.requestAnimationFrame(tick);}
   function sync(){if(!active()){if(raf)win.cancelAnimationFrame(raf);raf=0;last=0;return;}if(!raf)raf=win.requestAnimationFrame(tick);}
   function point(e){const r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top,inside:e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom};}
   win.addEventListener('pointermove',e=>{if(!active()||reduced.matches||e.pointerType==='touch')return;const p=point(e);inside=p.inside&&section.contains(e.target);targetX=inside?p.x/Math.max(w,1)-.5:0;targetY=inside?p.y/Math.max(h,1)-.5:0;},{passive:true});
@@ -144,6 +145,12 @@
   doc.addEventListener('gustavo:morph',sync);
   reduced.addEventListener('change',sync);compact.addEventListener('change',sync);
   win.addEventListener('resize',sync,{passive:true});
+  const grid=doc.getElementById('portfolio-grid');
+  if(grid&&win.IntersectionObserver)new win.IntersectionObserver(([entry])=>{
+    gridVisible=entry.isIntersecting;
+    last=0;
+    sync();
+  }).observe(grid);
   if(modal&&win.MutationObserver)new win.MutationObserver(sync).observe(modal,{attributes:true,attributeFilter:['aria-hidden']});
   if(win.IntersectionObserver)new win.IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);sync();},{threshold:0}).observe(section);
   else{visible=true;sync();}
