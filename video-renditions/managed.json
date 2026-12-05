@@ -184,6 +184,42 @@
     }
    ],
    "generatedAt": "2026-11-11T13:53:56.373Z"
+  },
+  "https://fmctstqjja9h7bqg.public.blob.vercel-storage.com/gustavo/videos/sequence-02-mx3mxbhe-iAcZgWLiQrEZMEI06GLpvCpXLvKbtZ.mp4": {
+   "id": "up-6cb7b19c5f46",
+   "ladder": 2,
+   "title": "Edit ButterFly Autotronic",
+   "width": 1920,
+   "height": 1080,
+   "fps": 60,
+   "bytes": 200721564,
+   "levels": [
+    {
+     "url": "/videos-144/up-6cb7b19c5f46.mp4",
+     "size": 144
+    },
+    {
+     "url": "/videos-240/up-6cb7b19c5f46.mp4",
+     "size": 240
+    },
+    {
+     "url": "/videos-360/up-6cb7b19c5f46.mp4",
+     "size": 360
+    },
+    {
+     "url": "/videos-480/up-6cb7b19c5f46.mp4",
+     "size": 480
+    },
+    {
+     "url": "/videos-720/up-6cb7b19c5f46.mp4",
+     "size": 720
+    },
+    {
+     "url": "/videos-1080/up-6cb7b19c5f46.mp4",
+     "size": 1080
+    }
+   ],
+   "generatedAt": "2026-12-05T23:32:36.666Z"
   }
  }
 }
