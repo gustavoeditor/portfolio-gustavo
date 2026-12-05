@@ -1,11 +1,12 @@
 {
-  "product": "creative-beat",
-  "version": "0.2.0",
-  "runId": 46223580259,
-  "artifactId": 15295150667,
-  "sha256": "593683c80f5b0479c2a122b9adca93f31d35c6d4999b8e0a49017ef7377a74d2",
+  "product": "creative-tools",
+  "version": "1.8.18",
+  "runId": 47569014318,
+  "artifactId": 15953212918,
+  "sha256": "e8d0c0601760710480addf77a48097e6ae6ede5ebf4ba48bc910e221147f9454",
   "changes": [
-    "Novo modo de picos reais com resolução temporal de aproximadamente 1 ms.",
-    "Ajuste fino dos marcadores pelo sinal de áudio, sem depender de IA ou grade BPM."
+    "O painel guarda as seis últimas cores distintas usadas para criar sólidos.",
+    "Escolha uma cor recente pelo relógio ao lado do conta-gotas, nos modos lista e grade.",
+    "O conta-gotas do sólido mostra a cor sob o cursor em tempo real. Enter confirma e Esc cancela."
   ]
 }

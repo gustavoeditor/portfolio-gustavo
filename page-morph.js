@@ -11,6 +11,12 @@
  }
  function release(){clearTimeout(timer);timer=0;signal(false);}
  function hold(ms=1800){signal(true);clearTimeout(timer);timer=setTimeout(release,ms);}
+ function skip(transition){
+  // Chrome rejects ready when a transition is intentionally skipped.
+  transition.ready.catch(()=>{});
+  transition.skipTransition();
+  release();
+ }
  // On arrival, block heavyweight canvas work before the very first paint.
  try{const mark=JSON.parse(win.sessionStorage.getItem(key)||'null');win.sessionStorage.removeItem(key);
   if(mark&&Date.now()-mark.at<10000&&kind(mark.to)===kind(win.location.href)&&!disabled()){root.classList.add('morph-arrived');hold(1800);}
@@ -25,13 +31,13 @@
  win.addEventListener('pageswap',e=>{
   if(!e.viewTransition)return;
   const to=e.activation?.entry?.url;
-  if(disabled()||(to&&!pair(win.location.href,to))){e.viewTransition.skipTransition();release();return;}
+  if(disabled()||(to&&!pair(win.location.href,to))){skip(e.viewTransition);return;}
   if(to)mark(to);hold(1800);
  });
  win.addEventListener('pagereveal',e=>{
   if(!e.viewTransition){release();return;}
   const from=win.navigation?.activation?.from?.url;
-  if(disabled()||(from&&!pair(from,win.location.href))){e.viewTransition.skipTransition();release();return;}
+  if(disabled()||(from&&!pair(from,win.location.href))){skip(e.viewTransition);return;}
   root.classList.add('morph-arrived');hold(1800);
   e.viewTransition.finished.then(release,release);
  });
