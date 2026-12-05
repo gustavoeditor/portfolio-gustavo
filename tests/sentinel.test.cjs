@@ -157,7 +157,7 @@ test('Private route, important UI and automatic monitor stay present',()=>{
  assert.match(html,/src="\/sentinel-client\.js\?v=2"/);
  assert.match(html,/id="quote-floating-trigger"/);
  assert.match(html,/GustavoPlayer\.mount/);
- assert.match(html,/data:image\/webp;base64/);
+ assert.match(html,/<img src="\/capas-hd\/butterfly-gamma-dark\.webp" data-cover-id="butterfly-gamma-dark"/);
  assert.match(html,/\/ambience\.js\?v=2/);
  const js=readFileSync(path.join(root,'sentinel-client.js'),'utf8');
  assert.match(js,/cover_failure/);assert.match(js,/video_stall/);
