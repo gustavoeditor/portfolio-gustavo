@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script src="/performance-mode.js?v=2"></script>
+<script src="/performance-mode.js?v=3"></script>
 <script>
 /* Start every plain homepage visit at its hero, instead of a previously restored section.
    Explicit #anchors remain deep-linkable and navigation stays untouched. */
@@ -663,7 +663,6 @@ html.lite .project-card.enter{animation:none}
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <link rel="stylesheet" href="/ambience.css?v=3">
-<link rel="stylesheet" href="/portfolio-aero-shards.css?v=2">
 <script type="application/ld+json" id="seo-faq">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Que tipo de vídeo você edita?","acceptedAnswer":{"@type":"Answer","text":"Edito vídeos para YouTube, motion design e VFX (tipografia animada, transições e efeitos), cinematics em 3D e vídeos de gaming, além de projetos especiais fora do padrão. O ritmo, a narrativa e o acabamento são pensados para cada formato."}},{"@type":"Question","name":"Você só edita vídeos de CS2?","acceptedAnswer":{"@type":"Answer","text":"Não. Boa parte do portfólio é de CS2 porque é onde nasceu a minha identidade visual, mas eu edito vídeos de qualquer nicho: criadores de conteúdo, marcas, produtos e projetos pessoais. Se o seu vídeo não é de jogo, pode chamar do mesmo jeito."}},{"@type":"Question","name":"Como funciona o orçamento?","acceptedAnswer":{"@type":"Answer","text":"Você conta a ideia pelo formulário de orçamento ou pelo WhatsApp: tipo de vídeo, duração, prazo e referências. Com isso eu respondo com uma proposta. O orçamento não tem compromisso."}},{"@type":"Question","name":"Quais programas você usa?","acceptedAnswer":{"@type":"Answer","text":"Adobe Premiere Pro para a edição, Adobe After Effects para motion design e efeitos, e Blender para cenas e cinematics em 3D."}}]}
 </script>
@@ -675,12 +674,6 @@ html.lite .project-card.enter{animation:none}
 <link rel="stylesheet" href="/site-palette.css?v=3">
 <link rel="stylesheet" href="/glass-surfaces.css?v=8">
 <link rel="stylesheet" href="/performance-mode.css?v=3">
-<link rel="preload" as="image" href="/backgrounds/portfolio-ready-wide.webp" media="(min-width:1301px)">
-<link rel="preload" as="image" href="/backgrounds/portfolio-ready-medium.webp" media="(min-width:741px) and (max-width:1300px)">
-<link rel="preload" as="image" href="/backgrounds/portfolio-ready-mobile.webp" media="(max-width:740px)">
-<link rel="preload" as="image" href="/backgrounds/store-ready-wide.webp" media="(min-width:1301px)">
-<link rel="preload" as="image" href="/backgrounds/store-ready-medium.webp" media="(min-width:741px) and (max-width:1300px)">
-<link rel="preload" as="image" href="/backgrounds/store-ready-mobile.webp" media="(max-width:740px)">
 <link rel="stylesheet" href="/page-morph.css?v=4">
 <script src="/page-morph.js?v=3"></script>
 <style id="shared-navbar-position">
@@ -697,12 +690,23 @@ html body #nav-shell.nav-shell.scrolled{top:8px!important}
 }
 .wave-home #portfolio-grid .preview-label{background:rgba(18,19,22,.82)}
 </style>
+<style>
+body.wave-home .hero {
+  background: radial-gradient(ellipse at 82% 32%, #242831, transparent 56%), #101113;
+}
+body.wave-home #portfolio-grid .project-card,
+body.wave-home .nav-shell,
+body.wave-home .nav-shell.scrolled {
+  background: #181a1e;
+  border-color: #ffffff24;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+</style>
 </head>
 <body class="wave-theme wave-home">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <div class="progress" id="progress" aria-hidden="true"></div>
-<div class="ambient-field" aria-hidden="true"></div>
-<div class="spotlight" aria-hidden="true"></div>
 <div class="site">
 <header class="nav-shell" id="nav-shell">
  <div class="nav-inner">
@@ -718,7 +722,6 @@ html body #nav-shell.nav-shell.scrolled{top:8px!important}
 </header>
 <main id="conteudo">
 <section class="hero" id="inicio" aria-labelledby="hero-title">
- <div class="home-pattern-waves" aria-hidden="true"><canvas></canvas></div>
  <div class="container hero-grid">
   <div>
    <div class="hero-eyebrow"><span class="index">01 / 05</span><span class="dash"></span> EDITOR DE VÍDEO • YOUTUBE • MOTION • CINEMATICS</div>
@@ -751,7 +754,6 @@ html body #nav-shell.nav-shell.scrolled{top:8px!important}
  </div>
 </section>
 <section class="work section" id="trabalhos" aria-labelledby="work-title">
- <div class="portfolio-aero-shards" aria-hidden="true"><canvas></canvas></div>
  <div class="container">
   <div class="section-kicker mono reveal"><span>02 / PORTFÓLIO SELECIONADO</span><small>CURATED WITH INTENTION</small></div>
   <h2 class="section-title reveal" id="work-title">TRABALHOS QUE<br><span class="gradient">FALAM POR SI.</span></h2>
@@ -1001,7 +1003,7 @@ function observeProjectCards(){
 document.addEventListener('gustavo:performance',()=>{if(isLite()){cardObserver?.disconnect();grid.querySelectorAll('.project-card').forEach(el=>{revealedProjects.add(el.dataset.revealKey);el.classList.remove('reveal-pending','reveal-in');});stopPreview();}else observeProjectCards();});
 function filtered(){return projects.map((data,index)=>({data,index})).filter(({data})=>filter==='all'||data[1]===filter)}
 function stopPreview(){clearTimeout(previewTimer);if(!previewTarget)return;const vid=previewTarget.querySelector('video');if(vid){vid.pause();vid.removeAttribute('src');vid.load();vid.remove()}previewTarget=null}
-function paint(){stopPreview();const catalogTotal=document.getElementById('catalog-total');if(catalogTotal)catalogTotal.textContent=String(projects.length);document.querySelector('[data-filter="all"] span').textContent='('+projects.length+')';const matches=filtered();const shown=matches.slice(0,limit);const fresh=paintedKey!==filter+'|'+projects.length?0:paintedCount;paintedKey=filter+'|'+projects.length;paintedCount=shown.length;grid.innerHTML=shown.map(({data,index},n)=>{const [title,category,slug,desc]=data;const q=qualityOf.get(data),tier=q&&Q.tier(q.overall);return `<article class="project-card" data-reveal-key="${escapeHTML(projectVideo(data))}"><button type="button" class="thumb" data-open="${index}" data-preview="${index}" style="--card-accent:${colors[category]}" aria-label="Assistir ${escapeHTML(title)}"><div class="pattern" aria-hidden="true">G / ${String(index+1).padStart(2,'0')}</div><img loading="lazy" src="${escapeHTML(coverOf(data))}" data-cover-id="${escapeHTML(slug)}" ${data[5]?'data-managed-poster="1"':''} alt="Capa do projeto ${escapeHTML(title)}"><span class="preview-label">#${String(index+1).padStart(2,'0')} / ${escapeHTML(labels[category])}</span>${tier?`<span class="qc-chip" data-tier="${tier.id}" title="Controle de qualidade: ${tier.label}"><b>${q.overall}</b><small>${tier.label}</small></span>`:''}<span class="play-disc" aria-hidden="true">▶</span></button><div class="project-body"><div><span class="project-cat">${escapeHTML(labels[category])}</span><h4>${escapeHTML(title)}</h4><p>${escapeHTML(desc)}</p>${q?`<span class="score-line" style="--s:${q.overall}" title="Nota ${q.overall}/100"></span>`:''}</div><span class="right-arrow" aria-hidden="true">↗</span></div></article>`}).join('');if(!matches.length){grid.innerHTML='<p class="empty-state">Nenhum projeto nesta categoria.</p>'}more.hidden=shown.length>=matches.length;document.getElementById('results-count').textContent=`${shown.length} de ${matches.length} projetos`;initializeCovers(grid);observeProjectCards();}
+function paint(){stopPreview();const catalogTotal=document.getElementById('catalog-total');if(catalogTotal)catalogTotal.textContent=String(projects.length);document.querySelector('[data-filter="all"] span').textContent='('+projects.length+')';const matches=filtered();const shown=matches.slice(0,limit);const fresh=paintedKey!==filter+'|'+projects.length?0:paintedCount;paintedKey=filter+'|'+projects.length;paintedCount=shown.length;grid.innerHTML=shown.map(({data,index},n)=>{const [title,category,slug,desc]=data;const q=qualityOf.get(data),tier=q&&Q.tier(q.overall);return `<article class="project-card" data-reveal-key="${escapeHTML(projectVideo(data))}"><button type="button" class="thumb" data-open="${index}" data-preview="${index}" style="--card-accent:${colors[category]}" aria-label="Assistir ${escapeHTML(title)}"><div class="pattern" aria-hidden="true">G / ${String(index+1).padStart(2,'0')}</div><img loading="lazy" decoding="async" src="${escapeHTML(coverOf(data))}" data-cover-id="${escapeHTML(slug)}" ${data[5]?'data-managed-poster="1"':''} alt="Capa do projeto ${escapeHTML(title)}"><span class="preview-label">#${String(index+1).padStart(2,'0')} / ${escapeHTML(labels[category])}</span>${tier?`<span class="qc-chip" data-tier="${tier.id}" title="Controle de qualidade: ${tier.label}"><b>${q.overall}</b><small>${tier.label}</small></span>`:''}<span class="play-disc" aria-hidden="true">▶</span></button><div class="project-body"><div><span class="project-cat">${escapeHTML(labels[category])}</span><h4>${escapeHTML(title)}</h4><p>${escapeHTML(desc)}</p>${q?`<span class="score-line" style="--s:${q.overall}" title="Nota ${q.overall}/100"></span>`:''}</div><span class="right-arrow" aria-hidden="true">↗</span></div></article>`}).join('');if(!matches.length){grid.innerHTML='<p class="empty-state">Nenhum projeto nesta categoria.</p>'}more.hidden=shown.length>=matches.length;document.getElementById('results-count').textContent=`${shown.length} de ${matches.length} projetos`;initializeCovers(grid);observeProjectCards();}
 // Only use public project metadata returned by our own endpoint. Never expose admin state or credentials.
 (async()=>{try{const response=await fetch('/api/managed-projects',{cache:'no-store'});if(!response.ok)return;
  const result=await response.json();if(!Array.isArray(result.projects))return;
@@ -1180,35 +1182,6 @@ const heroCarousel=(()=>{
   },{threshold:[0,.15,.35,.6],rootMargin:'-20% 0px -40% 0px'});
   sections.forEach(s=>io.observe(s));
  }
- if(matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
- document.querySelectorAll('.btn-primary,.nav-btn,.hero-caption .play-icon').forEach(btn=>{
-  btn.classList.add('magnetic');
-  btn.addEventListener('pointermove',e=>{if(isLite())return;const r=btn.getBoundingClientRect();btn.style.transform=`translate(${((e.clientX-r.left)/r.width-.5)*10}px,${((e.clientY-r.top)/r.height-.5)*8-2}px)`;});
-  btn.addEventListener('pointerleave',()=>{btn.style.transform='';});
- });
- document.querySelectorAll('.trust-card').forEach(card=>card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();card.style.setProperty('--mx',(e.clientX-r.left)+'px');card.style.setProperty('--my',(e.clientY-r.top)+'px');}));
-})();
-// Hero parallax: title, poster and orbit drift at different depths while leaving the hero.
-(()=>{
- if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const hero=document.getElementById('inicio');if(!hero)return;
- const copy=hero.querySelector('.hero-grid>div:first-child'),side=hero.querySelector('.hero-side'),scroll=hero.querySelector('.hero-scroll');
- let running=false,lastT=0,y=-1;
- function frame(t){
-  if(isLite()){running=false;if(copy)copy.style.transform=copy.style.opacity='';if(side)side.style.transform='';if(scroll)scroll.style.opacity='';return;}
-  const dt=lastT?Math.min(.05,(t-lastT)/1000):1/60;lastT=t;
-  const goal=Math.min(scrollY,hero.offsetHeight);
-  y=y<0||Math.abs(goal-y)>hero.offsetHeight*.6?goal:y+(goal-y)*(1-Math.exp(-dt/.14));
-  if(Math.abs(goal-y)<.3){y=goal;running=false;lastT=0;}else requestAnimationFrame(frame);
-  const k=y/hero.offsetHeight;
-  if(copy)copy.style.transform=`translate3d(0,${y*.32}px,0)`,copy.style.opacity=String(1-k*.9);
-  if(side)side.style.transform=`translate3d(0,${y*-.14}px,0) rotate(${k*-7}deg) scale(${1-k*.12})`;
-  if(scroll)scroll.style.opacity=String(1-k*4);
- }
- const queue=()=>{if(!running){running=true;requestAnimationFrame(frame);}};
- addEventListener('scroll',()=>{if(!isLite())queue();},{passive:true});
- document.addEventListener('gustavo:performance',queue);
- queue();
 })();
 // Weak GPU that the <head> check can't see: under ~33 fps at rest or on the first scroll turns lite mode on.
 (()=>{
@@ -1300,8 +1273,6 @@ if(canPreview.matches&&!dataSaver&&!reduced.matches){grid.addEventListener('poin
 const menu=document.getElementById('menu-btn'),nav=document.getElementById('nav-links');menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');menu.textContent=open?'×':'☰'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Abrir menu');menu.textContent='☰'}));
 const progress=document.getElementById('progress'),shell=document.getElementById('nav-shell');let ticking=false;function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.transform='scaleX('+(max>0?scrollY/max:0)+')';shell.classList.toggle('scrolled',scrollY>30);ticking=false})}document.addEventListener('scroll',onScroll,{passive:true});onScroll();
 if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.08,rootMargin:'0px 0px -25px 0px'});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el))}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'))}
-const spotlightEl=document.querySelector('.spotlight');
-if(!reduced.matches&&matchMedia('(hover:hover) and (pointer:fine)').matches){let mouseX=innerWidth/2,mouseY=innerHeight/2,raf=false;document.addEventListener('pointermove',e=>{if(isLite())return;mouseX=e.clientX;mouseY=e.clientY;if(raf)return;raf=true;requestAnimationFrame(()=>{spotlightEl&&(spotlightEl.style.transform='translate3d('+(mouseX-480)+'px,'+(mouseY-450)+'px,0)');raf=false})},{passive:true});const scene=document.getElementById('hero-scene');let tiltEvent=null;scene?.parentElement?.addEventListener('pointermove',e=>{if(isLite())return;const pending=tiltEvent;tiltEvent=e;if(pending)return;requestAnimationFrame(()=>{const ev=tiltEvent;tiltEvent=null;if(!ev)return;const r=scene.getBoundingClientRect(),dx=(ev.clientX-r.left)/r.width-.5,dy=(ev.clientY-r.top)/r.height-.5;scene.style.transform=`rotate(${(-6+dx*5).toFixed(2)}deg) rotateY(${(-8+dx*13).toFixed(2)}deg) rotateX(${(-dy*10).toFixed(2)}deg)`})},{passive:true});scene?.parentElement?.addEventListener('pointerleave',()=>{tiltEvent=null;scene.style.transform=''})}
 document.querySelectorAll('[data-service]').forEach(link=>link.addEventListener('click',()=>{document.getElementById('brief-type').value=link.dataset.service}));
 document.getElementById('brief-form').addEventListener('submit',e=>{e.preventDefault();const form=e.currentTarget;if(!form.reportValidity())return;const name=document.getElementById('brief-name').value.trim().slice(0,60),type=document.getElementById('brief-type').value,detail=document.getElementById('brief-detail').value.trim().slice(0,1100);if(detail.length<10){document.getElementById('brief-detail').setCustomValidity('Escreva pelo menos 10 caracteres.');form.reportValidity();document.getElementById('brief-detail').setCustomValidity('');return}const msg=['Olá, Gustavo! Vi seu portfólio e gostaria de conversar sobre um projeto.',name?'Nome: '+name:'','Tipo de projeto: '+type,'Minha ideia: '+detail,'Podemos conversar sobre um orçamento?'].filter(Boolean).join('\n');const url='https://wa.me/5537988445372?text='+encodeURIComponent(msg);const popup=window.open(url,'_blank');if(popup){try{popup.opener=null}catch(_){}}else{window.location.assign(url)}});
 })();
@@ -1342,8 +1313,5 @@ document.addEventListener('DOMContentLoaded',()=>{
  document.getElementById('quote-floating-trigger')?.click();
 });
 </script>
-<script type="module" src="/pattern-waves.js?v=6"></script>
-<script defer src="/portfolio-aero-shards.js?v=6"></script>
-<script defer src="/liquid-glass.js?v=10"></script>
 </body>
 </html>

@@ -6,8 +6,7 @@
  try{const stored=win.localStorage.getItem(key);if(stored==='on'||stored==='off')choice=stored;}catch(_){}
  const mobile=win.matchMedia('(max-width:700px),(pointer:coarse)');
  function detect(){
-   if(mobile.matches||win.navigator.connection?.saveData)return true;
-   try{const canvas=doc.createElement('canvas'),gl=canvas.getContext('webgl',{failIfMajorPerformanceCaveat:true});const weak=!gl;gl?.getExtension('WEBGL_lose_context')?.loseContext();return weak;}catch(_){return true;}
+   return mobile.matches || Boolean(win.navigator.connection?.saveData) || win.matchMedia('(prefers-reduced-motion: reduce)').matches;
  }
  if(choice==='auto')auto=detect();
  const enabled=()=>choice==='on'||choice==='auto'&&auto;

@@ -15,7 +15,7 @@
 <meta property="og:url" content="https://portfolio-gustavo-chi.vercel.app/loja.html">
 <title>Creative Hub | Plugins para After Effects · GUSTAVO®</title>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Creative Hub","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","description":"Aplicativo que instala e atualiza os plugins Creative para Adobe After Effects: Creative Tools (curvas de velocidade, Bounce, menu Ctrl+B, texto e âncoras) e Creative Text (20 animações de texto).","softwareRequirements":"Adobe After Effects 2019 (16.0) ou superior com Adobe Creative Cloud","author":{"@type":"Person","name":"Gustavo"},"offers":{"@type":"Offer","price":"39.90","priceCurrency":"BRL","availability":"https://schema.org/InStock","url":"https://portfolio-gustavo-chi.vercel.app/loja.html#produto"},"url":"https://portfolio-gustavo-chi.vercel.app/loja.html"}</script>
-<script src="/performance-mode.js?v=2"></script>
+<script src="/performance-mode.js?v=3"></script>
 <link rel="stylesheet" href="/site-palette.css?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,12 +23,6 @@
 <link rel="stylesheet" href="/loja.css?v=16">
 <link rel="stylesheet" href="/glass-surfaces.css?v=8">
 <link rel="stylesheet" href="/performance-mode.css?v=3">
-<link rel="preload" as="image" href="/backgrounds/portfolio-ready-wide.webp" media="(min-width:1301px)">
-<link rel="preload" as="image" href="/backgrounds/portfolio-ready-medium.webp" media="(min-width:741px) and (max-width:1300px)">
-<link rel="preload" as="image" href="/backgrounds/portfolio-ready-mobile.webp" media="(max-width:740px)">
-<link rel="preload" as="image" href="/backgrounds/store-ready-wide.webp" media="(min-width:1301px)">
-<link rel="preload" as="image" href="/backgrounds/store-ready-medium.webp" media="(min-width:741px) and (max-width:1300px)">
-<link rel="preload" as="image" href="/backgrounds/store-ready-mobile.webp" media="(max-width:740px)">
 <link rel="stylesheet" href="/page-morph.css?v=4">
 <script src="/page-morph.js?v=3"></script>
 <style id="shared-navbar-position">
@@ -36,6 +30,19 @@
 html body #nav-shell.nav-shell{position:fixed!important;inset:17px auto auto 50%!important;transform:translateX(-50%)!important;width:min(1440px,calc(100% - 68px))!important;margin:0!important}
 html body #nav-shell.nav-shell.scrolled{top:8px!important}
 @media(max-width:700px){html body #nav-shell.nav-shell{top:9px!important;width:calc(100% - 22px)!important}html body #nav-shell.nav-shell.scrolled{top:8px!important}}
+</style>
+<style>
+body.storefront .hero {
+  background: radial-gradient(ellipse at 78% 35%, #242831, transparent 58%), #101113;
+}
+body.storefront .order,
+body.storefront .tool-card,
+body.storefront #nav-shell {
+  background: #181a1e;
+  border-color: #ffffff24;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
 </style>
 </head>
 <body class="wave-theme storefront">
@@ -74,7 +81,6 @@ html body #nav-shell.nav-shell.scrolled{top:8px!important}
     <p class="checkout-fee" id="compra-segura">Pagamento pela Cakto, com taxa de serviço de R$ 0,99 no checkout. <a href="/informacoes-de-compra.html">Informações da compra</a>.</p>
    </section>
   </div>
-  <div class="glass-stage" aria-hidden="true"><canvas></canvas></div>
  </section>
 
  <section class="wrap store-section" id="ferramentas" aria-labelledby="tools-title">
@@ -143,7 +149,5 @@ html body #nav-shell.nav-shell.scrolled{top:8px!important}
  });
 })();
 </script>
-<script type="module" src="/creative-glass.js?v=7"></script>
-<script defer src="/liquid-glass.js?v=9"></script>
 <script defer src="/store-faq.js?v=1"></script>
 </body></html>
