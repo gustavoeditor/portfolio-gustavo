@@ -2,10 +2,52 @@
   "schemaVersion": 1,
   "product": "creative-tools",
   "channel": "beta",
-  "latest": "1.8.16",
+  "latest": "1.8.18",
   "message": "Download oficial verificado pelo Creative Hub.",
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-12-11",
   "releases": [
+    {
+      "version": "1.8.18",
+      "date": "2026-12-11",
+      "status": "published",
+      "changes": [
+        "O painel guarda as seis últimas cores distintas usadas para criar sólidos.",
+        "As seis cores recentes ficam disponíveis no botão de relógio ao lado do conta-gotas, nas visualizações em lista e em grade.",
+        "O conta-gotas do sólido mostra a cor sob o cursor em tempo real. Enter confirma e Esc cancela."
+      ],
+      "downloadUrl": "/downloads/creative-tools/Creative_Tools_Setup_1.8.18.exe",
+      "sha256": "e8d0c0601760710480addf77a48097e6ae6ede5ebf4ba48bc910e221147f9454",
+      "size": 3997264,
+      "rangeChunkSize": 3145728,
+      "fileName": "Creative_Tools_Setup_1.8.18.exe",
+      "requiresAdmin": true,
+      "minHubVersion": "0.1.3",
+      "detectVersion": "1.8.18",
+      "installer": {
+        "args": [],
+        "repairArgs": [
+          "--repair-menu"
+        ],
+        "uninstallArgs": [
+          "--uninstall-menu"
+        ],
+        "interactive": false,
+        "silentArgs": [
+          "--hub-silent",
+          "install"
+        ],
+        "silentUninstallArgs": [
+          "--hub-silent",
+          "uninstall"
+        ],
+        "statusArg": "--hub-status"
+      },
+      "compatibility": {
+        "windows": "10",
+        "host": "AEFT",
+        "hostMin": "16.0"
+      }
+    },
     {
       "version": "1.8.16",
       "date": "2026-11-28",

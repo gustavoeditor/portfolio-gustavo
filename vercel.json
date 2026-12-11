@@ -55,6 +55,18 @@
     {
       "source": "/loja",
       "destination": "/loja.html"
+    },
+    {
+      "source": "/downloads/creative-tools/Creative_Tools_Setup_1.8.18.exe",
+      "destination": "/api/managed-projects?creative_release=4"
+    },
+    {
+      "source": "/downloads/creative-beat/Creative_Beat_Setup_0.2.0.exe",
+      "destination": "/api/managed-projects?creative_release=5"
+    },
+    {
+      "source": "/downloads/creative-hub/Creative_Hub_Setup_0.1.9.exe",
+      "destination": "/api/managed-projects?creative_release=6"
     }
   ],
   "headers": [

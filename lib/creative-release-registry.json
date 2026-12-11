@@ -30,5 +30,29 @@
     "size": 2587136,
     "sha256": "61e66b23afdc0aee05070f7bb93c9f17ed292ea9cad2382f285e2de117fd8cb2",
     "path": "creative-releases/creative-beat/0.1.1/Creative_Beat_Setup_0.1.1.exe"
+  },
+  {
+    "product": "creative-tools",
+    "version": "1.8.18",
+    "fileName": "Creative_Tools_Setup_1.8.18.exe",
+    "size": 3997264,
+    "sha256": "e8d0c0601760710480addf77a48097e6ae6ede5ebf4ba48bc910e221147f9454",
+    "path": "creative-releases/creative-tools/1.8.18/Creative_Tools_Setup_1.8.18.exe"
+  },
+  {
+    "product": "creative-beat",
+    "version": "0.2.0",
+    "fileName": "Creative_Beat_Setup_0.2.0.exe",
+    "size": 2587648,
+    "sha256": "593683c80f5b0479c2a122b9adca93f31d35c6d4999b8e0a49017ef7377a74d2",
+    "path": "creative-releases/creative-beat/0.2.0/Creative_Beat_Setup_0.2.0.exe"
+  },
+  {
+    "product": "creative-hub",
+    "version": "0.1.9",
+    "fileName": "Creative_Hub_Setup_0.1.9.exe",
+    "size": 2158108,
+    "sha256": "7dae5c31f54cb2bf77d782850d4a2b923ff2c7693a0ea61855f5d71c96d3b642",
+    "path": "creative-releases/creative-hub/0.1.9/Creative_Hub_Setup_0.1.9.exe"
   }
 ]
