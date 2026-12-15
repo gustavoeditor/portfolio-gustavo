@@ -22,7 +22,18 @@
  function choose(on){choice=on?'on':'off';try{win.localStorage.setItem(key,choice);}catch(_){}apply();}
  win.GustavoPerformance={enabled,set:choose,autoDetectSlow(){if(choice==='auto'&&!auto){auto=true;apply();}},get preference(){return choice;}};
  apply(false);
- doc.addEventListener('click',e=>{const button=e.target.closest?.('[data-performance-toggle]');if(button)choose(!enabled());});
+ doc.addEventListener('click',e=>{
+   const button=e.target.closest?.('[data-performance-toggle]');
+   if(!button)return;
+   const rect=button.getBoundingClientRect();
+   button.style.setProperty('--press-x',(e.clientX?e.clientX-rect.left:rect.width/2)+'px');
+   button.style.setProperty('--press-y',(e.clientY?e.clientY-rect.top:rect.height/2)+'px');
+   choose(!enabled());
+   button.classList.remove('is-switching');
+   void button.offsetWidth;
+   button.classList.add('is-switching');
+   button.addEventListener('animationend',()=>button.classList.remove('is-switching'),{once:true});
+ });
  doc.addEventListener('DOMContentLoaded',()=>apply(false),{once:true});
  win.addEventListener('storage',e=>{if(e.key!==key)return;choice=e.newValue==='on'||e.newValue==='off'?e.newValue:'auto';if(choice==='auto')auto=detect();apply();});
  mobile.addEventListener?.('change',()=>{if(choice==='auto'){auto=detect();apply();}});
