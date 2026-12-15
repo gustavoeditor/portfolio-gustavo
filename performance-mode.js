@@ -25,14 +25,14 @@
  doc.addEventListener('click',e=>{
    const button=e.target.closest?.('[data-performance-toggle]');
    if(!button)return;
-   const rect=button.getBoundingClientRect();
-   button.style.setProperty('--press-x',(e.clientX?e.clientX-rect.left:rect.width/2)+'px');
-   button.style.setProperty('--press-y',(e.clientY?e.clientY-rect.top:rect.height/2)+'px');
+   const rect=button.getBoundingClientRect?.()||{left:0,top:0,width:0,height:0};
+   button.style?.setProperty?.('--press-x',(e.clientX?e.clientX-rect.left:rect.width/2)+'px');
+   button.style?.setProperty?.('--press-y',(e.clientY?e.clientY-rect.top:rect.height/2)+'px');
    choose(!enabled());
-   button.classList.remove('is-switching');
+   button.classList?.remove?.('is-switching');
    void button.offsetWidth;
-   button.classList.add('is-switching');
-   button.addEventListener('animationend',()=>button.classList.remove('is-switching'),{once:true});
+   button.classList?.add?.('is-switching');
+   button.addEventListener?.('animationend',()=>button.classList?.remove?.('is-switching'),{once:true});
  });
  doc.addEventListener('DOMContentLoaded',()=>apply(false),{once:true});
  win.addEventListener('storage',e=>{if(e.key!==key)return;choice=e.newValue==='on'||e.newValue==='off'?e.newValue:'auto';if(choice==='auto')auto=detect();apply();});
