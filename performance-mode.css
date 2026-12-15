@@ -27,7 +27,8 @@ html.performance-mode .modal-panel{padding:0!important;background:#161616!import
 
 /* YouTube-like tactile feedback for the performance control. */
 .performance-toggle{position:relative;isolation:isolate;overflow:hidden;transition:background-color .24s ease,border-color .24s ease,color .24s ease,transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .24s ease}
-.performance-toggle::after{content:"";position:absolute;left:var(--press-x,50%);top:var(--press-y,50%);width:12px;height:12px;border-radius:50%;background:currentColor;opacity:0;transform:translate(-50%,-50%) scale(0);pointer-events:none;z-index:-1}
+.performance-toggle::after{content:"";position:absolute;left:var(--press-x,50%);top:var(--press-y,50%);width:12px;height:12px;border-radius:50%;background:currentColor;opacity:0;transform:translate(-50%,-50%) scale(0);pointer-events:none;z-index:0}
+.performance-toggle>*{position:relative;z-index:1}
 .performance-toggle:active{transform:scale(.96)}
 .performance-toggle.is-switching{animation:performanceTap .34s cubic-bezier(.2,.8,.2,1)}
 .performance-toggle.is-switching::after{animation:performanceRipple .52s ease-out}
