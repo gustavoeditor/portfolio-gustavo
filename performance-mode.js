@@ -6,7 +6,9 @@
  try{const stored=win.localStorage.getItem(key);if(stored==='on'||stored==='off')choice=stored;}catch(_){}
  const mobile=win.matchMedia('(max-width:700px),(pointer:coarse)');
  function detect(){
-   return mobile.matches || Boolean(win.navigator.connection?.saveData) || win.matchMedia('(prefers-reduced-motion: reduce)').matches;
+   const nav=win.navigator,memory=nav.deviceMemory,cores=nav.hardwareConcurrency;
+   const weakDevice=(memory>0&&memory<=4)||(cores>0&&cores<=4);
+   return mobile.matches || weakDevice || Boolean(nav.connection?.saveData) || win.matchMedia('(prefers-reduced-motion: reduce)').matches;
  }
  if(choice==='auto')auto=detect();
  const enabled=()=>choice==='on'||choice==='auto'&&auto;

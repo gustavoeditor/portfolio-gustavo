@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script src="/performance-mode.js?v=4"></script>
-<script defer src="/performance-onboarding.js?v=1"></script>
+<script src="/performance-mode.js?v=5"></script>
 <script>
 /* Start every plain homepage visit at its hero, instead of a previously restored section.
    Explicit #anchors remain deep-linkable and navigation stays untouched. */
@@ -521,22 +520,11 @@ body{
 @media(max-width:700px){.hero-progress{left:15px;right:15px;bottom:10px}.hero-caption{bottom:34px}}
 
 /* PORTFÓLIO | acabamento: ranking, selo de qualidade e entrada em cascata. */
-.sort-note{display:inline-flex;align-items:center;gap:8px;margin-left:auto;margin-right:18px;padding:7px 12px;border:1px solid rgba(227,227,227,.22);border-radius:30px;background:rgba(195,195,195,.06);color:#dfdfdf;font:600 10px var(--font);letter-spacing:.08em;text-transform:uppercase}
-.sort-note i{font-style:normal;color:#dcdcdc;animation:statusPulse 3s infinite}
 .project-card.enter{animation:cardIn .85s var(--ease) both;animation-delay:calc(var(--i,0)*85ms)}
 @keyframes cardIn{from{opacity:0;transform:translateY(34px) scale(.97);filter:blur(6px)}}
 .thumb{position:relative}
 .thumb:before{content:"";position:absolute;inset:0;z-index:6;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(135deg,rgba(234,234,234,.85),rgba(192,192,192,.1) 40%,rgba(192,192,192,0) 60%,rgba(234,234,234,.55));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .45s}
 .thumb:hover:before,.thumb:focus-visible:before{opacity:1}
-.qc-chip{position:absolute;z-index:5;top:14px;right:14px;display:flex;align-items:baseline;gap:6px;padding:6px 10px 6px 9px;border-radius:30px;border:1px solid rgba(255,255,255,.22);background:rgba(18,18,18,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-family:var(--font);transition:transform .45s var(--ease),background .3s}
-.qc-chip b{font-size:12px;font-weight:700;letter-spacing:-.02em}
-.qc-chip small{font-size:8px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#dadada}
-.qc-chip[data-tier="flagship"]{border-color:rgba(241,241,241,.7);background:linear-gradient(135deg,rgba(207,207,207,.55),rgba(57,57,57,.7));box-shadow:0 0 24px rgba(210,210,210,.35)}
-.qc-chip[data-tier="flagship"] small{color:#fff}
-.qc-chip[data-tier="premium"]{border-color:rgba(227,227,227,.5)}
-.thumb:hover .qc-chip{transform:translateY(-2px)}
-.score-line{--s:0;display:block;position:relative;width:min(160px,70%);height:2px;margin-top:12px;border-radius:2px;background:rgba(235,235,235,.12);overflow:hidden}
-.score-line:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#9f9f9f,#ececec);transform-origin:left;transform:scaleX(calc(var(--s)/100));transition:transform 1.2s var(--ease)}
 .project-card .project-body h4{transition:color .3s}
 .project-card:hover .project-body h4{color:#f1f1f1}
 .project-card .right-arrow{transition:transform .45s var(--ease),color .3s}
@@ -546,7 +534,6 @@ body{
 .btn-more{position:relative;overflow:hidden;border-radius:30px;padding:16px 34px}
 .btn-more:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(239,239,239,.18) 50%,transparent 70%);transform:translateX(-100%);transition:transform .9s var(--ease)}
 .btn-more:hover:after{transform:translateX(100%)}
-@media(max-width:700px){.sort-note{display:none}.qc-chip{top:10px;right:10px;padding:5px 8px}.qc-chip small{display:none}}
 @media(prefers-reduced-motion:reduce){.project-card.enter{animation:none}}
 /* Hero card: real image stays above the offline placeholder. */
 .hero-side .tile img[data-cover-source]{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:cover}
@@ -674,7 +661,7 @@ html.lite .project-card.enter{animation:none}
 <!-- seo-videos:end -->
 <link rel="stylesheet" href="/site-palette.css?v=3">
 <link rel="stylesheet" href="/glass-surfaces.css?v=8">
-<link rel="stylesheet" href="/performance-mode.css?v=4">
+<link rel="stylesheet" href="/performance-mode.css?v=5">
 <link rel="stylesheet" href="/page-morph.css?v=4">
 <script src="/page-morph.js?v=4"></script>
 <style id="shared-navbar-position">
@@ -685,7 +672,7 @@ html body #nav-shell.nav-shell.scrolled{top:8px!important}
 </style>
 <style>
 /* The card provides the glass for the whole tile, including its opaque poster. */
-.wave-home #portfolio-grid :is(.thumb,.preview-label,.qc-chip){
+.wave-home #portfolio-grid :is(.thumb,.preview-label){
   -webkit-backdrop-filter:none!important;
   backdrop-filter:none!important;
 }
@@ -766,7 +753,7 @@ body.wave-home .nav-shell.scrolled {
     <button type="button" class="feature feature-sm reveal delay2" data-open="2" aria-label="Assistir projeto em destaque"><div class="feature-bg"></div><img loading="lazy" alt=""><span class="feature-num">03 / FEATURED</span><span class="feature-label">CS2 / EDIT</span><div class="feature-content"><div><small>OPENING / KEYDROP</small><h3>ABERTURA<br>KEYDROP TREINO</h3></div><span class="go-icon" aria-hidden="true">↗</span></div></button>
    </div>
   </div>
-  <div id="galeria" class="work-index reveal"><h3>Arquivo criativo <span aria-hidden="true">↗</span></h3><span class="sort-note"><i aria-hidden="true">◆</i> Ordenado por controle de qualidade</span><span id="results-count" aria-live="polite">16 projetos no catálogo</span></div>
+  <div id="galeria" class="work-index reveal"><h3>Arquivo criativo <span aria-hidden="true">↗</span></h3><span id="results-count" aria-live="polite">16 projetos no catálogo</span></div>
   <div class="filters reveal" role="group" aria-label="Filtrar projetos"><button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Todos <span>(16)</span></button><button type="button" class="filter-btn" data-filter="cinematics" aria-pressed="false">Cinematics</button><button type="button" class="filter-btn" data-filter="cs2" aria-pressed="false">CS2 / Edits</button><button type="button" class="filter-btn" data-filter="motion" aria-pressed="false">Motion Design</button><button type="button" class="filter-btn" data-filter="youtube" aria-pressed="false">YouTube</button></div>
   <div class="portfolio-grid" id="portfolio-grid" aria-live="off"></div><div class="more-row"><button type="button" class="btn-more" id="load-more" hidden>Explorar mais projetos ↓</button></div>
  </div>
@@ -800,7 +787,7 @@ body.wave-home .nav-shell.scrolled {
 </main>
 <footer class="footer"><div class="container"><div class="footer-row"><a class="logo" href="#inicio"><span class="logo-text">GUSTAVO<small>VISUAL STUDIO®</small></span></a><span class="footer-center">DESIGN É INTENÇÃO. MOVIMENTO É LINGUAGEM.</span><div class="socials"><a href="https://www.instagram.com/gustaeditor0812/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://github.com/gustavoeditor/portfolio-gustavo" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="#inicio">Voltar ao topo ↑</a></div></div><div class="footnote"><span>© 2026 GUSTAVO · EDITOR DE VÍDEO FREELANCER: YOUTUBE, MOTION DESIGN E CINEMATICS</span><span>EXPERIENCE LAB 04 / VERSÃO OFICIAL · <a href="/loja.html">LOJA</a> · <a href="/privacidade.html" style="text-decoration:underline;text-underline-offset:4px">PRIVACIDADE</a></span></div></div></footer>
 </div>
-<div class="modal" id="video-modal" role="dialog" aria-modal="true" aria-hidden="true" inert aria-label="Reprodutor de projeto"><div class="modal-panel"><div class="modal-top"><div class="titles"><b id="modal-title">Projeto</b><small id="modal-category">CINEMATIC</small></div><div class="modal-actions" role="group" aria-label="Navegar entre vídeos"><button id="modal-prev" class="modal-skip" type="button" aria-label="Vídeo anterior" title="Vídeo anterior"><span aria-hidden="true">←</span><span class="skip-text">Anterior</span></button><button id="modal-next" class="modal-skip modal-skip-next" type="button" aria-label="Próximo vídeo" title="Próximo vídeo"><span class="skip-text">Próximo</span><span aria-hidden="true">→</span></button><button class="modal-close" type="button" id="modal-close" aria-label="Fechar vídeo">×</button></div></div><video id="modal-player" controls playsinline preload="none"></video><div class="modal-foot"><span id="modal-desc">Projeto do portfólio.</span><a id="modal-source" target="_blank" rel="noopener noreferrer" href="https://portfolio-gustavo-chi.vercel.app/">Abrir original ↗</a></div></div></div>
+<div class="modal" id="video-modal" role="dialog" aria-modal="true" aria-hidden="true" inert aria-label="Reprodutor de projeto"><div class="modal-panel"><div class="modal-top"><div class="titles"><b id="modal-title">Projeto</b><small id="modal-category">CINEMATIC</small></div><div class="modal-actions" role="group" aria-label="Navegar entre vídeos"><button id="modal-prev" class="modal-skip" type="button" aria-label="Vídeo anterior" title="Vídeo anterior"><span aria-hidden="true">←</span><span class="skip-text">Anterior</span></button><button id="modal-next" class="modal-skip modal-skip-next" type="button" aria-label="Próximo vídeo" title="Próximo vídeo"><span class="skip-text">Próximo</span><span aria-hidden="true">→</span></button><button class="modal-close" type="button" id="modal-close" aria-label="Fechar vídeo">×</button></div></div><video id="modal-player" controls playsinline preload="none"></video><div class="modal-foot"><span id="modal-desc">Projeto do portfólio.</span></div></div></div>
 
 <!-- Orçamento flutuante restaurado: reutiliza o formulário e o envio pelo WhatsApp já validados. -->
 <button id="quote-floating-trigger" class="quote-float" type="button" data-open-quote aria-haspopup="dialog" aria-controls="quick-quote-dialog" aria-label="Abrir formulário de orçamento de edição">
@@ -966,10 +953,10 @@ function paintFeatured(){
   const data=projects[i];
   if(!data){btn.hidden=true;return;}
   btn.hidden=false;btn.dataset.open=String(i);btn.setAttribute('aria-label','Assistir '+data[0]);
-  const q=qualityOf.get(data),tier=q&&Q.tier(q.overall),[l1,l2]=splitTitle(data[0]);
-  btn.querySelector('.feature-num').textContent=String(i+1).padStart(2,'0')+' / '+(tier?tier.label.toUpperCase():'FEATURED');
+  const [l1,l2]=splitTitle(data[0]);
+  btn.querySelector('.feature-num').textContent=String(i+1).padStart(2,'0')+' / FEATURED';
   btn.querySelector('.feature-label').textContent=labels[data[1]];
-  btn.querySelector('.feature-content small').textContent=q?'QUALITY SCORE '+q.overall+' / 100':'SELECTED WORK';
+  btn.querySelector('.feature-content small').textContent='SELECTED WORK';
   btn.querySelector('h3').innerHTML=escapeHTML(l1.toUpperCase())+(l2?'<br>'+escapeHTML(l2.toUpperCase()):'');
   if(btn.dataset.slug===data[2])return;
   btn.dataset.slug=data[2];
@@ -1004,7 +991,7 @@ function observeProjectCards(){
 document.addEventListener('gustavo:performance',()=>{if(isLite()){cardObserver?.disconnect();grid.querySelectorAll('.project-card').forEach(el=>{revealedProjects.add(el.dataset.revealKey);el.classList.remove('reveal-pending','reveal-in');});stopPreview();}else observeProjectCards();});
 function filtered(){return projects.map((data,index)=>({data,index})).filter(({data})=>filter==='all'||data[1]===filter)}
 function stopPreview(){clearTimeout(previewTimer);if(!previewTarget)return;const vid=previewTarget.querySelector('video');if(vid){vid.pause();vid.removeAttribute('src');vid.load();vid.remove()}previewTarget=null}
-function paint(){stopPreview();const catalogTotal=document.getElementById('catalog-total');if(catalogTotal)catalogTotal.textContent=String(projects.length);document.querySelector('[data-filter="all"] span').textContent='('+projects.length+')';const matches=filtered();const shown=matches.slice(0,limit);const fresh=paintedKey!==filter+'|'+projects.length?0:paintedCount;paintedKey=filter+'|'+projects.length;paintedCount=shown.length;grid.innerHTML=shown.map(({data,index},n)=>{const [title,category,slug,desc]=data;const q=qualityOf.get(data),tier=q&&Q.tier(q.overall);return `<article class="project-card" data-reveal-key="${escapeHTML(projectVideo(data))}"><button type="button" class="thumb" data-open="${index}" data-preview="${index}" style="--card-accent:${colors[category]}" aria-label="Assistir ${escapeHTML(title)}"><div class="pattern" aria-hidden="true">G / ${String(index+1).padStart(2,'0')}</div><img loading="lazy" decoding="async" src="${escapeHTML(coverOf(data))}" data-cover-id="${escapeHTML(slug)}" ${data[5]?'data-managed-poster="1"':''} alt="Capa do projeto ${escapeHTML(title)}"><span class="preview-label">#${String(index+1).padStart(2,'0')} / ${escapeHTML(labels[category])}</span>${tier?`<span class="qc-chip" data-tier="${tier.id}" title="Controle de qualidade: ${tier.label}"><b>${q.overall}</b><small>${tier.label}</small></span>`:''}<span class="play-disc" aria-hidden="true">▶</span></button><div class="project-body"><div><span class="project-cat">${escapeHTML(labels[category])}</span><h4>${escapeHTML(title)}</h4><p>${escapeHTML(desc)}</p>${q?`<span class="score-line" style="--s:${q.overall}" title="Nota ${q.overall}/100"></span>`:''}</div><span class="right-arrow" aria-hidden="true">↗</span></div></article>`}).join('');if(!matches.length){grid.innerHTML='<p class="empty-state">Nenhum projeto nesta categoria.</p>'}more.hidden=shown.length>=matches.length;document.getElementById('results-count').textContent=`${shown.length} de ${matches.length} projetos`;initializeCovers(grid);observeProjectCards();}
+function paint(){stopPreview();const catalogTotal=document.getElementById('catalog-total');if(catalogTotal)catalogTotal.textContent=String(projects.length);document.querySelector('[data-filter="all"] span').textContent='('+projects.length+')';const matches=filtered();const shown=matches.slice(0,limit);const fresh=paintedKey!==filter+'|'+projects.length?0:paintedCount;paintedKey=filter+'|'+projects.length;paintedCount=shown.length;grid.innerHTML=shown.map(({data,index},n)=>{const [title,category,slug,desc]=data;return `<article class="project-card" data-reveal-key="${escapeHTML(projectVideo(data))}"><button type="button" class="thumb" data-open="${index}" data-preview="${index}" style="--card-accent:${colors[category]}" aria-label="Assistir ${escapeHTML(title)}"><div class="pattern" aria-hidden="true">G / ${String(index+1).padStart(2,'0')}</div><img loading="lazy" decoding="async" src="${escapeHTML(coverOf(data))}" data-cover-id="${escapeHTML(slug)}" ${data[5]?'data-managed-poster="1"':''} alt="Capa do projeto ${escapeHTML(title)}"><span class="preview-label">#${String(index+1).padStart(2,'0')} / ${escapeHTML(labels[category])}</span><span class="play-disc" aria-hidden="true">▶</span></button><div class="project-body"><div><span class="project-cat">${escapeHTML(labels[category])}</span><h4>${escapeHTML(title)}</h4><p>${escapeHTML(desc)}</p></div><span class="right-arrow" aria-hidden="true">↗</span></div></article>`}).join('');if(!matches.length){grid.innerHTML='<p class="empty-state">Nenhum projeto nesta categoria.</p>'}more.hidden=shown.length>=matches.length;document.getElementById('results-count').textContent=`${shown.length} de ${matches.length} projetos`;initializeCovers(grid);observeProjectCards();}
 // Only use public project metadata returned by our own endpoint. Never expose admin state or credentials.
 (async()=>{try{const response=await fetch('/api/managed-projects',{cache:'no-store'});if(!response.ok)return;
  const result=await response.json();if(!Array.isArray(result.projects))return;
@@ -1069,8 +1056,7 @@ const heroCarousel=(()=>{
  const paused=new Set();
  const loadImage=src=>new Promise(resolve=>{const img=new Image();img.decoding='async';img.onload=()=>Promise.resolve(img.decode&&img.decode()).catch(()=>{}).then(()=>resolve(img));img.onerror=()=>resolve(null);img.src=src;});
  function setCaption(data,index,animate){
-  const q=qualityOf.get(data),tier=q&&Q.tier(q.overall);
-  kicker.textContent='SELECTED PROJECT / '+String(index+1).padStart(2,'0')+(tier?' · '+tier.label.toUpperCase()+' '+q.overall:'');
+  kicker.textContent='SELECTED PROJECT / '+String(index+1).padStart(2,'0');
   play.dataset.open=String(projects.indexOf(data));play.setAttribute('aria-label','Assistir '+data[0]);
   const lines=document.createElement('span');lines.className='hero-card-lines';
   for(const text of splitTitle(data[0]).filter(Boolean)){const mask=document.createElement('span'),inner=document.createElement('span');mask.className='mask';inner.textContent=text.toUpperCase();mask.append(inner);lines.append(mask);}
@@ -1214,7 +1200,7 @@ function previewSource(data){
 function openProject(index){const data=projects[index];if(!data)return;stopPreview();activeProjectIndex=index;restoreFocus=document.activeElement;
  const videoSrc=projectVideo(data),local=videoSrc.startsWith(ROOT+'videos/')&&videoSrc.endsWith('.mp4'),file=local?videoSrc.slice((ROOT+'videos/').length):'';
  document.getElementById('modal-title').textContent=data[0];document.getElementById('modal-category').textContent=labels[data[1]];
- document.getElementById('modal-desc').textContent=data[3];document.getElementById('modal-source').href=videoSrc;
+ document.getElementById('modal-desc').textContent=data[3]||'Projeto do portfólio · '+labels[data[1]];
  player.poster=coverOf(data);player.dataset.fallback='0';player.src=videoSrc;
  document.querySelector('.modal-panel').style.setProperty('--player-glass-poster','url('+JSON.stringify(player.poster)+')');
  if(window.GustavoPlayer){try{

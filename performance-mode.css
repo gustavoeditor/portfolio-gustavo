@@ -36,31 +36,13 @@ html.performance-mode .modal-panel{padding:0!important;background:#161616!import
 .performance-toggle.is-switching svg{transform:rotate(-12deg) scale(1.12)}
 @keyframes performanceTap{0%{transform:scale(1)}38%{transform:scale(.94)}100%{transform:scale(1)}}
 @keyframes performanceRipple{0%{opacity:.16;transform:translate(-50%,-50%) scale(0)}55%{opacity:.09}100%{opacity:0;transform:translate(-50%,-50%) scale(18)}}
-@keyframes performanceHint{0%,100%{box-shadow:0 0 0 0 #ffffff00}45%{box-shadow:0 0 0 5px #ffffff20,0 0 22px #ffffff24}}
-.performance-toggle.is-hint-target{animation:performanceHint 1.15s ease-in-out 2}
 html.performance-mode .performance-toggle{transition:background-color .24s ease,border-color .24s ease,color .24s ease,transform .18s ease,box-shadow .24s ease!important}
 html.performance-mode .performance-toggle.is-switching{animation:performanceTap .34s cubic-bezier(.2,.8,.2,1)!important}
 html.performance-mode .performance-toggle.is-switching::after{animation:performanceRipple .52s ease-out!important}
-html.performance-mode .performance-toggle.is-hint-target{animation:performanceHint 1.15s ease-in-out 2!important}
 @media(prefers-reduced-motion:reduce){
  .performance-toggle,.performance-toggle svg{transition:none!important}
- .performance-toggle.is-switching,.performance-toggle.is-hint-target{animation:none!important}
+ .performance-toggle.is-switching{animation:none!important}
  .performance-toggle.is-switching::after{animation:none!important}
 }
 
 /* First-visit performance tip: compact, non-blocking and visually tied to the nav control. */
-.performance-tip{position:fixed;z-index:120;top:104px;right:max(22px,calc((100vw - 1440px)/2));width:min(340px,calc(100vw - 28px));padding:18px 18px 16px;border:1px solid #ffffff24;border-radius:12px;background:rgba(20,20,20,.94);color:#f4f4f4;box-shadow:0 18px 55px #0009;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);opacity:0;transform:translateY(-9px) scale(.98);transition:opacity .28s ease,transform .36s cubic-bezier(.19,1,.22,1)}
-.performance-tip.is-visible{opacity:1;transform:translateY(0) scale(1)}
-.performance-tip[hidden]{display:none}
-.performance-tip-head{display:flex;align-items:center;gap:9px;margin:0 28px 9px 0;font:700 12px var(--font);letter-spacing:.08em;text-transform:uppercase;color:#dedede}
-.performance-tip-head svg{width:17px;height:17px;flex:none;color:#fff}
-.performance-tip p{margin:0 0 14px;color:#bcbcbc;font:400 12px/1.65 var(--font-body)}
-.performance-tip-actions{display:flex;align-items:center;gap:9px}
-.performance-tip-action{border:1px solid #eee;background:#ededed;color:#111;border-radius:6px;padding:9px 12px;font:700 11px var(--font);cursor:pointer;transition:transform .2s ease,background .2s ease}
-.performance-tip-action:hover{background:#fff;transform:translateY(-1px)}
-.performance-tip-dismiss{border:0;background:transparent;color:#a9a9a9;padding:8px;font:600 11px var(--font);cursor:pointer}
-.performance-tip-close{position:absolute;right:10px;top:9px;width:28px;height:28px;border:0;border-radius:50%;background:#ffffff0b;color:#aaa;font-size:17px;cursor:pointer}
-.performance-tip-close:hover{background:#ffffff18;color:#fff}
-html.performance-mode .performance-tip{transition:opacity .28s ease,transform .36s cubic-bezier(.19,1,.22,1)!important}
-@media(max-width:700px){.performance-tip{top:94px;right:12px}.performance-tip p{font-size:11px}}
-@media(prefers-reduced-motion:reduce){.performance-tip{transition:none!important;transform:none}.performance-tip.is-visible{transform:none}}
