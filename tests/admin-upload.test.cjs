@@ -331,14 +331,16 @@ test('only valid visual AI scores are considered automatic ranking, with manual 
  assert.equal(bad.body.qualityScore,null);assert.equal(bad.body.rankingMode,'unrated');assert.equal(bad.body.position,17);
 });
 
-test('home portfolio ranks by quality, fills featured slots and rotates the hero',()=>{
+test('home portfolio ranks by quality, fills featured slots and plays the best work in the hero',()=>{
  const page=fs.readFileSync(path.join(root,'index.html'),'utf8');
  const admin=fs.readFileSync(path.join(root,'api/admin-panel.js'),'utf8');
  const encoded=/^const PANEL_HTML = (".*");$/m.exec(admin);
  const html=JSON.parse(encoded[1]);
  assert.match(page,/GustavoPortfolioOrder\.rank\(/);
  assert.match(page,/btn\.dataset\.open=String\(i\)/);
- assert.match(page,/const DURATION=5000/);
+ // The hero reel always shows the #1 of the ranking once the uploaded catalog is known.
+ assert.match(page,/function refresh\(\)\{if\(ready&&projects\[0\]\)show\(projects\[0\]\);\}/);
+ assert.match(page,/document\.dispatchEvent\(new CustomEvent\('gustavo:catalog'\)\)/);
  assert.match(page,/quality-control\.js\?v=1[\s\S]*portfolio-quality\.js\?v=1[\s\S]*portfolio-order\.js\?v=2/);
  assert.match(html,/id="auto-ranking-mode"/);
  assert.match(html,/id="auto-ranking-status"/);

@@ -67,6 +67,13 @@ async function run(){
    }
    assert.equal(errors.length,0,width+'px page errors: '+errors.join('; '));
    if(width===390||width===1440){
+    // On phones the floating buttons step aside while the hero buttons are on screen.
+    // The homepage returns to its hero when loading ends, so keep scrolling until the button is really on top.
+    await page.waitForFunction(()=>{
+     document.getElementById('trabalhos').scrollIntoView({behavior:'instant'});
+     const b=document.getElementById('quote-floating-trigger').getBoundingClientRect();
+     return !document.body.classList.contains('reel-cta-visible')&&document.elementFromPoint(b.left+b.width/2,b.top+b.height/2)?.closest('#quote-floating-trigger');
+    },null,{timeout:6000,polling:150});
     await page.locator('#quote-floating-trigger').click();
     await page.waitForFunction(()=>document.querySelector('#quick-quote-dialog')?.open===true,{timeout:3000});
     const ready=await page.evaluate(()=>({

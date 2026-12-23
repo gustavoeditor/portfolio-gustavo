@@ -1,35 +1,4 @@
-/* Cross-document view transitions preserve real URLs, history and SEO. */
-@view-transition{navigation:auto}
-html:not(.performance-mode) :is(.wave-home,.storefront) .nav-shell{view-transition-name:shared-nav}
-html:not(.performance-mode) :is(.wave-home,.storefront) .nav-shell .logo{view-transition-name:shared-logo}
-html:not(.performance-mode) :is(.wave-home,.storefront) .nav-shell .nav-links{view-transition-name:shared-links}
-html:not(.performance-mode) :is(.wave-home,.storefront) .nav-shell .performance-toggle{view-transition-name:shared-performance}
-html:not(.performance-mode) :is(.wave-home,.storefront) .nav-shell .nav-pack{view-transition-name:shared-switch}
-html:not(.performance-mode) :is(.wave-home,.storefront) .nav-shell .nav-btn{view-transition-name:shared-nav-action}
-html:not(.performance-mode) :is(.wave-home,.storefront) #hero-title{view-transition-name:shared-title}
-html:not(.performance-mode) :is(.wave-home .hero-description,.storefront .hero-sub){view-transition-name:shared-copy}
-html:not(.performance-mode) :is(.wave-home .hero-side,.storefront .purchase){view-transition-name:shared-panel}
-html:not(.performance-mode) :is(.wave-home .hero-eyebrow,.storefront .product-category){view-transition-name:shared-eyebrow}
-html:not(.performance-mode) :is(.wave-home .hero .btn-primary,.storefront .order-buy){view-transition-name:shared-action}
-::view-transition-group(*){animation-duration:620ms;animation-timing-function:cubic-bezier(.22,1,.25,1)}
-::view-transition-group(root){animation-duration:620ms}
-::view-transition-old(root){animation:pageMorphOut 620ms both ease-in-out;mix-blend-mode:normal}
-::view-transition-new(root){animation:pageMorphIn 620ms both ease-in-out;mix-blend-mode:normal}
-/* Hold the old background behind the incoming snapshot: true crossfade, no black dip. */
-@keyframes pageMorphOut{0%,100%{opacity:1;transform:none}}
-@keyframes pageMorphIn{from{opacity:0;transform:none}to{opacity:1;transform:none}}
-::view-transition-old(shared-title),::view-transition-old(shared-copy),::view-transition-old(shared-panel),::view-transition-old(shared-eyebrow),::view-transition-old(shared-action),::view-transition-old(shared-links),::view-transition-old(shared-switch),::view-transition-old(shared-nav-action){animation:pieceOut 620ms both ease-in-out;mix-blend-mode:normal}
-::view-transition-new(shared-title),::view-transition-new(shared-copy),::view-transition-new(shared-panel),::view-transition-new(shared-eyebrow),::view-transition-new(shared-action),::view-transition-new(shared-links),::view-transition-new(shared-switch),::view-transition-new(shared-nav-action){animation:pieceIn 620ms both ease-in-out;mix-blend-mode:normal}
-::view-transition-old(shared-title),::view-transition-new(shared-title){height:100%;width:100%;object-fit:contain;object-position:left center}
-::view-transition-old(shared-panel),::view-transition-new(shared-panel){height:100%;width:100%;object-fit:contain}
-::view-transition-group(root){z-index:0}
-::view-transition-group(shared-title),::view-transition-group(shared-copy),::view-transition-group(shared-panel),::view-transition-group(shared-eyebrow),::view-transition-group(shared-action){z-index:2}
-::view-transition-group(shared-nav){z-index:20}
-::view-transition-group(shared-logo),::view-transition-group(shared-links),::view-transition-group(shared-performance),::view-transition-group(shared-switch),::view-transition-group(shared-nav-action){z-index:21}
-@keyframes pieceOut{0%{opacity:1}46%,100%{opacity:0}}
-@keyframes pieceIn{0%,42%{opacity:0}100%{opacity:1}}
-html.performance-mode::view-transition-group(*),html.performance-mode::view-transition-old(*),html.performance-mode::view-transition-new(*){animation:none!important}
-@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+/* Page changes use the pixel transition (pixel-transition.css); no cross-document view transitions. */
 
 /* Freeze decorative motion during compositor-only morph, without changing the saved mode. */
 html.page-morph-active :is(.hero-title .line>span,.ticker-track,.live,.hero-glint,.hero-dot i){animation-play-state:paused!important}
@@ -60,8 +29,4 @@ html body :is(.home-pattern-waves,.glass-stage) canvas{
 }
 html body :is(.home-pattern-waves,.glass-stage).is-rendered canvas{opacity:1}
 html body .glass-stage canvas{position:relative;z-index:2}
-html.morph-arrived .wave-home .hero-title .line>span{
- animation:none!important;opacity:1!important;transform:none!important;
-}
-html.morph-arrived .wave-home .hero .reveal{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){html body :is(.home-pattern-waves,.glass-stage) canvas,html body :is(.home-pattern-waves,.glass-stage)::before{transition:none!important}}

@@ -1,0 +1,12 @@
+/* Pixel-grid transition layer (see pixel-transition.js). */
+.px-layer{position:fixed;z-index:2147483000;pointer-events:auto;display:block;contain:strict}
+.px-layer.px-local{z-index:40}
+/* Covered from the first paint when arriving from another page. A CSS timer
+   clears it on its own if the script never runs. */
+html.px-arriving::after{content:"";position:fixed;inset:0;z-index:2147483001;background:#0e0f11;animation:pxSafety 0s linear 2.4s forwards}
+@keyframes pxSafety{to{visibility:hidden}}
+html.px-active{cursor:progress}
+/* Player reveal: the window appears through a crisp per-cell mask. */
+.px-masking{-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;image-rendering:pixelated;transform:none!important;transition:none!important}
+.px-masking>*{image-rendering:auto}
+.px-glow{position:fixed;z-index:450;pointer-events:none;display:block}

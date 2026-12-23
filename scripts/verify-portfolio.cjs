@@ -107,11 +107,10 @@ for(const slug of original)assert.ok(html.includes("'"+slug+"'"),'Projeto ausent
 const config=JSON.parse(read('vercel.json'));
 assert.ok(config.headers.find(x=>x.source==='/(.*)')?.headers?.some(x=>x.key==='X-Content-Type-Options'&&x.value==='nosniff'));
 
-// Keep the original HD cover available to the first render without inlining it.
-const tileCover='/capas-hd/butterfly-gamma-dark.webp';
-assert.match(html,/<div class="tile"[^>]*>\s*<img\b(?=[^>]*\bsrc="\/capas-hd\/butterfly-gamma-dark\.webp")(?=[^>]*\bdata-cover-id="butterfly-gamma-dark")(?=[^>]*\bloading="eager")[^>]*>/,'Destaque Butterfly precisa carregar a capa HD oficial já no HTML');
-assert.ok(html.includes('.hero-side .tile img[data-cover-source]{position:relative;z-index:1;'),'A capa real precisa aparecer acima da arte de reserva');
-assert.ok(html.includes('.hero-side .tile .offline-art{z-index:0}'),'Arte de reserva deve ficar atrás da capa');
+// The reel hero paints its HD poster on the first render, before any video bytes load.
+const tileCover='/capas-hd/up-afe5e3e241a9.webp';
+assert.match(html,/<img class="reel-poster"(?=[^>]*\bsrc="\/capas-hd\/up-afe5e3e241a9\.webp")(?=[^>]*\bfetchpriority="high")[^>]*>/,'O topo precisa pintar a capa HD do melhor vídeo já no HTML');
+assert.match(html,/<video class="reel-video"(?=[^>]*\bmuted\b)(?=[^>]*\bplaysinline\b)(?=[^>]*\bpreload="none")[^>]*>/,'O vídeo do topo deve ser mudo, inline e sem pré-carregar antes do catálogo');
 // Read and decode every bundled WebP, not just verify that the filenames exist.
 async function validateCoverDecoding(){
  const sharp=require('sharp');
@@ -167,7 +166,7 @@ assert.ok(playerCSS.includes('[data-ui-visible="false"][data-pointer-inside="tru
 
 
 /* SENTINEL: avoid accidental removal of monitoring or its access controls. */
-for(const item of ['/sentinel-client.js?v=2','/api/managed-projects','id="quote-floating-trigger"'])
+for(const item of ['/sentinel-client.js?v=3','/api/managed-projects','id="quote-floating-trigger"'])
  assert.ok(html.includes(item),'Site regression: '+item);
 const sentinelClient=read('sentinel-client.js');
 new Function(sentinelClient);

@@ -1,0 +1,72 @@
+/* Full-screen reel hero: the best-ranked work plays behind the title. */
+body .hero.hero-reel{position:relative;display:flex;align-items:flex-end;min-height:100vh;min-height:100svh;padding:0;overflow:hidden;background:#0b0b0c;isolation:isolate}
+body .hero.hero-reel::before{content:none}
+body .hero.hero-reel::after{z-index:1;height:180px;background:linear-gradient(180deg,transparent,var(--bg,#0b0b0b))}
+
+.reel-media{position:absolute;inset:10px;z-index:0;overflow:hidden;border-radius:22px;background:#111214;
+ transform:scale(calc(1 - var(--reel-scroll,0) * .05));opacity:calc(1 - var(--reel-scroll,0) * .55);transform-origin:50% 0;will-change:transform,opacity}
+.reel-poster,.reel-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.reel-poster{transform:scale(1.04);animation:reelPoster 1.6s cubic-bezier(.19,1,.22,1) both}
+.reel-video{opacity:0;transition:opacity .9s ease}
+.hero-reel.reel-live .reel-video{opacity:1}
+.reel-shade{position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(90deg,rgba(8,8,9,.86) 0%,rgba(8,8,9,.5) 38%,rgba(8,8,9,.08) 68%,transparent 100%),
+ linear-gradient(0deg,rgba(8,8,9,.88) 0%,rgba(8,8,9,.2) 42%,transparent 62%),
+ linear-gradient(180deg,rgba(8,8,9,.55) 0%,transparent 22%)}
+@keyframes reelPoster{from{transform:scale(1.14);filter:brightness(.4)}to{transform:scale(1.04);filter:none}}
+
+.reel-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:48px;padding:150px 0 clamp(64px,9vh,104px)}
+.hero-reel .hero-eyebrow{margin-bottom:28px}
+.hero-reel .hero-title{font-size:clamp(54px,7vw,118px);margin-bottom:26px}
+/* The old glow is clipped by each line's mask into a visible box over the video. */
+.hero-reel .hero-title .purple-text{text-shadow:none}
+.hero-reel .hero-description{max-width:430px;color:#d0d0d0}
+.hero-reel .hero-actions{margin-top:30px}
+.reel-watch{display:inline-flex;align-items:center;gap:11px;border:0;cursor:pointer;font:inherit}
+.reel-watch-icon{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#111;color:#fff;font-size:9px;padding-left:2px}
+
+/* Staggered entrance for everything that is not a title line. */
+.hero-reel :is(.hero-eyebrow,.hero-description,.hero-actions,.reel-now){animation:reelRise .9s cubic-bezier(.19,1,.22,1) both}
+.hero-reel .hero-eyebrow{animation-delay:.05s}
+.hero-reel .hero-description{animation-delay:.42s}
+.hero-reel .hero-actions{animation-delay:.52s}
+.hero-reel .reel-now{animation-delay:.7s}
+@keyframes reelRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+.reel-now{position:relative;width:min(320px,100%);padding:16px 18px 18px;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:rgba(14,15,17,.52);
+ -webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);color:#f1f1f1}
+.reel-now small{display:block;margin-bottom:9px;color:#a9a9a9;font-size:9px;font-weight:700;letter-spacing:.18em}
+.reel-now strong{display:block;padding-right:44px;font-size:16px;line-height:1.25;letter-spacing:-.02em}
+.reel-now span{display:block;margin-top:5px;color:#9d9d9d;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.reel-track{height:2px;margin-top:15px;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden}
+.reel-track i{display:block;height:100%;background:#f1f1f1;transform:scaleX(0);transform-origin:left;transition:transform .25s linear}
+.reel-toggle{position:absolute;top:14px;right:14px;display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(255,255,255,.2);border-radius:50%;background:rgba(255,255,255,.06);color:#fff;font-size:10px;cursor:pointer;transition:background .2s,transform .2s}
+.reel-toggle:hover{background:rgba(255,255,255,.16)}
+.reel-toggle:focus-visible,.reel-watch:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.hero-reel.reel-paused .reel-track i{transition:none}
+
+.hero-reel .hero-scroll{z-index:3;bottom:26px;color:#a4a4a4;text-decoration:none}
+
+html.lite .reel-media{will-change:auto;transform:none;opacity:1}
+html.lite .reel-now{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(14,15,17,.86)}
+
+@media(max-width:1100px){.reel-grid{gap:30px}.hero-reel .hero-title{font-size:clamp(50px,7.4vw,84px)}}
+@media(max-width:760px){
+ body .hero.hero-reel{min-height:0}
+ /* Phones: the reel takes the top of the screen (less crop of the 16:9 frame) and fades into the copy. */
+ .reel-media{inset:6px 6px auto;height:min(64svh,560px);border-radius:16px}
+ .reel-shade{background:linear-gradient(0deg,#0b0b0c 0%,rgba(11,11,12,.7) 22%,rgba(11,11,12,.1) 55%,rgba(11,11,12,.45) 100%)}
+ .reel-grid{grid-template-columns:1fr;gap:22px;padding:min(40svh,350px) 0 34px}
+ body.reel-cta-visible :is(#quote-floating-trigger,.ambience-dock){opacity:0!important;pointer-events:none!important;transition:opacity .25s ease!important}
+ .hero-reel .hero-eyebrow{margin-bottom:18px}
+ .hero-reel .hero-title{font-size:clamp(40px,12.4vw,64px);margin-bottom:16px}
+ .hero-reel .hero-description{font-size:13px;line-height:1.7}
+ .hero-reel .hero-actions{margin-top:20px;flex-wrap:wrap;gap:16px}
+ .reel-now{width:100%;padding:13px 15px 15px}
+ .reel-now strong{font-size:14px}
+ .reel-toggle{width:44px;height:44px;top:8px;right:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ .reel-media{transform:none;opacity:1}
+ .reel-poster,.hero-reel :is(.hero-eyebrow,.hero-description,.hero-actions,.reel-now){animation:none}
+}

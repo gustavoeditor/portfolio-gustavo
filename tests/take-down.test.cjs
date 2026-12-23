@@ -38,7 +38,8 @@ test('public catalogue exposes the taken-down list and the homepage filters it e
  const page=fs.readFileSync(path.join(root,'index.html'),'utf8');
  assert.ok(page.includes(`projects.splice(0,projects.length,...allOriginals.filter(e=>!hidden.has(videoKey(e))));`),'galeria não filtra vídeos retirados');
  assert.ok(page.includes('||hidden.has(p.src))continue;'),'uploads retirados continuam aparecendo');
- assert.ok(page.includes('if(!projects.includes(current)&&pool.length){buildDots();pos=-1;go(0);return;}'),'carrossel não pula vídeo retirado');
+ // The hero reel only ever plays projects[0] of the already-filtered list.
+ assert.ok(page.includes('function refresh(){if(ready&&projects[0])show(projects[0]);}'),'topo pode mostrar vídeo retirado');
 });
 
 test('live sitemap drops videos taken off the site and includes new uploads',async()=>{

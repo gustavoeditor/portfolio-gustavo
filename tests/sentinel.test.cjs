@@ -154,10 +154,10 @@ test('Seven-day chart summaries use only aggregated counters from Redis',async()
 
 test('Private route, important UI and automatic monitor stay present',()=>{
  const html=readFileSync(path.join(root,'index.html'),'utf8');
- assert.match(html,/src="\/sentinel-client\.js\?v=2"/);
+ assert.match(html,/src="\/sentinel-client\.js\?v=3"/);
  assert.match(html,/id="quote-floating-trigger"/);
  assert.match(html,/GustavoPlayer\.mount/);
- assert.match(html,/<img src="\/capas-hd\/butterfly-gamma-dark\.webp" data-cover-id="butterfly-gamma-dark"/);
+ assert.match(html,/<img class="reel-poster" id="reel-poster" src="\/capas-hd\/up-afe5e3e241a9\.webp"/);
  assert.match(html,/\/ambience\.js\?v=2/);
  const js=readFileSync(path.join(root,'sentinel-client.js'),'utf8');
  assert.match(js,/cover_failure/);assert.match(js,/video_stall/);

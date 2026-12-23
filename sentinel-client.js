@@ -11,7 +11,7 @@
  const validComponents=new Set(['hero','feature','gallery','player','page','catalog','navigation','contact','pack','quote','video','work','sound']);
  const category=element=>{
   if(element?.closest?.('#video-modal,.vip-player'))return 'player';
-  if(element?.closest?.('.hero-side'))return 'hero';
+  if(element?.closest?.('.hero-reel'))return 'hero';
   if(element?.closest?.('.feature'))return 'feature';
   if(element?.closest?.('.thumb,.portfolio-grid,.project-card'))return 'gallery';
   if(element?.closest?.('#quick-quote-dialog,.quote,.contact'))return 'contact';

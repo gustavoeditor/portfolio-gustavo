@@ -1,0 +1,7 @@
+/* Press feedback and the click burst (see click-motion.js). */
+:is(button,.btn-primary,.nav-btn,.nav-pack,.link-line,.nav-links a,[data-filter],.project-card .thumb,.feature,.trust-card,.quote-float){transition-property:transform,background,color,border-color,box-shadow,opacity;transition-duration:.22s;transition-timing-function:cubic-bezier(.2,.9,.3,1.2)}
+:is(button,.btn-primary,.nav-btn,.nav-pack,.link-line,.nav-links a,[data-filter],.quote-float).is-pressed{transform:scale(.95)!important}
+:is(.project-card .thumb,.feature,.trust-card).is-pressed{transform:scale(.985)!important}
+.click-burst{position:fixed;z-index:2147482000;width:0;height:0;pointer-events:none}
+.click-burst i{position:absolute;left:0;top:0;display:block;border-radius:1px}
+@media(prefers-reduced-motion:reduce){:is(button,.btn-primary,.nav-btn,.nav-pack,.link-line,.nav-links a,[data-filter],.project-card .thumb,.feature,.trust-card,.quote-float).is-pressed{transform:none!important}}
