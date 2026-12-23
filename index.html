@@ -603,7 +603,7 @@ html.lite .project-card.enter{animation:none}
 <link rel="stylesheet" href="/glass-surfaces.css?v=8">
 <link rel="stylesheet" href="/performance-mode.css?v=5">
 <link rel="stylesheet" href="/pixel-transition.css?v=2">
-<script src="/pixel-transition.js?v=3"></script>
+<script src="/pixel-transition.js?v=4"></script>
 <link rel="stylesheet" href="/page-morph.css?v=5">
 <script src="/page-morph.js?v=5"></script>
 <style id="shared-navbar-position">
@@ -1128,8 +1128,20 @@ function openProject(index,opts={}){const data=projects[index];if(!data)return;s
  if(!opts.deferPlay){const play=player.play();if(play&&play.catch)play.catch(()=>{});}
 }
 player.addEventListener('error',()=>{if(modal.getAttribute('aria-hidden')!=='false'||player.dataset.fallback==='1')return;const last=player.currentSrc||player.src;if(last.startsWith(ROOT+'videos/')){player.dataset.fallback='1';player.src=FALLBACK+last.slice(ROOT.length);player.play().catch(()=>{})}});
+// Closing by the user plays the reveal backwards: the window dissolves into
+// the point it was opened from, then the backdrop fades out.
+let openOrigin=null,closing=false;
+function closeAnimated(){
+ if(closing||modal.getAttribute('aria-hidden')!=='false')return;
+ const panel=document.querySelector('.modal-panel');
+ if(!window.GustavoPixels?.enabled()){closeProject();return;}
+ closing=true;player.pause();
+ GustavoPixels.hideElement(panel,{origin:openOrigin,duration:480}).then(()=>{closing=false;closeProject();});
+}
 function closeProject(skipFocus=false){
  if(modal.getAttribute('aria-hidden')==='true')return;
+ // Drop the dissolve mask once the backdrop has faded, unless a new reveal started meanwhile.
+ {const panel=document.querySelector('.modal-panel'),token=panel?.dataset.pxRun;setTimeout(()=>{if(panel&&panel.dataset.pxRun===token)window.GustavoPixels?.clearMask(panel);},340);}
  modal.setAttribute('aria-hidden','true');modal.inert=true;
  document.body.classList.remove('modal-open');
  player.pause();player.removeAttribute('src');player.load();
@@ -1160,11 +1172,12 @@ previousProject.addEventListener('click',()=>moveProject(-1));
 nextProject.addEventListener('click',()=>moveProject(1));
 document.addEventListener('click',e=>{const button=e.target.closest('[data-open]');if(button){const n=Number(button.dataset.open);
   // The player window itself appears through a pixel mask, from the click point.
+  openOrigin=window.GustavoPixels?(GustavoPixels.pointOf(e)||GustavoPixels.centerOf(button)):null;
   if(window.GustavoPixels?.enabled()&&!document.body.classList.contains('modal-open')){
    openProject(n,{deferPlay:true});
-   GustavoPixels.revealElement(document.querySelector('.modal-panel'),{origin:GustavoPixels.pointOf(e)||GustavoPixels.centerOf(button)}).then(()=>{if(modal.getAttribute('aria-hidden')==='false'){const play=player.play();if(play&&play.catch)play.catch(()=>{});}});
+   GustavoPixels.revealElement(document.querySelector('.modal-panel'),{origin:openOrigin}).then(()=>{if(modal.getAttribute('aria-hidden')==='false'){const play=player.play();if(play&&play.catch)play.catch(()=>{});}});
   }else openProject(n);
-  return}if(e.target===modal)closeProject()});close.addEventListener('click',()=>closeProject());document.addEventListener('keydown',e=>{if(modal.getAttribute('aria-hidden')!=='false')return;if(e.key==='Escape'){e.preventDefault();closeProject()}if(e.key==='Tab'){
+  return}if(e.target===modal)closeAnimated()});close.addEventListener('click',()=>closeAnimated());document.addEventListener('keydown',e=>{if(modal.getAttribute('aria-hidden')!=='false')return;if(e.key==='Escape'){e.preventDefault();closeAnimated()}if(e.key==='Tab'){
  const focusables=[...modal.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),video[controls]')].filter(el=>el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden');
  if(!focusables.length)return;
  const first=focusables[0],last=focusables[focusables.length-1];

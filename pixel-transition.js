@@ -180,7 +180,7 @@
     tiny cells switch on from the click point, and a glowing front of small
     squares travels over the edge of what is being revealed. */
  let audio=null;
- function shimmer(duration){
+ function shimmer(duration,down=false){
   // A faint digital sparkle, synthesized: no audio file to download.
   try{
    audio=audio||new (win.AudioContext||win.webkitAudioContext)();
@@ -191,7 +191,9 @@
    const steps=9;
    for(let i=0;i<steps;i++){
     const at=t0+(duration/1000)*(i/steps)*.85,osc=audio.createOscillator(),g=audio.createGain();
-    osc.type=i%2?'triangle':'sine';osc.frequency.value=notes[(i*3)%notes.length]*(1+Math.random()*.01);
+    // Closing plays the same sparkle descending.
+    const k=down?steps-1-i:i;
+    osc.type=i%2?'triangle':'sine';osc.frequency.value=notes[(k*3)%notes.length]*(down?.84:1)*(1+Math.random()*.01);
     g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(.55-i*.04,at+.006);g.gain.exponentialRampToValueAtTime(.0008,at+.07);
     osc.connect(g);g.connect(out);osc.start(at);osc.stop(at+.08);
    }
@@ -199,16 +201,20 @@
    const len=Math.ceil(audio.sampleRate*duration/1000),buf=audio.createBuffer(1,len,audio.sampleRate),data=buf.getChannelData(0);
    for(let i=0;i<len;i++)data[i]=(Math.random()*2-1)*(1-i/len);
    const noise=audio.createBufferSource(),band=audio.createBiquadFilter(),ng=audio.createGain();
-   noise.buffer=buf;band.type='bandpass';band.Q.value=.9;band.frequency.setValueAtTime(2400,t0);band.frequency.exponentialRampToValueAtTime(6800,t0+duration/1000);
+   noise.buffer=buf;band.type='bandpass';band.Q.value=.9;band.frequency.setValueAtTime(down?6200:2400,t0);band.frequency.exponentialRampToValueAtTime(down?1800:6800,t0+duration/1000);
    ng.gain.setValueAtTime(.0001,t0);ng.gain.exponentialRampToValueAtTime(.12,t0+.05);ng.gain.exponentialRampToValueAtTime(.0001,t0+duration/1000);
    noise.connect(band);band.connect(ng);ng.connect(out);noise.start(t0);
   }catch(_){}
  }
 
- function revealElement(el,{origin,duration=560,sound=true}={}){
+ /* hide:true plays it backwards: the far cells switch off first and the
+    window collapses into the origin point, leaving the element masked out
+    until clearMask(). */
+ function revealElement(el,{origin,duration=560,sound=true,hide=false}={}){
   if(!el)return Promise.resolve();
   if(!enabled())return Promise.resolve();
-  el.classList.add('px-masking');
+  el.classList.add('px-masking');el.dataset.pxRun=String((Number(el.dataset.pxRun)||0)+1);
+  const token=el.dataset.pxRun;
   const box=el.getBoundingClientRect();
   const cell=box.width<720?9:12;
   const cols=Math.ceil(box.width/cell),rows=Math.ceil(box.height/cell);
@@ -216,6 +222,7 @@
   const mask=doc.createElement('canvas');mask.width=cols;mask.height=rows;
   const mctx=mask.getContext('2d');
   const setMask=url=>{el.style.webkitMaskImage=el.style.maskImage='url('+url+')';};
+  if(hide){mctx.fillStyle='#000';mctx.fillRect(0,0,cols,rows);}
   setMask(mask.toDataURL());
   // Glow layer above the element, same box.
   const glow=doc.createElement('canvas');glow.className='px-glow';glow.setAttribute('aria-hidden','true');
@@ -230,14 +237,15 @@
   const delays=new Float32Array(cols*rows),sparks=new Uint8Array(cols*rows);
   for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
    const i=r*cols+c;
-   delays[i]=.74*(Math.hypot(c*cell+cell/2-ox,r*cell+cell/2-oy)/far)+.26*Math.random();
+   const dist=Math.hypot(c*cell+cell/2-ox,r*cell+cell/2-oy)/far;
+   delays[i]=.74*(hide?1-dist:dist)+.26*Math.random();
    sparks[i]=Math.random()<.42?1:0;
   }
-  if(sound)shimmer(duration);
+  if(sound)shimmer(duration,hide);
   const life=.22;
   return new Promise(resolve=>{
    const start=win.performance.now();let done=false;
-   const finish=()=>{if(done)return;done=true;win.clearTimeout(guard);glow.remove();el.style.webkitMaskImage=el.style.maskImage='';el.classList.remove('px-masking');resolve();};
+   const finish=()=>{if(done)return;done=true;win.clearTimeout(guard);glow.remove();if(!hide&&el.dataset.pxRun===token)clearMask(el);resolve();};
    const guard=win.setTimeout(finish,duration+500);
    const img=mctx.createImageData(cols,rows),px=img.data;
    function frame(now){
@@ -246,7 +254,8 @@
     g.clearRect(0,0,box.width,box.height);
     for(let i=0;i<delays.length;i++){
      const p=clamp((t-delays[i]*(1-life))/life);
-     px[i*4+3]=p>=1?255:Math.round(easeOut(p)*255);
+     const on=p>=1?1:easeOut(p);
+     px[i*4+3]=Math.round((hide?1-on:on)*255);
      // Sparks live on the front: bright while the cell turns on, gone once it is in.
      if(sparks[i]&&p>0&&p<1){
       const c=i%cols,r=(i/cols)|0,fade=p<.5?p*2:(1-p)*2;
@@ -256,6 +265,7 @@
      }
     }
     g.globalAlpha=1;
+    if(el.dataset.pxRun!==token){finish();return;} // a newer reveal took over
     mctx.putImageData(img,0,0);setMask(mask.toDataURL());
     if(t<1)win.requestAnimationFrame(frame);else finish();
    }
@@ -263,5 +273,8 @@
   });
  }
 
- win.GustavoPixels={run,navigate,revealElement,enabled,busy:()=>busy,pointOf,centerOf};
+ function clearMask(el){if(!el)return;el.style.webkitMaskImage=el.style.maskImage='';el.classList.remove('px-masking');}
+ const hideElement=(el,opts={})=>revealElement(el,{...opts,hide:true});
+
+ win.GustavoPixels={run,navigate,revealElement,hideElement,clearMask,enabled,busy:()=>busy,pointOf,centerOf};
 })(window,document);
