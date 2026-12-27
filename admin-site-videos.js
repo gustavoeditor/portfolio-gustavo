@@ -5,8 +5,8 @@
   const list = document.getElementById('site-videos-list');
   const count = document.getElementById('site-videos-count');
   const reload = document.getElementById('site-videos-reload');
-  if (!list) return;
-  const headers = {'Content-Type':'application/json','X-Gustavo-Admin':'1'};
+  const A = window.GustavoAdmin;
+  if (!list || !A) return;
   const labels = {cs2:'CS2',motion:'Motion design',cinematics:'Cinematics',youtube:'YouTube',outros:'Outros'};
   let busy = false;
 
@@ -17,21 +17,22 @@
     if (error) note.dataset.mode = 'error';
     list.replaceChildren(note);
   };
-  async function load() {
-    try {
-      const [originals, catalog] = await Promise.all([
-        fetch('/projetos.json',{cache:'no-store'}).then(r => r.ok ? r.json() : []),
-        fetch('/api/managed-projects',{cache:'no-store'}).then(r => r.json())
-      ]);
-      const hidden = new Set(Array.isArray(catalog.hidden) ? catalog.hidden : []);
-      const items = [
-        ...(Array.isArray(originals) ? originals : []).map(p => ({key:p.src, title:p.title, category:p.category, origin:'Original'})),
-        ...(Array.isArray(catalog.projects) ? catalog.projects : []).map(p => ({key:p.src, title:p.title, category:p.category, origin:'Enviado pelo painel'}))
-      ].filter(v => v.key && v.title);
-      render(items, hidden, catalog.enabled !== false);
-    } catch (_) {
-      message('Não foi possível carregar a lista de vídeos. Tente atualizar.', true);
-    }
+  function paint() {
+    const {projects, hidden, enabled} = A.state;
+    const items = [
+      ...A.originals.map(p => ({key:p.src, title:p.title, category:p.category, origin:'Original'})),
+      ...projects.map(p => ({key:p.src, title:p.title, category:p.category, origin:'Enviado pelo painel'}))
+    ].filter(v => v.key && v.title);
+    render(items, new Set(hidden), enabled);
+  }
+  async function load(force) {
+    if (reload) reload.disabled = true;
+    try { await A.load(force); }
+    catch (_) {
+      // Never show a list built from a failed read: it would say that hidden videos are live.
+      count.textContent = 'Lista indisponível';
+      message('Não foi possível carregar a lista de vídeos. Clique em “Atualizar lista” para tentar de novo.', true);
+    } finally { if (reload) reload.disabled = false; }
   }
   function render(items, hidden, storeReady) {
     const off = items.filter(v => hidden.has(v.key)).length;
@@ -73,18 +74,17 @@
     button.disabled = true;
     button.textContent = hide ? 'Retirando…' : 'Voltando…';
     try {
-      const response = await fetch('/api/admin-publish',{method:'PATCH',credentials:'same-origin',headers,body:JSON.stringify({key:video.key,hidden:hide})});
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(data.error || 'Não foi possível atualizar o site.');
+      const data = await A.mutate('PATCH',{key:video.key,hidden:hide});
+      busy = false;
+      A.set({hidden:data.hidden});
     } catch (error) {
       alert(error.message || 'Não foi possível atualizar o site. Confira sua sessão e tente novamente.');
-    } finally {
       busy = false;
-      load();
+      paint();
     }
   }
-  reload?.addEventListener('click', load);
+  reload?.addEventListener('click', () => load(true));
   // Keep in sync when a video is published or deleted in the upload panel.
-  document.addEventListener('gustavo:catalog-changed', load);
+  document.addEventListener('gustavo:catalog-changed', paint);
   load();
 })();

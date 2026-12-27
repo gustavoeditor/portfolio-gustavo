@@ -35,7 +35,8 @@ module.exports=async function handler(req,res) {
       });
     }
     return res.status(200).json(result);
-  } catch (_) {
+  } catch (error) {
+    console.warn('admin upload authorization failed',error?.message);
     return res.status(400).json({error:'Não foi possível autorizar o envio. Confira sua sessão, formato e conexão do armazenamento.'});
   }
 };

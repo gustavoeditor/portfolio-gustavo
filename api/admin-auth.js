@@ -8,7 +8,8 @@ module.exports = async function handler(req, res) {
   if (!process.env.ADMIN_PASSWORD || !process.env.ADMIN_SESSION_SECRET) return res.status(503).json({error:'O painel ainda não foi configurado na Vercel.'});
   if (req.method === 'GET') {
     const authenticated=isAdmin(req);
-    return res.status(authenticated?200:401).json({authenticated,secondFactorRequired:Boolean(process.env.ADMIN_TOTP_SECRET)});
+    // Being signed out is a normal answer here, not an error in the browser console.
+    return res.status(200).json({authenticated,secondFactorRequired:Boolean(process.env.ADMIN_TOTP_SECRET)});
   }
   if (!sameOrigin(req)) return res.status(403).json({error:'Origem não permitida.'});
   if (req.method === 'DELETE') {res.setHeader('Set-Cookie',clearCookie);return res.status(200).json({ok:true});}
@@ -20,7 +21,7 @@ module.exports = async function handler(req, res) {
   const password=typeof body.password==='string'?body.password:'';
   if (!constantEquals(password,process.env.ADMIN_PASSWORD) || !validTotp(body.code,process.env.ADMIN_TOTP_SECRET)) {
     res.setHeader('Set-Cookie',clearCookie);
-    return res.status(401).json({error:'Senha ou código de verificação incorreto.'});
+    return res.status(401).json({error:'Senha ou código de verificação incorreto.',secondFactorRequired:Boolean(process.env.ADMIN_TOTP_SECRET)});
   }
   const expires=String(Date.now()+12*60*60*1000);
   res.setHeader('Set-Cookie', COOKIE+'='+expires+'.'+signSession(expires)+'; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=43200');
