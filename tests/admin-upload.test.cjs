@@ -164,8 +164,8 @@ test('admin title generator offers a retry with transparent status',()=>{
  const html=JSON.parse(encoded[1]);
  assert.ok(html.includes('id="auto-regenerate-title"'));
  assert.ok(html.includes('id="auto-title-ai-status"'));
- assert.ok(html.includes('/admin-smart-upload.js?v=9'));
- assert.ok(html.includes('/upload-ui.css?v=6'));
+ assert.ok(html.includes('/admin-smart-upload.js?v=10'));
+ assert.ok(html.includes('/upload-ui.css?v=7'));
  const uploader=fs.readFileSync(path.join(root,'admin-smart-upload.js'),'utf8');
  assert.doesNotThrow(()=>new vm.Script(uploader));
  assert.match(uploader,/aiRetry\.addEventListener\('click'/);
@@ -199,8 +199,8 @@ test('video thumbnail picker has an accessible timeline and never publishes with
  assert.match(html,/id="auto-cover-range"[^>]*type="range"/);
  assert.match(html,/id="auto-cover-confirm" disabled/);
  assert.match(html,/id="auto-change-cover">Enviar imagem/);
- assert.ok(html.includes('/admin-smart-upload.js?v=9'));
- assert.ok(html.includes('/upload-ui.css?v=6'));
+ assert.ok(html.includes('/admin-smart-upload.js?v=10'));
+ assert.ok(html.includes('/upload-ui.css?v=7'));
  const uploader=fs.readFileSync(path.join(root,'admin-smart-upload.js'),'utf8');
  assert.doesNotThrow(()=>new vm.Script(uploader));
  assert.match(uploader,/coverVideo\.addEventListener\('seeked',readyFrame\)/);
@@ -252,7 +252,7 @@ test('authenticated panel permits the upload SDK control API and serves its own 
  env();const handler=require('../api/admin-panel'),res=response();handler(request({},'GET'),res);
  assert.equal(res.code,200);assert.match(res.headers['Content-Security-Policy'],/https:\/\/vercel\.com\/api\/blob\//);
  assert.ok(!res.headers['Content-Security-Policy'].includes('https://esm.sh'));
- assert.ok(res.body.includes('/admin-smart-upload.js?v=9'));
+ assert.ok(res.body.includes('/admin-smart-upload.js?v=10'));
  assert.ok(fs.existsSync(path.join(root,'vendor/blob-client.js')));
 });
 
@@ -299,7 +299,7 @@ test('quality control combines visual criteria with measured technical checks',(
  assert.ok(weak.score<tech.score-25);
  assert.ok(weak.checks.some(c=>c.status==='fail'));
  const q=Q.clean({production:80,complexity:70,professionalism:90,technical:100,overall:5,source:'ai'});
- assert.equal(q.overall,Math.round(80*.3+70*.25+90*.25+100*.2));
+ assert.equal(q.overall,Math.round(80*.35+70*.25+90*.30+100*.10));
  assert.equal(q.tier,'premium');
  assert.equal(Q.clean({technical:100}),null);
  assert.equal(Q.tier(86).label,'Flagship');
@@ -341,14 +341,54 @@ test('home portfolio ranks by quality, fills featured slots and plays the best w
  // The hero reel always shows the #1 of the ranking once the uploaded catalog is known.
  assert.match(page,/function refresh\(\)\{if\(ready&&projects\[0\]\)show\(projects\[0\]\);\}/);
  assert.match(page,/document\.dispatchEvent\(new CustomEvent\('gustavo:catalog'\)\)/);
- assert.match(page,/quality-control\.js\?v=1[\s\S]*portfolio-quality\.js\?v=1[\s\S]*portfolio-order\.js\?v=2/);
+ assert.match(page,/quality-control\.js\?v=2[\s\S]*portfolio-quality\.js\?v=2[\s\S]*portfolio-order\.js\?v=3/);
  assert.match(html,/id="auto-ranking-mode"/);
  assert.match(html,/id="auto-ranking-status"/);
- assert.match(html,/quality-control\.js\?v=1"[^>]*><\/script><script src="\/admin-site-videos\.js\?v=1"[^>]*><\/script><script src="\/admin-smart-upload\.js\?v=9/);
+ assert.match(html,/admin-catalog\.js\?v=1"[^>]*><\/script><script src="\/admin-edit-video\.js\?v=1"[^>]*><\/script><script src="\/admin-site-videos\.js\?v=2"[^>]*><\/script><script src="\/admin-smart-upload\.js\?v=10/);
  // "Vídeos no site": every video can be taken off the live site and put back.
  assert.match(html,/id="site-videos-list"/);
  assert.doesNotMatch(html,/Baixar projetos\.json/);
  const uploader=fs.readFileSync(path.join(root,'admin-smart-upload.js'),'utf8');
  assert.match(uploader,/rankingMode,src:uploadedVideo\.url/);
  assert.match(uploader,/positionField\.addEventListener\('input'/);
+});
+
+test('a work without a score sits in the middle, and short or flat designs are not punished',()=>{
+ const {rank,pinFor}=require('../portfolio-order');
+ assert.deepEqual(rank([{entry:'novo',quality:null},{entry:'a',quality:90},{entry:'b',quality:75},{entry:'c',quality:60}]),['a','b','novo','c']);
+ assert.equal(pinFor({title:'Edit gungnir CS2'}),2);
+ assert.equal(pinFor({title:'Edit gungnir CS2',orderSet:true,rankingMode:'auto'}),null);
+ assert.equal(pinFor({title:'X',rankingMode:'manual',position:4}),4);
+ const Q=require('../quality-control');
+ const loop=Q.technical({width:1920,height:1080,fps:30,duration:2.5,bytes:320000}).score;
+ const long=Q.technical({width:1920,height:1080,fps:30,duration:30,bytes:40e6}).score;
+ assert.ok(long-loop<=8,'loop curto de motion perde pontos demais: '+loop+' x '+long);
+ assert.equal(Q.technical({width:1920,height:1080}).score,Q.technical({width:1920,height:1080,fps:undefined,duration:undefined}).score);
+});
+
+test('editing an upload changes its data and order, keeps the files and survives a conflict',async()=>{
+ env();const {BlobPreconditionFailedError}=require('@vercel/blob');const real=require('../lib/managed-projects');
+ const id='00000000-0000-4000-8000-000000000001',src='https://a.public.blob.vercel-storage.com/gustavo/videos/x-1.mp4';
+ let rows=[{id,title:'Cenario dakr',category:'cinematics',src,poster:'capa',position:18,publishedAt:'2026-10-24',rankingMode:'unrated',qualityScore:null}],hidden=[src,'videos/outro.mp4'],conflicts=2;
+ const handler=load('api/admin-publish.js',{'../lib/managed-projects':{...real,hasStore:()=>true,readSnapshot:async()=>({projects:rows,hidden,etag:'e'}),
+  writeManaged:async(p,s,h=s.hidden)=>{if(conflicts-->0)throw new BlobPreconditionFailedError();rows=p;hidden=h;}}});
+ const res=response();
+ await handler(request({id,title:'Cenário dark',category:'motion',description:'d',quality:{production:80,complexity:80,professionalism:80,technical:100},pin:null,src:'https://evil.test/x.mp4'},'PATCH'),res);
+ assert.equal(res.code,200);assert.equal(rows[0].title,'Cenário dark');assert.equal(rows[0].category,'motion');
+ assert.equal(rows[0].src,src);assert.equal(rows[0].publishedAt,'2026-10-24');assert.equal(rows[0].rankingMode,'auto');assert.equal(rows[0].qualityScore,82);
+ const pinned=response();await handler(request({id,title:'Cenário dark',category:'motion',quality:null,pin:3},'PATCH'),pinned);
+ assert.equal(rows[0].rankingMode,'manual');assert.equal(rows[0].position,3);
+ const bad=response();await handler(request({id,title:'',category:'motion',pin:null},'PATCH'),bad);assert.equal(bad.code,422);
+ const missing=response();await handler(request({id:'nope',title:'x',category:'motion'},'PATCH'),missing);assert.equal(missing.code,404);
+ conflicts=9;const busy=response();await handler(request({id,title:'x',category:'motion',pin:null},'PATCH'),busy);assert.equal(busy.code,409);
+ conflicts=0;const gone=response();await handler(request({id},'DELETE'),gone);assert.equal(gone.code,200);assert.deepEqual(hidden,['videos/outro.mp4']);
+});
+
+test('login status is a normal answer when signed out, and the catalog recovers from a stale CDN copy',async()=>{
+ env();const res=response();await require('../api/admin-auth')({method:'GET',headers:{}},res);
+ assert.equal(res.code,200);assert.equal(res.body.authenticated,false);
+ process.env.BLOB_READ_WRITE_TOKEN='fixture';let reads=0;
+ const lib=load('lib/managed-projects.js',{'@vercel/blob':{head:async()=>({url:'https://a.test/c.json',etag:'novo'}),
+  get:async()=>({blob:{etag:reads++?'novo':'velho'},stream:new Response('{"projects":[]}').body})}});
+ assert.equal((await lib.readSnapshot()).etag,'novo');assert.equal(reads,2);
 });

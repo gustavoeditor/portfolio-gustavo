@@ -769,9 +769,9 @@ body.wave-home .nav-shell.scrolled {
 
 <div class="pack-toast" id="pack-toast" role="status" aria-live="polite" hidden>Conheça o próximo lançamento na loja.</div>
 <script src="/video-qualities.js?v=3"></script><script src="/player.js?v=9"></script>
-<script src="/quality-control.js?v=1"></script>
-<script src="/portfolio-quality.js?v=1"></script>
-<script src="/portfolio-order.js?v=2"></script>
+<script src="/quality-control.js?v=2"></script>
+<script src="/portfolio-quality.js?v=2"></script>
+<script src="/portfolio-order.js?v=3"></script>
 <script src="/cover-hd.js"></script>
 <script>
 (()=>{'use strict';
@@ -964,8 +964,7 @@ function paint(){stopPreview();const catalogTotal=document.getElementById('catal
   // New QC breakdown first, then the curated review, then a legacy single score.
   const q=Q.clean(p.quality)||QB.lookup(p.src)||(Q.validScore(p.qualityScore)?{overall:p.qualityScore,tier:Q.tier(p.qualityScore).id}:null);
   if(q)qualityOf.set(entry,q);
-  if(p.rankingMode==='manual'&&Number.isInteger(p.position))pins.set(entry,p.position);
-  if(normalizedTitle(p.title)==='edit gungnir cs2')pins.set(entry,2); // Pedido: este vídeo ocupa o destaque 03.
+  const pin=GustavoPortfolioOrder.pinFor(p);if(pin!==null)pins.set(entry,pin);
   if(typeof p.publishedAt==='string')publishedAt.set(entry,p.publishedAt);
   projects.push(entry);existing.add(p.src);added++;
  }

@@ -67,3 +67,20 @@
 .site-video.is-hidden{opacity:.62}
 .site-video.is-hidden .site-video-status{background:rgba(255,143,158,.1);color:#ff8f9e;border-color:rgba(255,143,158,.35)}
 .site-video.is-hidden .item-title{text-decoration:line-through;text-decoration-color:rgba(255,255,255,.35)}
+
+/* Nota ajustável, edição de vídeos publicados e aviso de sessão. */
+.qc-source{margin:3px 0 0;font-size:11px;line-height:1.5;color:#b9aec8}
+.qc-bar label{font-size:11px;font-weight:500;color:#c9bedb}
+.qc-bar input[type=range]{width:100%;height:24px;margin:0;padding:0;border:0;background:none;box-shadow:none;accent-color:#ac88f4;cursor:ew-resize}
+.qc-bar input[type=range]:focus-visible{outline:2px solid #d2bcff;outline-offset:2px}
+.managed-line .item-actions{flex:none}
+.edit-dialog{width:min(620px,calc(100vw - 28px))}
+.edit-form{grid-template-columns:1fr;gap:14px;margin-top:18px}
+.edit-form .field-label{font-size:12px;color:#ded8e8;font-weight:650}
+.edit-form [hidden]{display:none}
+.edit-form .hint{margin:0;font-size:12px;color:#cbb4fc}
+.edit-form .cover-status{margin:0}
+.session-banner{position:fixed;z-index:50;left:50%;bottom:20px;transform:translateX(-50%);width:min(680px,calc(100% - 28px));display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:16px 18px;border:1px solid #9273c9;border-radius:14px;background:#1b1426;box-shadow:0 20px 70px #000a}
+.session-banner p{flex:1 1 260px;margin:0;font-size:13px;line-height:1.5}
+@media(max-width:730px){.managed-line .item-actions{width:100%}.managed-line .item-actions .btn{flex:1;min-height:42px}
+ .field :is(input:not([type=range]),select,textarea){font-size:16px}}
