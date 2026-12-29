@@ -256,6 +256,42 @@
     }
    ],
    "generatedAt": "2026-12-27T21:23:59.751Z"
+  },
+  "https://fmctstqjja9h7bqg.public.blob.vercel-storage.com/gustavo/videos/clean-motion-graphics-2-my7tq8v3-wMVzO9RgPVdLDPWDlP1KAxxklk09Hm.mp4": {
+   "id": "up-ec8c24259553",
+   "ladder": 2,
+   "title": "Clean motion graphics 2",
+   "width": 1920,
+   "height": 1080,
+   "fps": 30,
+   "bytes": 4599006,
+   "levels": [
+    {
+     "url": "/videos-144/up-ec8c24259553.mp4",
+     "size": 144
+    },
+    {
+     "url": "/videos-240/up-ec8c24259553.mp4",
+     "size": 240
+    },
+    {
+     "url": "/videos-360/up-ec8c24259553.mp4",
+     "size": 360
+    },
+    {
+     "url": "/videos-480/up-ec8c24259553.mp4",
+     "size": 480
+    },
+    {
+     "url": "/videos-720/up-ec8c24259553.mp4",
+     "size": 720
+    },
+    {
+     "url": "/videos-1080/up-ec8c24259553.mp4",
+     "size": 1080
+    }
+   ],
+   "generatedAt": "2026-12-29T02:32:44.927Z"
   }
  }
 }
