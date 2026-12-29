@@ -67,6 +67,6 @@ Somente nomes genéricos de evento e de categoria são enviados aos eventos. **O
 
 ## Compartilhamento e SEO
 
-Os metadados Open Graph e Twitter Card apontam para `/api/social-image`, que cria uma arte PNG de 1200 × 630 px com a identidade visual do portfólio, usando processamento no servidor.
+Os metadados Open Graph e Twitter Card apontam para `/social-image.png`, uma arte pronta de 1200 × 630 px com a identidade visual do portfólio. O endereço antigo, `/api/social-image`, redireciona para ela. A arte não é gerada no servidor porque lá não há fontes instaladas e o texto vira quadradinhos.
 
 Atualizações de pré-visualização do WhatsApp, de busca e de redes sociais dependem de cache e dos robôs de cada plataforma. A publicação não garante posição no Google nem aumento automático de clientes.
